@@ -8,7 +8,8 @@ const MAX_CONCURRENT_TRANSFERS = 16;
 const TRANSFER_TIMEOUT = 60_000;
 let nextTransferId = 1;
 
-export const DEFAULT_FRAME_SIZE = 64 * 1024;
+export const DEFAULT_SEGMENT_SIZE = 64 * 1024;
+export const DEFAULT_FRAME_SIZE = DEFAULT_SEGMENT_SIZE;
 
 export function toUint8Array(value) {
     if (value instanceof Uint8Array) return value;
@@ -31,17 +32,28 @@ function frame(payload, type, id = 0, offset = 0, total = payload.byteLength) {
     return result;
 }
 
-/** Split a byte payload into transportable frames. Small payloads pass through unchanged. */
+/** Create ordered segments from a byte payload. Small payloads pass through unchanged. */
 export function createSegmentId() {
     const id = nextTransferId++ >>> 0;
     if (nextTransferId > 0xffffffff) nextTransferId = 1;
     return id || createSegmentId();
 }
 
-export function* createFrames(payload, frameSize = DEFAULT_FRAME_SIZE, options = {}) {
+/** Allocate a message identity and identities for its binary segments. */
+export function createSegmentManifest(segments) {
+    if (!Array.isArray(segments) || segments.length > 1024) {
+        throw new TypeError('Segments must be an array with at most 1024 entries');
+    }
+    return {
+        messageId: createSegmentId(),
+        segmentIds: segments.map(() => createSegmentId())
+    };
+}
+
+export function* createSegments(payload, segmentSize = DEFAULT_SEGMENT_SIZE, options = {}) {
     payload = toUint8Array(payload);
-    if (!Number.isSafeInteger(frameSize) || frameSize <= 0) {
-        throw new RangeError("frameSize must be a positive safe integer");
+    if (!Number.isSafeInteger(segmentSize) || segmentSize <= 0) {
+        throw new RangeError("segmentSize must be a positive safe integer");
     }
     if (payload.byteLength > MAX_TRANSFER_SIZE) {
         throw new RangeError(`Segment transfer exceeds ${MAX_TRANSFER_SIZE} bytes`);
@@ -50,19 +62,19 @@ export function* createFrames(payload, frameSize = DEFAULT_FRAME_SIZE, options =
     if (requestedId !== undefined && (!Number.isInteger(requestedId) || requestedId <= 0 || requestedId > 0xffffffff)) {
         throw new RangeError("Segment id must be a nonzero uint32");
     }
-    if (payload.byteLength <= frameSize && requestedId === undefined) {
+    if (payload.byteLength <= segmentSize && requestedId === undefined) {
         yield payload;
         return;
     }
 
     const id = requestedId ?? createSegmentId();
-    if (payload.byteLength <= frameSize) {
+    if (payload.byteLength <= segmentSize) {
         yield frame(payload, SINGLE, id);
         return;
     }
-    for (let offset = 0; offset < payload.byteLength; offset += frameSize) {
+    for (let offset = 0; offset < payload.byteLength; offset += segmentSize) {
         yield frame(
-            payload.subarray(offset, Math.min(offset + frameSize, payload.byteLength)),
+            payload.subarray(offset, Math.min(offset + segmentSize, payload.byteLength)),
             CHUNK,
             id,
             offset,
@@ -70,6 +82,9 @@ export function* createFrames(payload, frameSize = DEFAULT_FRAME_SIZE, options =
         );
     }
 }
+
+// Compatibility name for callers using the previous framing terminology.
+export const createFrames = createSegments;
 
 /** Reconstruct complete byte payloads from direct messages or ordered CCS1 frames. */
 export class SegmentReceiver {
@@ -169,6 +184,77 @@ export class SegmentReceiver {
         clearTimeout(transfer.timeout);
         this.transfers.delete(id);
         this.bufferedBytes -= transfer.total;
+    }
+}
+
+/** Pair independently received segment payloads with their message descriptions. */
+export class SegmentAssembler {
+    constructor() {
+        this.receiver = new SegmentReceiver();
+        this.messages = new Map();
+        this.payloads = new Map();
+    }
+
+    addMessage(message, {
+        id = message?.messageId,
+        segmentIds = message?.segmentIds ?? message?.binaryIds
+    } = {}) {
+        if (!message || typeof message !== 'object' || Array.isArray(message) ||
+            !Number.isInteger(id) || id <= 0 || id > 0xffffffff ||
+            !Array.isArray(segmentIds) || segmentIds.length > 1024 ||
+            segmentIds.some(segmentId => !Number.isInteger(segmentId) || segmentId <= 0 || segmentId > 0xffffffff) ||
+            new Set(segmentIds).size !== segmentIds.length) {
+            throw new TypeError('Invalid segment message description');
+        }
+        if (this.messages.has(id)) throw new TypeError('Duplicate segment message id');
+        if (this.messages.size >= 64) throw new RangeError('Too many pending segment messages');
+        this.messages.set(id, { message, segmentIds, segments: new Array(segmentIds.length).fill(null) });
+        return this.resolve();
+    }
+
+    push(value) {
+        const complete = this.receiver.pushSegment(value);
+        if (!complete) return null;
+        if (complete.id == null) return { legacy: complete.payload };
+        if (this.payloads.has(complete.id)) {
+            this.receiver.release(complete.payload);
+            throw new TypeError('Duplicate segment id');
+        }
+        this.payloads.set(complete.id, complete.payload);
+        return this.resolve();
+    }
+
+    resolve() {
+        for (const [messageId, entry] of this.messages) {
+            const ready = entry.segmentIds.every((id, index) => {
+                const payload = this.payloads.get(id);
+                if (!payload) return false;
+                entry.segments[index] = payload;
+                return true;
+            });
+            if (ready) {
+                this.messages.delete(messageId);
+                return { messageId, message: entry.message, segments: entry.segments };
+            }
+        }
+        return null;
+    }
+
+    release(message) {
+        if (message?.legacy) this.receiver.release(message.legacy);
+        for (const bytes of message?.segments || []) {
+            this.receiver.release(bytes);
+            for (const [id, payload] of this.payloads) {
+                if (payload === bytes) this.payloads.delete(id);
+            }
+        }
+    }
+
+    clear() {
+        for (const payload of this.payloads.values()) this.receiver.release(payload);
+        this.payloads.clear();
+        this.messages.clear();
+        this.receiver.clear();
     }
 }
 
