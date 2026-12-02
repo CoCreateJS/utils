@@ -170,7 +170,7 @@ async function runFiles(directory, entry, Path, directoryName) {
 
                 data.object = object;
 
-                if (!data.object._id) {
+                if (!data.object.uuid && !data.object._id) {
                     data.filter = {
                         query: {
                             pathname

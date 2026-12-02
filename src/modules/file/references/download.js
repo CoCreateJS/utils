@@ -96,7 +96,7 @@ async function writeFiles(objects, configPath, destination) {
             await fs.promises.writeFile(targetPath, String(content || ''), 'utf8');
             downloaded.push(targetPath);
         } catch (err) {
-            console.error('Failed to write object', obj && obj._id, err);
+            console.error('Failed to write object', obj?.uuid ?? obj?._id, err);
         }
     }
     return downloaded;

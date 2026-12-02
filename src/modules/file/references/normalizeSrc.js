@@ -2,9 +2,9 @@
 // Preserved for comparison; not imported or executed by Utils.
 // Surrounding component services remain dependencies of these excerpts.
 
-async function normalizeSrc({ src, contentType, pathname, file, organization, urlObject, langRegion, lang, theme, state, session, crud }) {
+async function normalizeSrc({ src, contentType, pathname, file, organization, urlObject, langRegion, lang, theme, state, session, db }) {
 
-    const activeCrud = crud || (server ? server.crud : null);
+    const activeDb = db;
 
     const isBase64Only = (s) =>
 
@@ -162,13 +162,13 @@ async function normalizeSrc({ src, contentType, pathname, file, organization, ur
 
                 hostname: urlObject.hostname,
 
-                organizationId: organization._id,
+                organizationId: organization.uuid,
 
                 session,
 
                 recursive: true,
 
-                crud: activeCrud
+                db: activeDb
 
             });
 
@@ -196,7 +196,7 @@ async function normalizeSrc({ src, contentType, pathname, file, organization, ur
 
             resolveFile: recursiveResolve,
 
-            crud: activeCrud
+            db: activeDb
 
         });
 

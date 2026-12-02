@@ -88,7 +88,7 @@ function applyUpdateOperations(data, object = {}) {
             } else if (typeof keys[i + 1] === "number" && !Array.isArray(child)) {
                 parent = parent[key] = [];
             } else {
-                parent = parent[key] = child || {};
+                parent = child !== null && typeof child === "object" ? child : (parent[key] = {});
             }
         }
 
