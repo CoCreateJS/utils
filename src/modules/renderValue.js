@@ -48,11 +48,8 @@ async function renderValue(
                 } else {
                     let preProcessed = placeholderContent;
                     const sandboxContext = {
-                        data,
-                        $data: data,
                         index,
-                        $index: index,
-                        ...data
+                        $index: index
                     };
 
                     const quoteRegex = /(['"])(.*?)\1/g;
@@ -65,6 +62,7 @@ async function renderValue(
                             let resolved = await evaluateAsync({
                                 executeAST: content,
                                 node: contextElement,
+                                payload: { data },
                                 sandbox: sandboxContext
                             });
                             if (resolved === null || resolved === undefined) resolved = "";
@@ -84,6 +82,7 @@ async function renderValue(
                     preProcessed = await evaluateAsync({
                         executeAST: preProcessed,
                         node: contextElement,
+                        payload: { data },
                         sandbox: sandboxContext
                     });
                     value = placeholderContent.startsWith("$")
