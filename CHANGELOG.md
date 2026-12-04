@@ -1,3 +1,36 @@
+# [3.0.0](https://github.com/CoCreateJS/utils/compare/v2.0.3...v3.0.0) (2026-12-04)
+
+
+* feat!: use camelCase identity fields ([9e6dea5](https://github.com/CoCreateJS/utils/commit/9e6dea5b7bfd8c97a91799fa4f3f626af5258c65))
+
+
+### Bug Fixes
+
+* checkpoint CoCreateDB storage and module updates ([a00f696](https://github.com/CoCreateJS/utils/commit/a00f696eccf757a96602bb69597ec1dd398991c0))
+* support AST control flow and native runtime globals ([80e6c3e](https://github.com/CoCreateJS/utils/commit/80e6c3ef7271bc682c249827f3138bafe9e66ebb))
+* **utils:** preserve segment metadata ([5c16120](https://github.com/CoCreateJS/utils/commit/5c16120ed1f9aef91aa243b5a513958d071e727e))
+* **utils:** standardize query and update operators ([9da637a](https://github.com/CoCreateJS/utils/commit/9da637a9e56fb65b49455b75f8567bb6d00cfcce))
+* **utils:** support database UUID identity migration ([108dba9](https://github.com/CoCreateJS/utils/commit/108dba96d074d8986d31c4ada95654c29af1df8c))
+* **utils:** update references from astAsync to evaluateAsync in documentation and code ([7e1a1c7](https://github.com/CoCreateJS/utils/commit/7e1a1c7148f99c9ad7aae7441bcb785c05f5fb4a))
+* **utils:** use UUID server identity ([3d5fbdd](https://github.com/CoCreateJS/utils/commit/3d5fbdda914bcbec6be40f4429ab7b8bce1bcec1))
+
+
+### Features
+
+* add query operators and update helpers ([56e349d](https://github.com/CoCreateJS/utils/commit/56e349d45e7dc5d07e8184e7ab5978c653dd62b5))
+* add reusable segment manifest and assembly helpers ([162c81b](https://github.com/CoCreateJS/utils/commit/162c81bfe904059140c93b8300003ea3ec4210fb))
+* add segment handling with frame creation and receiver functionality ([ea0f45f](https://github.com/CoCreateJS/utils/commit/ea0f45f1f7cb917e60a66806acdfdd90dc3b9106))
+* **utils:** add awareness recipient index ([29e2068](https://github.com/CoCreateJS/utils/commit/29e2068a0fa11aaaca54d2c6f7e7a038d958af7a))
+* **utils:** add shared event utility ([1c84e21](https://github.com/CoCreateJS/utils/commit/1c84e21cf7fc760bace74f6a5ae2f94daa4e322c))
+* **utils:** add update reconciliation helper ([aa2c755](https://github.com/CoCreateJS/utils/commit/aa2c75595051cd104465b3b6d01f33e1a1e49241))
+* **utils:** align query semantics and optimize data helpers ([7b795b1](https://github.com/CoCreateJS/utils/commit/7b795b19260518d1b2e07d72b864af56885abe30))
+* **utils:** support prepend in dot notation arrays ([5f83d3e](https://github.com/CoCreateJS/utils/commit/5f83d3e39aabf9126d2043ed4a65ac576b306185))
+
+
+### BREAKING CHANGES
+
+* Replace organization_id and user_id contracts with organizationId and userId.
+
 ## [2.0.3](https://github.com/CoCreateJS/utils/compare/v2.0.2...v2.0.3) (2026-11-07)
 
 
