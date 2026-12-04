@@ -33,6 +33,31 @@ test('sets and removes indexed positions and appends scalar and array values', (
     });
 });
 
+test('prepends scalar and array values while preserving their order and array references', () => {
+    const items = [3, 4];
+    const target = { items };
+    assert.equal(dotNotationToObject({ 'items[-]': [1, 2] }, target), target);
+    assert.equal(target.items, items);
+    assert.deepEqual(items, [1, 2, 3, 4]);
+    dotNotationToObject({ 'items[-]': 0 }, target);
+    assert.deepEqual(items, [0, 1, 2, 3, 4]);
+    dotNotationToObject({ 'items[-]': [] }, target);
+    assert.deepEqual(items, [0, 1, 2, 3, 4]);
+    assert.deepEqual(dotNotationToObject({ 'items[-]': [] }), { items: [] });
+});
+
+test('supports empty prepends, nested paths, and combined prepend and append', () => {
+    const data = { nested: { items: [3, 4] } };
+    const items = data.nested.items;
+    dotNotationToObject({ 'nested.items[-]': [] }, data);
+    dotNotationToObject({
+        'nested.items[-]': [1, 2],
+        'nested.items[]': [5, 6]
+    }, data);
+    assert.equal(data.nested.items, items);
+    assert.deepEqual(items, [1, 2, 3, 4, 5, 6]);
+});
+
 test('a group at index zero retains its fields and nested siblings', () => {
     assert.deepEqual(dotNotationToObject({
         'rows[a].name': 'first',
@@ -44,6 +69,64 @@ test('a group at index zero retains its fields and nested siblings', () => {
             { name: 'first', details: { x: 1, y: 2 } },
             { details: { x: 3 } }
         ]
+    });
+});
+
+test('group references track prepend and indexed deletion shifts', () => {
+    assert.deepEqual(dotNotationToObject({
+        'rows[a].name': 'first',
+        'rows[-]': { name: 'prepended' },
+        'rows[a].details.x': 1,
+        'rows[b].name': 'second',
+        'rows[0]': undefined,
+        'rows[b].details.y': 2
+    }), {
+        rows: [
+            { name: 'first', details: { x: 1 } },
+            { name: 'second', details: { y: 2 } }
+        ]
+    });
+});
+
+test('group indexes shift by the number of values inserted from the target array itself', () => {
+    const rows = [];
+    assert.deepEqual(dotNotationToObject({
+        'rows[a].name': 'first',
+        'rows[-]': rows,
+        'rows[a].details.x': 1
+    }, { rows }), {
+        rows: [
+            { name: 'first', details: { x: 1 } },
+            { name: 'first', details: { x: 1 } }
+        ]
+    });
+    assert.equal(rows.length, 2);
+});
+
+test('deleting a grouped entry lets its next field create a fresh entry', () => {
+    assert.deepEqual(dotNotationToObject({
+        'rows[a].name': 'removed',
+        'rows[b].name': 'survivor',
+        'rows[0]': undefined,
+        'rows[a].nameAgain': 'fresh',
+        'rows[b].kept': true
+    }), {
+        rows: [{ name: 'survivor', kept: true }, { nameAgain: 'fresh' }]
+    });
+});
+
+test('replacing an array resets its group indexes without affecting other arrays', () => {
+    assert.deepEqual(dotNotationToObject({
+        'rows[a].name': 'old',
+        'other[a].name': 'kept',
+        rows: [{ name: 'replacement' }],
+        'rows[a].ready': true,
+        'rows[-]': [{ name: 'first' }, { name: 'second' }],
+        'rows[a].done': true,
+        'other[a].done': true
+    }), {
+        rows: [{ name: 'first' }, { name: 'second' }, { name: 'replacement' }, { ready: true, done: true }],
+        other: [{ name: 'kept', done: true }]
     });
 });
 

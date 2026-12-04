@@ -12,11 +12,12 @@ function parseBracketSegment(segment) {
     if (bracket < 0) return;
     const selector = segment.slice(bracket + 1, -1);
     const indexed = selector !== "" && numericIndex.test(selector);
-    if (selector && !indexed && !groupSelector.test(selector)) return;
+    const prepend = selector === "-";
+    if (selector && !indexed && !prepend && !groupSelector.test(selector)) return;
     const key = segment.slice(0, bracket);
     if (key === "__proto__") throw new TypeError("Invalid object path");
 
-    const parsed = { key, selector, indexed };
+    const parsed = { key, selector, indexed, prepend };
     if (bracketSegments.size === bracketSegmentLimit)
         bracketSegments.delete(bracketSegments.keys().next().value);
     bracketSegments.set(segment, parsed);
@@ -36,7 +37,7 @@ function writeLeaf(object, key, value) {
 export function dotNotationToObject(data = {}, obj = {}) {
     try {
         obj ??= {};
-        let groups;
+        let groupsByArray;
 
         for (const path of Object.keys(data ?? {})) {
             const value = data[path];
@@ -62,24 +63,49 @@ export function dotNotationToObject(data = {}, obj = {}) {
 
                 const parsed = parseBracketSegment(segment);
                 if (!parsed) continue;
-                const { key, selector, indexed } = parsed;
+                const { key, selector, indexed, prepend } = parsed;
                 let array = ownValue(parent, key);
                 if (!Array.isArray(array)) array = parent[key] = [];
 
-                if (!selector) {
+                if (prepend) {
+                    if (i === last) {
+                        const previousLength = array.length;
+                        if (Array.isArray(value)) array.unshift(...value);
+                        else array.unshift(value);
+                        const added = array.length - previousLength;
+                        const groups = groupsByArray?.get(array);
+                        if (added && groups) {
+                            for (const [group, index] of groups) {
+                                groups.set(group, index + added);
+                            }
+                        }
+                    }
+                } else if (!selector) {
                     if (i === last) {
                         if (Array.isArray(value)) array.push(...value);
                         else array.push(value);
                     }
                 } else if (indexed) {
                     if (i === last) {
-                        if (value === undefined) array.splice(selector, 1);
-                        else array[selector] = value;
+                        if (value === undefined) {
+                            const removed = Number(selector);
+                            const previousLength = array.length;
+                            array.splice(removed, 1);
+                            const groups = groupsByArray?.get(array);
+                            if (array.length < previousLength && groups) {
+                                for (const [group, index] of groups) {
+                                    if (index === removed) groups.delete(group);
+                                    else if (index > removed) groups.set(group, index - 1);
+                                }
+                            }
+                        } else array[selector] = value;
                     } else {
                         parent = ownValue(array, selector) || (array[selector] = {});
                     }
                 } else {
-                    groups ??= new Map();
+                    groupsByArray ??= new WeakMap();
+                    let groups = groupsByArray.get(array);
+                    if (!groups) groupsByArray.set(array, (groups = new Map()));
                     const group = segments.slice(0, i + 1).join(".");
                     let index = groups.get(group);
                     if (index === undefined) {

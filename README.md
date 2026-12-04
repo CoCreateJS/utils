@@ -94,6 +94,28 @@ const { uid, ObjectId } = require("@cocreate/utils");
 const { getValueFromObject } = require("@cocreate/utils/getValueFromObject");
 ```
 
+## Dot notation arrays
+
+`dotNotationToObject(data, target)` merges dotted paths into `target` and
+updates existing arrays in place.
+
+| Selector | Behavior |
+| --- | --- |
+| `items[]` | Append a value or the elements of an array. |
+| `items[-]` | Prepend a value or the elements of an array in their supplied order. |
+| `items[0]` | Assign an index, or remove the entry with `undefined` and shift subsequent entries. |
+| `items[a]` | Collect fields such as `items[a].name` into the same entry during a conversion. |
+
+```js
+import { dotNotationToObject } from "@cocreate/utils";
+
+dotNotationToObject({
+    "items[-]": [1, 2],
+    "items[]": [5, 6]
+}, { items: [3, 4] });
+// { items: [1, 2, 3, 4, 5, 6] }
+```
+
 ## Rendering values in strings
 
 `renderValue` resolves CoCreate double-curly values and AST expressions. Pass
