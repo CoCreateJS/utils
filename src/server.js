@@ -54,6 +54,7 @@ export { ObjectId } from "./modules/id/ObjectId.js";
  */
 export { uuid } from "./modules/id/uuid.js";
 export { uid } from "./modules/id/uuid.js";
+export { createEvents } from "./modules/events.js";
 export { documentSelector } from "./modules/id/documentSelector.js";
 export { serverIdentity, serverQuery } from "./modules/id/serverIdentity.js";
 /**

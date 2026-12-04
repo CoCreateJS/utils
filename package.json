@@ -31,7 +31,7 @@
   },
   "homepage": "https://CoCreateJS.com/docs/utils",
   "funding": {
-    "type": "GitHub Sponsors \u2764",
+    "type": "GitHub Sponsors ❤",
     "url": "https://github.com/sponsors/CoCreateJS"
   },
   "type": "module",
@@ -51,11 +51,12 @@
     "./browser": "./src/browser.js",
     "./server": "./src/server.js",
     "./file": "./src/modules/file/index.js",
-    "./segments": "./src/modules/segments.js"
+    "./segments": "./src/modules/segments.js",
+    "./events": "./src/modules/events.js"
   },
   "sideEffects": false,
   "devDependencies": {
-    "@cocreate/webpack": "^2.0.1"
+    "@cocreate/webpack": "^2.0.2"
   },
   "dependencies": {
     "entities": "^6.0.1"
