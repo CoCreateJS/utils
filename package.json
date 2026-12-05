@@ -51,8 +51,7 @@
     "./browser": "./src/browser.js",
     "./server": "./src/server.js",
     "./file": "./src/modules/file/index.js",
-    "./segments": "./src/modules/segments.js",
-    "./events": "./src/modules/events.js"
+    "./segments": "./src/modules/segments.js"
   },
   "sideEffects": false,
   "devDependencies": {

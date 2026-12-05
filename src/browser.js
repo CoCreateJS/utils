@@ -67,7 +67,6 @@ export { ObjectId } from "./modules/id/ObjectId.js";
  */
 export { uuid } from "./modules/id/uuid.js";
 export { uid } from "./modules/id/uuid.js";
-export { createEvents } from "./modules/events.js";
 /**
  *
  * @public

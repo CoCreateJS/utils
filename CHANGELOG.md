@@ -2257,3 +2257,7 @@
 ### Features
 
 * Initial Release ([6c42b88](https://github.com/CoCreateJS/CoCreate-utils/commit/6c42b88a97bb8b3c92a42f4d5a6bd1f5463ab79d))
+# Unreleased
+
+- Removed the event factory export. Shared programmatic event registration and dispatch now belong to `@cocreate/events`.
+

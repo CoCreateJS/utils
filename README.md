@@ -384,3 +384,5 @@ resolved patches while preserving changed-and-reverted paths and parent/child
 replacement semantics. Both helpers are exported alongside `createUpdate` from
 the browser and server entries. `createUpdate` still mutates/returns the complete
 target document; storage callers keep their existing contract.
+# Event registration and dispatch are provided by `@cocreate/events`. Import its shared API directly; Utils no longer exports an event factory.
+
