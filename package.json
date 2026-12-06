@@ -1,16 +1,16 @@
 {
   "name": "@cocreate/utils",
   "version": "3.0.0",
-  "description": "A simple utils component in vanilla javascript. Easily configured using HTML5 attributes and/or JavaScript API.",
+  "description": "Cross-environment JavaScript utilities shared by CoCreate modules, providing reusable data, object, and runtime helpers for browser and Node.js applications.",
   "keywords": [
-    "utils",
-    "low-code",
-    "realtime",
-    "realtime-framework",
-    "collaboration",
-    "shared-editing",
-    "html5-framework",
-    "javascript-framework"
+    "javascript",
+    "nodejs",
+    "utilities",
+    "modular",
+    "browser",
+    "server",
+    "developer-tools",
+    "cocreatejs"
   ],
   "publishConfig": {
     "access": "public"
