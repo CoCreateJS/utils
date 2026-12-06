@@ -1,5 +1,3 @@
-import { decodeHTML } from "entities";
-
 function valueAttributeName(element, name, prefix = "value") {
     const scoped = `${prefix}-${name}`;
     return prefix !== "value" && element.hasAttribute(scoped)
@@ -204,9 +202,9 @@ function decodeValue(value, decodingType) {
             }
 
         case "html-entities": {
-            if (typeof document === "undefined") return decodeHTML(String(value));
+            if (typeof document === "undefined") return value;
             const tempElement = document.createElement("div");
-            tempElement.innerHTML = value;
+            tempElement.innerHTML = String(value);
             return tempElement.textContent;
         }
 
