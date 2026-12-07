@@ -52,41 +52,6 @@ import { getValueFromObject } from "@cocreate/utils/getValueFromObject";
 import { queryElements } from "@cocreate/utils/queryElements";
 ```
 
-### Segmenting binary data
-
-The `@cocreate/utils/segments` module assigns message and segment IDs, splits
-binary values into ordered pieces, and reassembles received pieces. It does not
-send data or depend on a particular protocol; WebSocket, HTTP, and IPC callers
-can choose how to carry the manifest and segments.
-
-```js
-import {
-	createSegmentManifest,
-	createSegments,
-	SegmentAssembler
-} from "@cocreate/utils/segments";
-
-const binary = new Uint8Array(200_000);
-const manifest = createSegmentManifest([binary]);
-const assembler = new SegmentAssembler();
-const message = {
-	messageId: manifest.messageId,
-	segmentIds: manifest.segmentIds
-};
-
-// The caller transmits `message`, then each resulting binary segment.
-let complete = assembler.addMessage(message);
-for (const segment of createSegments(binary, 64 * 1024, { id: manifest.segmentIds[0] })) {
-	complete = assembler.push(segment) || complete;
-}
-
-// complete.segments contains the original binary value.
-assembler.release(complete);
-```
-
-Call `assembler.release(complete)` when the consumer has finished using the
-reassembled values, and `assembler.clear()` when its receiving session closes.
-
 ### CommonJS (Node)
 
 ```js

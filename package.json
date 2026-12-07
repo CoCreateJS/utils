@@ -50,8 +50,7 @@
     "./iframe": "./src/modules/dom/iframe.js",
     "./browser": "./src/browser.js",
     "./server": "./src/server.js",
-    "./file": "./src/modules/file/index.js",
-    "./segments": "./src/modules/segments.js"
+    "./file": "./src/modules/file/index.js"
   },
   "sideEffects": false,
   "devDependencies": {
