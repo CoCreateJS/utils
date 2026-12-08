@@ -191,7 +191,8 @@ export { queryElements, queryElementsAll, checkMediaQueries } from "./modules/do
  * @public
  * @environment client
  */
-export { queryData, searchData, sortData, isEqualArray, isEqualObject } from "./modules/object/query.js";
+export { queryData, compileQuery, searchData, sortData, isEqualArray, isEqualObject } from "./modules/object/query.js";
+export { coordinates, geoDistance, geoRadiusBounds, geoWithinBox, geoWithinRadius, geoWithinPolygon } from "./modules/object/geo.js";
 /**
  *
  * @public
@@ -263,7 +264,8 @@ import { parseTextToHtml } from "./modules/html/parseTextToHtml.js";
 import { escapeHtml } from "./modules/html/escapeHtml.js";
 import { cssPath } from "./modules/dom/cssPath.js";
 import { queryElements, queryElementsAll, checkMediaQueries } from "./modules/dom/queryElements.js";
-import { queryData, searchData, sortData, isEqualArray, isEqualObject } from "./modules/object/query.js";
+import { queryData, compileQuery, searchData, sortData, isEqualArray, isEqualObject } from "./modules/object/query.js";
+import { coordinates, geoDistance, geoRadiusBounds, geoWithinBox, geoWithinRadius, geoWithinPolygon } from "./modules/object/geo.js";
 import { getAttributes, getAttributeNames, setAttributeNames } from "./modules/dom/attributes.js";
 import { renderValue } from "./modules/renderValue.js";
 import { hasSelection } from "./modules/dom/selection.js";
@@ -299,10 +301,17 @@ const utils = {
     queryElementsAll,
     checkMediaQueries,
     queryData,
+    compileQuery,
     searchData,
     sortData,
     isEqualArray, 
     isEqualObject,
+    coordinates,
+    geoDistance,
+    geoRadiusBounds,
+    geoWithinBox,
+    geoWithinRadius,
+    geoWithinPolygon,
     applyUpdate,
     createUpdate,
     createUpdateChanges,

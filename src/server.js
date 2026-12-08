@@ -158,7 +158,8 @@ export { escapeHtml } from "./modules/html/escapeHtml.js";
  * @public
  * @environment server
  */
-export { queryData, searchData, sortData, isEqualArray, isEqualObject } from "./modules/object/query.js";
+export { queryData, compileQuery, searchData, sortData, isEqualArray, isEqualObject } from "./modules/object/query.js";
+export { coordinates, geoDistance, geoRadiusBounds, geoWithinBox, geoWithinRadius, geoWithinPolygon } from "./modules/object/geo.js";
 /**
  *
  * @public
@@ -225,7 +226,8 @@ import { resolveProperty } from "./modules/object/resolveProperty.js";
 import { applyUpdate, createUpdate, createUpdateChanges, mergeUpdateChanges } from "./modules/object/update.js";
 import { parseTextToHtml } from "./modules/html/parseTextToHtml.js";
 import { escapeHtml } from "./modules/html/escapeHtml.js";
-import { queryData, searchData, sortData, isEqualArray, isEqualObject } from "./modules/object/query.js";
+import { queryData, compileQuery, searchData, sortData, isEqualArray, isEqualObject } from "./modules/object/query.js";
+import { coordinates, geoDistance, geoRadiusBounds, geoWithinBox, geoWithinRadius, geoWithinPolygon } from "./modules/object/geo.js";
 import { renderValue } from "./modules/renderValue.js";
 import { HTMLScanner } from "./modules/html/html-scanner.js";
 import { getAttributes, getAttributeNames, setAttributeNames } from "./modules/dom/attributes.js";
@@ -256,10 +258,17 @@ const utils = {
     parseTextToHtml,
     escapeHtml,
     queryData,
+    compileQuery,
     searchData,
     sortData,
     isEqualArray, 
     isEqualObject,
+    coordinates,
+    geoDistance,
+    geoRadiusBounds,
+    geoWithinBox,
+    geoWithinRadius,
+    geoWithinPolygon,
     applyUpdate,
     createUpdate,
     createUpdateChanges,

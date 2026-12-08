@@ -123,7 +123,7 @@ optimization, but it must return the same logical result.
 The shared helpers are available from `@cocreate/utils`:
 
 ```js
-import { queryData, searchData, sortData } from "@cocreate/utils";
+import { queryData, compileQuery, searchData, sortData, geoDistance } from "@cocreate/utils";
 ```
 
 ### Querying
@@ -157,6 +157,31 @@ array matching, existence, regular expressions, type checks, and modulus
 checks. Storage wrappers should translate these conditions to their native
 query language when equivalent behavior is available and use the shared
 helper as the compatibility fallback.
+
+### Geospatial querying
+
+Coordinates accept `{ latitude, longitude }`, `{ lat, lng }`, GeoJSON Point
+objects, or GeoJSON coordinate pairs `[longitude, latitude]`. Invalid and
+missing coordinates never match. Distances use the mean Earth radius and are
+returned in kilometers. Box edges and polygon boundaries are included; boxes
+whose west longitude exceeds their east longitude cross the international date
+line.
+
+`$geoWithin` accepts one of `$box: [[west, south], [east, north]]`,
+`$radius: { center, radiusKm }`, or `$polygon: [[longitude, latitude], ...]`.
+The same operator works in `queryData` and the reusable `compileQuery`
+predicate. For ordering, add `near` to a sort descriptor; distance is calculated
+from the value at `key`, and `direction` can be `asc` or `desc`:
+
+```js
+const nearby = sortData(records, [{
+    key: "location",
+    near: { latitude: 37.77, longitude: -122.42 },
+    direction: "asc"
+}]);
+```
+Records with invalid or missing coordinates sort after valid coordinates in
+either direction.
 
 `searchData(object, search)` performs text-oriented matching across an object.
 It is separate from structured `queryData` filtering and can be applied after

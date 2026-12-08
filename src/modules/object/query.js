@@ -1,3 +1,5 @@
+import { geoDistance, geoWithinBox, geoWithinPolygon, geoWithinRadius } from "./geo.js";
+
 // Equality
 
 export function isEqualArray(arr1, arr2) {
@@ -175,6 +177,18 @@ function matchQueryOperator(value, operator, expected, options, document) {
                 (Array.isArray(value)
                     ? value.some(item => typeof item === "number" && item % expected[0] === expected[1])
                     : typeof value === "number" && value % expected[0] === expected[1]);
+        case "$geoWithin": {
+            if (!expected || typeof expected !== "object") return false;
+            const shapes = ["$box", "$polygon", "$radius"].filter(shape => Object.hasOwn(expected, shape))
+            if (shapes.length !== 1 || Object.keys(expected).length !== 1) return false
+            if (Object.hasOwn(expected, "$box")) return geoWithinBox(value, expected.$box);
+            if (Object.hasOwn(expected, "$polygon")) return geoWithinPolygon(value, expected.$polygon);
+            if (Object.hasOwn(expected, "$radius")) {
+                const radius = expected.$radius;
+                return Boolean(radius && geoWithinRadius(value, radius.center, radius.radiusKm));
+            }
+            return false;
+        }
         case "$where": return typeof expected === "function" && Boolean(expected.call(document));
         default: return false;
     }
@@ -510,15 +524,30 @@ function sortValueReader(key) {
 export function sortData(data, sort) {
     if (data.length < 2) return data.sort();
 
-    const fields = Array.from(sort, ({ key, direction }) => ({
-        read: sortValueReader(key),
-        direction: direction === "desc" ? "desc" : "asc",
-        arrayKeys: new WeakMap()
-    }));
+    const fields = Array.from(sort, ({ key, direction, near }) => {
+        const distances = near !== undefined ? new WeakMap() : undefined
+        const distance = near !== undefined ? (record, value) => {
+            if (record === null || typeof record !== "object") return geoDistance(value, near)
+            if (!distances.has(record)) distances.set(record, geoDistance(value, near))
+            return distances.get(record)
+        } : undefined
+        return {
+            read: sortValueReader(key),
+            direction: direction === "desc" ? "desc" : "asc",
+            arrayKeys: new WeakMap(),
+            distance
+        }
+    })
 
     return data.sort((a, b) => {
-        for (const { read, direction, arrayKeys } of fields) {
-            const comparison = compareMongoValues(read(a), read(b), direction, arrayKeys);
+        for (const { read, direction, arrayKeys, distance } of fields) {
+            let left = read(a), right = read(b)
+            if (distance) {
+                left = distance(a, left); right = distance(b, right)
+                if (Number.isFinite(left) !== Number.isFinite(right)) return Number.isFinite(left) ? -1 : 1
+                if (!Number.isFinite(left) && !Number.isFinite(right)) continue
+            }
+            const comparison = compareMongoValues(left, right, direction, arrayKeys);
             if (comparison) return direction === "desc" ? -comparison : comparison;
         }
         return 0;
