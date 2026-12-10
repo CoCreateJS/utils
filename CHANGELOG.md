@@ -1,3 +1,16 @@
+# [3.1.0](https://github.com/CoCreateJS/utils/compare/v3.0.0...v3.1.0) (2026-12-10)
+
+
+### Bug Fixes
+
+* update dependencies and release automation ([c2739c5](https://github.com/CoCreateJS/utils/commit/c2739c5b64743b6df4a8f139a13d42bf4067cfbc))
+* **utils:** defer HTML entity decoding to browser ([f4e27dc](https://github.com/CoCreateJS/utils/commit/f4e27dc78d5785544a29ee3eb317ae5fcba94863))
+
+
+### Features
+
+* **query:** add geospatial predicates and sorting ([420525d](https://github.com/CoCreateJS/utils/commit/420525de37196b08af89204051f15fae71b7ad08))
+
 # [3.0.0](https://github.com/CoCreateJS/utils/compare/v2.0.3...v3.0.0) (2026-12-04)
 
 
@@ -2260,4 +2273,3 @@
 # Unreleased
 
 - Removed the event factory export. Shared programmatic event registration and dispatch now belong to `@cocreate/events`.
-
