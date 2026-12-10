@@ -54,6 +54,6 @@
   },
   "sideEffects": false,
   "devDependencies": {
-    "@cocreate/webpack": "^3.0.0"
+    "@cocreate/webpack": "^3.0.1"
   }
 }
