@@ -1,3 +1,10 @@
+## [3.1.1](https://github.com/CoCreateJS/utils/compare/v3.1.0...v3.1.1) (2026-12-10)
+
+
+### Bug Fixes
+
+* update CoCreate dependency ranges ([d8aa61f](https://github.com/CoCreateJS/utils/commit/d8aa61fd58e23337ef430c8d3ffdc3e4e77e4674))
+
 # [3.1.0](https://github.com/CoCreateJS/utils/compare/v3.0.0...v3.1.0) (2026-12-10)
 
 
