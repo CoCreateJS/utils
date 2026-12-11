@@ -254,7 +254,7 @@ function normalizeInfoPayload(rawData = {}, sourceProvider = "unknown", isPartia
 /**
  * Internal resolver that attempts provider endpoints sequentially.
  */
-async function fetchClientInfo(options = {}) {
+async function fetchLocation(options = {}) {
     const timeout = options.timeout || DEFAULT_TIMEOUT_MS;
 
     // Single iteration loop over ordered JSON providers
@@ -295,7 +295,7 @@ let cachedInfoPayload = null;
  * @param {boolean} [options.bypassCache=false] Force a fresh network request
  * @returns {Promise<Object>} Standardized location object
  */
-export async function getClientInfo(options = {}) {
+export async function getLocation(options = {}) {
     const { bypassCache = false } = options;
 
     // 1. Return existing in-memory object reference if available
@@ -325,7 +325,7 @@ export async function getClientInfo(options = {}) {
     }
 
     // 4. Fetch fresh network data, assign to cachedInfoPayload, and persist to sessionStorage
-    cachedInfoPromise = fetchClientInfo(options).then((info) => {
+    cachedInfoPromise = fetchLocation(options).then((info) => {
         cachedInfoPayload = info;
         cachedInfoPromise = null;
 
@@ -348,10 +348,10 @@ export async function getClientInfo(options = {}) {
 // Automatically listen for browser network reconnects to refresh location data
 if (isBrowser) {
     window.addEventListener("online", () => {
-        getClientInfo({ bypassCache: true }).catch(() => {
+        getLocation({ bypassCache: true }).catch(() => {
             // Suppress background reconnect error
         });
     });
 }
 
-export default getClientInfo;
+export default getLocation;

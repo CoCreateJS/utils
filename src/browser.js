@@ -21,7 +21,7 @@
  * @public
  * @environment client
  */
-export { getClientInfo } from "./modules/getClientInfo.js";
+export { getLocation } from "./modules/getLocation.js";
 /**
  * Collects values from elements with key or {prefix}-key and converts dotted keys into nested objects.
  *
@@ -242,7 +242,7 @@ export { renderValue } from "./modules/renderValue.js";
  */
 export { hasSelection } from "./modules/dom/selection.js";
 
-import { getClientInfo } from "./modules/getClientInfo.js";
+import { getLocation } from "./modules/getLocation.js";
 import { getData } from "./modules/dom/getData.js";
 import { setData } from "./modules/dom/setData.js";
 import { cloudProviders } from "./modules/cloudProviders.js";
@@ -276,7 +276,7 @@ import * as valueHandlers from "./modules/valueHandler.js";
 const utils = {
     ...valueHandlers,
     ...fileUtils,
-    getClientInfo,
+    getLocation,
     getData,
     setData,
     cloudProviders,

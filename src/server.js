@@ -28,7 +28,8 @@ export { cloudProviders } from "./modules/cloudProviders.js";
  * @public
  * @environment server
  */
-export { getClientInfo } from "./modules/getClientInfo.js";
+export { getLocation } from "./modules/getLocation.js";
+export { getDeployment } from "./modules/getDeployment.js";
 /**
  *
  * @public
@@ -209,7 +210,8 @@ export { HTMLScanner } from "./modules/html/html-scanner.js";
  */
 export { getAttributes, getAttributeNames, setAttributeNames } from "./modules/dom/attributes.js";
 import { cloudProviders } from "./modules/cloudProviders.js";
-import { getClientInfo } from "./modules/getClientInfo.js";
+import { getLocation } from "./modules/getLocation.js";
+import { getDeployment } from "./modules/getDeployment.js";
 import { getRelativePath } from "./modules/getRelativePath.js";
 import { getClockOffset } from "./modules/date/getClockOffset.js";
 import { ObjectId } from "./modules/id/ObjectId.js";
@@ -240,7 +242,8 @@ const utils = {
     ...valueHandlers,
     ...fileUtils,
     cloudProviders,
-    getClientInfo,
+    getLocation,
+    getDeployment,
     getRelativePath,
 	getClockOffset,
     ObjectId,
