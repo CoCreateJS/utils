@@ -59,6 +59,69 @@ const { uid, ObjectId } = require("@cocreate/utils");
 const { getValueFromObject } = require("@cocreate/utils/getValueFromObject");
 ```
 
+## Location and deployment discovery
+
+### `getLocation(options = {})`
+
+Available in browsers and Node.js. Resolves IP-based geographic and network
+metadata for the current runtime.
+
+```js
+import { getLocation } from "@cocreate/utils";
+
+const location = await getLocation();
+const refreshed = await getLocation({ bypassCache: true, timeout: 3000 });
+```
+
+The normalized location object includes:
+
+| Fields | Description |
+| --- | --- |
+| `ip` | Discovered IP address, or local fallback |
+| `city`, `region`, `country`, `countryCode`, `continent` | Geographic metadata |
+| `latitude`, `longitude` | Approximate geographic coordinates |
+| `timezone`, `org` | Time zone and network organization |
+| `source`, `timestamp` | Discovery source and timestamp |
+| `isPartial`, `isLocal` | Partial-result and local-fallback indicators |
+
+The default timeout is 3000 milliseconds per provider request. Results are
+cached in memory, and browsers also reuse sessionStorage and refresh on network
+reconnection. Set `bypassCache: true` to request fresh data. Unavailable
+providers are tried in sequence before falling back to a local or loopback IP.
+IP-derived location is approximate and fields may be unavailable.
+
+### `getDeployment(fallbackId, existing = {})`
+
+Available only in Node.js. Discovers the hosting environment and internally
+calls `getLocation()` concurrently with infrastructure discovery. Consumers
+do not need to call both functions to construct a deployment.
+
+```js
+import { getDeployment } from "@cocreate/utils";
+
+const deployment = await getDeployment(server.id, server.deployment);
+server.deployment = deployment;
+server.ip = deployment.location.ip;
+```
+
+The returned object contains `provider`, `region`, `zone`, `id`, `type`,
+and the nested `location` object described above, alongside existing
+deployment metadata. The top-level region identifies the hosting provider's
+region; the nested region describes geographic location. The deployment ID
+identifies the provider resource when available, with `fallbackId` used for
+local or configured fallback identity.
+
+Discovery probes supported cloud metadata services, then bare-metal identity,
+environment configuration and local fallback. Known discovered values enrich
+the existing deployment without dropping configured cloud, DNS or capacity
+metadata. A local or bare-metal fallback does not replace a saved deployment
+from a different provider. Location fields are merged with existing location
+metadata, with newly returned fields taking precedence.
+
+CoCreate Server owns deployment initialization and worker inheritance.
+CoCreate Cluster consumes that context; Socket Client uses `getLocation()`
+independently.
+
 ## Dot notation arrays
 
 `dotNotationToObject(data, target)` merges dotted paths into `target` and
@@ -262,6 +325,7 @@ npm run build:umd
 # Table of Contents
 
 -   [Table of Contents](#table-of-contents)
+-   [Location and deployment discovery](#location-and-deployment-discovery)
 -   [Querying and Sorting](#querying-and-sorting)
 -   [Announcements](#announcements)
 -   [Roadmap](#roadmap)
