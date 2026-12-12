@@ -64,6 +64,32 @@ export function uuid() {
 }
 
 /**
+ * Extracts the UTC Unix timestamp from a UUIDv7.
+ *
+ * Accepts the standard dashed form or its 32-character dashless form.
+ *
+ * @param {string} value - A UUIDv7 string.
+ * @returns {number} The Unix timestamp in milliseconds.
+ * @throws {TypeError} If value is not a valid UUIDv7 string.
+ */
+function decodeUuid(value) {
+    const dashed = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+    const dashless = /^[0-9a-f]{32}$/i;
+    if (typeof value !== "string" || (!dashed.test(value) && !dashless.test(value))) {
+        throw new TypeError("A dashed or dashless UUIDv7 is required.");
+    }
+
+    const hex = value.replaceAll("-", "");
+    if (hex[12].toLowerCase() !== "7" || !/[89ab]/i.test(hex[16])) {
+        throw new TypeError("A valid UUIDv7 is required.");
+    }
+    return Number.parseInt(hex.slice(0, 12), 16);
+}
+
+/** Decode a UUIDv7 to its Unix timestamp in milliseconds. */
+uuid.decode = decodeUuid;
+
+/**
  * Generates a random hexadecimal unique identifier.
  *
  * @param {number} [length=8] - The desired identifier length (maximum 36).
