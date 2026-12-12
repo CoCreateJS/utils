@@ -1,5 +1,5 @@
 import { geoWithinBox, geoWithinPolygon, geoWithinRadius } from "./geo.js";
-import { prepareDistance } from "./vector.js";
+import { prepareDistance, prepareSimilarity } from "./vector.js";
 
 // Equality
 
@@ -137,14 +137,15 @@ function matchesRegex(value, expression) {
     return Array.isArray(value) ? value.some(matches) : matches(value);
 }
 
-function compileDistance(expected) {
+function compileDistance(expected, similarity = false) {
     if (!expected || typeof expected !== "object" || Array.isArray(expected) ||
         !Object.hasOwn(expected, "center")) return () => false;
     const comparisons = Object.keys(expected).filter(key => key !== "center" && key !== "metric");
     if (!comparisons.length || comparisons.some(key =>
         !["$eq", "$ne", "$lt", "$lte", "$gt", "$gte"].includes(key) ||
         !Number.isFinite(expected[key]))) return () => false;
-    const distance = prepareDistance(expected.center, expected.metric);
+    if (!similarity && expected.metric === "dot") return () => false;
+    const distance = (similarity ? prepareSimilarity : prepareDistance)(expected.center, expected.metric);
     const conditions = comparisons.map(key => [key, expected[key]]);
     return value => {
         const result = distance(value);
@@ -198,6 +199,7 @@ function matchQueryOperator(value, operator, expected, options, document) {
                     ? value.some(item => typeof item === "number" && item % expected[0] === expected[1])
                     : typeof value === "number" && value % expected[0] === expected[1]);
         case "$distance": return compileDistance(expected)(value);
+        case "$similarity": return compileDistance(expected, true)(value);
         case "$geoWithin": {
             if (!expected || typeof expected !== "object") return false;
             const shapes = ["$box", "$polygon", "$radius"].filter(shape => Object.hasOwn(expected, shape))
@@ -275,8 +277,8 @@ function compileField(condition) {
             const options = condition.$options;
             let expression;
             conditions.push(value => matchesRegex(value, expression ??= createQueryRegex(expected, options)));
-        } else if (operator === "$distance") {
-            conditions.push(compileDistance(expected));
+        } else if (operator === "$distance" || operator === "$similarity") {
+            conditions.push(compileDistance(expected, operator === "$similarity"));
         } else if (!operator.startsWith("$")) {
             const read = prepareQueryPath(operator);
             const matches = compileField(expected);
@@ -547,8 +549,10 @@ function sortValueReader(key) {
 export function sortData(data, sort) {
     if (data.length < 2) return data.sort();
 
-    const fields = Array.from(sort, ({ key, direction, near, metric }) => {
-        const measure = near !== undefined ? prepareDistance(near, metric === undefined ? "haversine" : metric) : undefined
+    const fields = Array.from(sort, ({ key, direction, near, metric, similarity }) => {
+        const measure = near !== undefined ? (similarity === true || metric === "dot"
+            ? prepareSimilarity(near, metric)
+            : prepareDistance(near, metric === undefined ? "haversine" : metric)) : undefined
         const distances = near !== undefined ? new WeakMap() : undefined
         const distance = near !== undefined ? (record, value) => {
             if (record === null || typeof record !== "object") return measure(value)
@@ -557,7 +561,7 @@ export function sortData(data, sort) {
         } : undefined
         return {
             read: sortValueReader(key),
-            direction: direction === "desc" ? "desc" : "asc",
+            direction: direction === "desc" || (direction === undefined && near !== undefined && (similarity === true || metric === "dot")) ? "desc" : "asc",
             arrayKeys: new WeakMap(),
             distance
         }

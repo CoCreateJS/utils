@@ -31,3 +31,18 @@ test("vector sorting and legacy geographic sorting", () => {
     }
     assert.deepEqual(sortData([{v:[2,0]},{v:[1,0]}], [{key:"v",near:[0,0]}]).map(x=>x.v),[[1,0],[2,0]]);
 });
+
+ test("Chebyshev and similarity predicates and sorting", () => {
+    assert.equal(vectorDistance([10,20,30], [12,25,31], "chebyshev"), 5);
+    const query = {v: {$similarity: {center:[1,2], metric:"dot", $gte:5}}};
+    for (const [v, expected] of [[[1,2],true], [[0,1],false], [[1],false]]) {
+        assert.equal(queryData({v},query),expected);
+        assert.equal(compileQuery(query)({v}),expected);
+    }
+    const cosine = {v: {$similarity: {center:[1,0], $gte:0.9}}};
+    assert.equal(queryData({v:[2,0]},cosine),true);
+    assert.equal(compileQuery(cosine)({v:[0,1]}),false);
+    assert.equal(queryData({v:[1,2]}, {v:{$distance:{center:[1,2],metric:"dot",$gte:0}}}),false);
+    const data = [{v:[1,0]}, {v:[3,0]}, {v:[0]}];
+    assert.deepEqual(sortData(data,[{key:"v",near:[1,0],metric:"dot"}]).map(x=>x.v),[[3,0],[1,0],[0]]);
+});
