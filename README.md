@@ -250,6 +250,42 @@ either direction.
 It is separate from structured `queryData` filtering and can be applied after
 a record satisfies the structured query.
 
+### Vector querying and sorting
+
+Vectors are nonempty arrays of finite numbers with matching dimensions.
+The CoCreate-specific `$distance` and `$similarity` operators compare one
+field against a supplied `center` using one or more numeric comparison
+operators (`$eq`, `$ne`, `$lt`, `$lte`, `$gt`, `$gte`).
+Both work with `queryData` and `compileQuery`.
+
+```js
+const filter = {
+    embedding: {
+        $similarity: { center: [1, 2, 3], metric: "cosine", $gte: 0.85 }
+    }
+};
+const matches = compileQuery(filter);
+const sorted = sortData(records.filter(matches), [{
+    key: "embedding", near: [1, 2, 3], metric: "cosine", similarity: true
+}]);
+```
+
+Distance metrics: `euclidean` (filter default), `manhattan`, `chebyshev`,
+`cosine` (one minus cosine similarity), and `haversine` (kilometers).
+Similarity metrics: `cosine` (default, -1 to 1) and `dot` (dot product).
+Dot product is not a distance metric. Zero vectors are invalid for cosine.
+Invalid inputs do not match positive distance or similarity predicates and
+sort last in proximity sorts in either direction.
+
+For sorting, `near` without a metric retains geographic Haversine behavior.
+Set a vector metric explicitly, or set `similarity: true` for cosine
+similarity by default. Dot product selects similarity automatically.
+Distance defaults to ascending and similarity to descending; explicit
+direction overrides the default. Secondary sort fields break ties.
+
+These are exact pairwise comparisons, not vector indexes or aggregation.
+Storage adapters must preserve these semantics before pagination.
+
 ### Multi-field sorting
 
 `sortData(data, sort)` applies sort fields in their declared order:

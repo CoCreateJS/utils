@@ -46,3 +46,15 @@ test("vector sorting and legacy geographic sorting", () => {
     const data = [{v:[1,0]}, {v:[3,0]}, {v:[0]}];
     assert.deepEqual(sortData(data,[{key:"v",near:[1,0],metric:"dot"}]).map(x=>x.v),[[3,0],[1,0],[0]]);
 });
+
+test("strict distance contract and numerical extremes", () => {
+    assert.ok(Number.isNaN(vectorDistance([1,2],[1,2],"dot")));
+    assert.equal(vectorDistance([1e200,0],[0,0]),1e200);
+    assert.equal(vectorDistance([1e-200,0],[0,0]),1e-200);
+    const query = {"nested.v": {$similarity:{center:[1,0],$gte:0.9}}};
+    const records = [{nested:{v:[1,0]}},{nested:{v:[0,1]}},{nested:{v:[0,0]}},{}];
+    assert.deepEqual(records.map(x=>queryData(x,query)),[true,false,false,false]);
+    assert.deepEqual(records.map(compileQuery(query)),[true,false,false,false]);
+    const tied = [{id:2,v:[1,0]},{id:1,v:[1,0]},{id:3,v:[0]}];
+    assert.deepEqual(sortData(tied,[{key:"v",near:[1,0],metric:"cosine",similarity:true},{key:"id",direction:"asc"}]).map(x=>x.id),[1,2,3]);
+});

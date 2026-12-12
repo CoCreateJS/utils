@@ -144,7 +144,6 @@ function compileDistance(expected, similarity = false) {
     if (!comparisons.length || comparisons.some(key =>
         !["$eq", "$ne", "$lt", "$lte", "$gt", "$gte"].includes(key) ||
         !Number.isFinite(expected[key]))) return () => false;
-    if (!similarity && expected.metric === "dot") return () => false;
     const distance = (similarity ? prepareSimilarity : prepareDistance)(expected.center, expected.metric);
     const conditions = comparisons.map(key => [key, expected[key]]);
     return value => {

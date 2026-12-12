@@ -1,7 +1,7 @@
 // Pairwise distance primitives. Invalid inputs return NaN.
 import { geoDistance } from "./geo.js";
 
-export function prepareDistance(center, metric = "euclidean") {
+function prepareMeasure(center, metric) {
     if (metric === "haversine") return value => geoDistance(value, center);
     if (!["euclidean", "manhattan", "cosine", "chebyshev", "dot"].includes(metric) ||
         !Array.isArray(center) || !center.length) return () => NaN;
@@ -31,10 +31,17 @@ export function prepareDistance(center, metric = "euclidean") {
                 const delta = Math.abs(value[i] - reference[i]);
                 if (metric === "manhattan") sum += delta;
                 else if (metric === "chebyshev") sum = Math.max(sum, delta);
-                else sum = Math.hypot(sum, delta);
+                else sum += delta * delta;
             }
         }
-        if (metric !== "cosine") return sum;
+        if (metric === "euclidean") {
+            if (Number.isFinite(sum) && sum > 0) return Math.sqrt(sum);
+            // Recover from overflow or underflow in squared differences.
+            let distance = 0;
+            for (let i = 0; i < value.length; i++) distance = Math.hypot(distance, value[i] - reference[i]);
+            return distance;
+        }
+        if (metric !== "cosine") return Number.isFinite(sum) ? sum : NaN;
         if (!valueScale) return NaN;
         for (let i = 0; i < value.length; i++) {
             const component = value[i] / valueScale;
@@ -45,6 +52,10 @@ export function prepareDistance(center, metric = "euclidean") {
     };
 }
 
+export function prepareDistance(center, metric = "euclidean") {
+    return metric === "dot" ? () => NaN : prepareMeasure(center, metric);
+}
+
 export function vectorDistance(value, center, metric = "euclidean") {
     return prepareDistance(center, metric)(value);
 }
@@ -52,6 +63,6 @@ export function vectorDistance(value, center, metric = "euclidean") {
 // Similarity scores increase with relevance; distance decreases.
 export function prepareSimilarity(center, metric = "cosine") {
     if (metric !== "cosine" && metric !== "dot") return () => NaN;
-    const measure = prepareDistance(center, metric);
+    const measure = prepareMeasure(center, metric);
     return metric === "dot" ? measure : value => 1 - measure(value);
 }
