@@ -20,15 +20,15 @@ const isBrowser = typeof window !== 'undefined' && typeof window.document !== 'u
 const hexByte = Array.from({ length: 256 }, (_, byte) => byte.toString(16).padStart(2, "0"));
 
 /**
- * Generates an RFC 9562 compliant UUID Version 7 (Universally Unique Identifier).
+ * Generates a compact UUID Version 7 (Universally Unique Identifier) using RFC 9562 bit layout.
  * 
- * UUIDv7 stores the Unix timestamp in its most significant 48 bits, so standard
+ * UUIDv7 stores the Unix timestamp in its most significant 48 bits, so compact
  * UUID strings sort chronologically at millisecond resolution.
  *
- * @returns {string} A standard 36-character UUIDv7.
+ * @returns {string} A compact 32-character lowercase hexadecimal UUIDv7 without dashes.
  * 
  * @example
- * // Returns standard UUIDv7: "0194f6c0-7c00-7abc-8def-0123456789ab"
+ * // Returns compact UUIDv7: "0194f6c07c007abc8def0123456789ab"
  * uuid(); 
  * 
  */
@@ -55,10 +55,10 @@ export function uuid() {
     bytes[6] = (bytes[6] & 0x0f) | 0x70;
     bytes[8] = (bytes[8] & 0x3f) | 0x80;
 
-    return hexByte[bytes[0]] + hexByte[bytes[1]] + hexByte[bytes[2]] + hexByte[bytes[3]] + "-" +
-        hexByte[bytes[4]] + hexByte[bytes[5]] + "-" +
-        hexByte[bytes[6]] + hexByte[bytes[7]] + "-" +
-        hexByte[bytes[8]] + hexByte[bytes[9]] + "-" +
+    return hexByte[bytes[0]] + hexByte[bytes[1]] + hexByte[bytes[2]] + hexByte[bytes[3]] +
+        hexByte[bytes[4]] + hexByte[bytes[5]] +
+        hexByte[bytes[6]] + hexByte[bytes[7]] +
+        hexByte[bytes[8]] + hexByte[bytes[9]] +
         hexByte[bytes[10]] + hexByte[bytes[11]] + hexByte[bytes[12]] +
         hexByte[bytes[13]] + hexByte[bytes[14]] + hexByte[bytes[15]];
 }
@@ -67,7 +67,7 @@ export function uuid() {
  * Generates a random hexadecimal unique identifier.
  *
  * @param {number} [length=8] - The desired identifier length (maximum 36).
- * @returns {string} A random hexadecimal identifier.
+ * @returns {string} A random hexadecimal identifier without dashes.
  */
 export function uid(length = 8) {
     const targetLength = Math.max(0, Math.min(Math.floor(Number(length) || 0), 36));
