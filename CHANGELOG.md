@@ -1,3 +1,15 @@
+# [3.2.0](https://github.com/CoCreateJS/utils/compare/v3.1.1...v3.2.0) (2026-12-13)
+
+
+### Bug Fixes
+
+* generate compact UUIDv7 identifiers without dashes ([b6cc012](https://github.com/CoCreateJS/utils/commit/b6cc012b14c5c33470cf037045b54d58500a64d9))
+
+
+### Features
+
+* **utils:** decode UUIDv7 timestamps ([2d5ef52](https://github.com/CoCreateJS/utils/commit/2d5ef52cf8792133ce75a12fd863f7448d2f7fc6))
+
 ## [3.1.1](https://github.com/CoCreateJS/utils/compare/v3.1.0...v3.1.1) (2026-12-10)
 
 
