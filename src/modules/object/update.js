@@ -277,7 +277,7 @@ export function mergeUpdateChanges(previous, next) {
 
 const plainObject = value => value !== null && typeof value === "object" &&
     (Object.getPrototypeOf(value) === Object.prototype || Object.getPrototypeOf(value) === null);
-const protectedUpdateFields = new Set(["uuid", "_id", "root", "parent", "updated"]);
+const protectedUpdateFields = new Set(["uuid", "root", "parent", "updated"]);
 
 function parseTimestamp(value) {
     if (value === undefined || value === null) return undefined;
