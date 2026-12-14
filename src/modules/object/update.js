@@ -364,7 +364,7 @@ export async function applyUpdate(object, input, { apply = createUpdate } = {}) 
 
     if (!stale) {
         if (!Object.keys(update).length) return { object, mutation: undefined };
-        const result = await apply(object, update);
+        const result = await apply(object, update, { timestamp: incoming.timestamp, stale: false });
         if (result === false) throw new TypeError("Invalid update");
         return { object, mutation: update };
     }
@@ -375,7 +375,7 @@ export async function applyUpdate(object, input, { apply = createUpdate } = {}) 
     if (createUpdate(candidate, accepted) === false) throw new TypeError("Invalid stale update");
     const changes = createUpdateChanges(object, candidate);
     if (Object.keys(changes).length) {
-        const result = await apply(object, changes);
+        const result = await apply(object, changes, { timestamp: incoming.timestamp, stale: true });
         if (result === false) throw new TypeError("Invalid stale update");
     }
     const by = updateBy(update);
