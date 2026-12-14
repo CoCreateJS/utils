@@ -273,7 +273,13 @@ import { hasSelection } from "./modules/dom/selection.js";
 import * as fileUtils from "./modules/file/index.js";
 import * as valueHandlers from "./modules/valueHandler.js";
 
+import { xmlToObject } from "./modules/xml/xmlToObject.js";
+import { objectToXml } from "./modules/xml/objectToXml.js";
+export { xmlToObject, objectToXml };
+
 const utils = {
+    xmlToObject,
+    objectToXml,
     ...valueHandlers,
     ...fileUtils,
     getLocation,
