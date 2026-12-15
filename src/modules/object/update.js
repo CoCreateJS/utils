@@ -352,7 +352,7 @@ function olderAssignments(object, update) {
 }
 
 /** Apply and reconcile a CoCreate update while retaining its accepted mutation. */
-export async function applyUpdate(object, input, { apply = createUpdate } = {}) {
+export async function applyUpdate(object, input, { apply = (object, update) => createUpdate(object, update) } = {}) {
     if (object === null || typeof object !== "object") throw new TypeError("Update target must be an object");
     if (!plainObject(input)) throw new TypeError("Update must be an object");
     if (typeof apply !== "function") throw new TypeError("Update apply handler must be a function");
