@@ -580,3 +580,72 @@ export function sortData(data, sort) {
         return 0;
     });
 }
+
+// Group selection preserves the incoming order and original objects.
+export function groupData(data, group) {
+    if (group == null) return data;
+    const groups = Array.isArray(group) ? group : [group];
+    for (const { key, limit = 1 } of groups) {
+        if (typeof key !== "string" || !key)
+            throw new TypeError("Invalid group key");
+        if (!Number.isSafeInteger(limit) || limit < 0)
+            throw new TypeError("Invalid group limit");
+        if (limit === 0) continue;
+
+        const read = prepareQueryPath(key);
+        const counts = new Map();
+        const result = [];
+        for (const object of data) {
+            const value = read(object);
+            const count = counts.get(value) ?? 0;
+            if (count >= limit) continue;
+            counts.set(value, count + 1);
+            result.push(object);
+        }
+        data = result;
+    }
+    return data;
+}
+
+// Projection retains nested paths without modifying the source.
+export function keyData(data, key) {
+    if (key == null) return data;
+    const paths = Array.isArray(key) ? key : [key];
+    const root = new Map();
+    for (const path of paths) {
+        if (typeof path !== "string" || !path)
+            throw new TypeError("Invalid projection key");
+        const keys = queryPathKeys(path);
+        if (keys.some(part => !part || part === "__proto__"))
+            throw new TypeError("Invalid projection path");
+        let node = root;
+        for (let i = 0; i < keys.length; i++) {
+            const part = keys[i];
+            if (i === keys.length - 1) {
+                node.set(part, null);
+            } else {
+                if (!node.has(part)) node.set(part, new Map());
+                node = node.get(part);
+                if (node === null) break;
+            }
+        }
+    }
+
+    function project(source, node) {
+        const result = Array.isArray(source) ? [] : {};
+        if (source === null || typeof source !== "object") return result;
+        for (const [part, children] of node) {
+            if (!Object.hasOwn(source, part) ||
+                (Array.isArray(source) && !/^\d+$/.test(part))) continue;
+            const value = source[part];
+            if (children === null) {
+                result[part] = value;
+            } else if (value !== null && typeof value === "object") {
+                const nested = project(value, children);
+                if (Object.keys(nested).length) result[part] = nested;
+            }
+        }
+        return result;
+    }
+    return project(data, root);
+}
