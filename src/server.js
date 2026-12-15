@@ -30,6 +30,7 @@ export { cloudProviders } from "./modules/cloudProviders.js";
  */
 export { getLocation } from "./modules/getLocation.js";
 export { getDeployment } from "./modules/getDeployment.js";
+export { getLocalIp } from "./modules/getLocalIp.js";
 /**
  *
  * @public
@@ -210,6 +211,7 @@ export { getAttributes, getAttributeNames, setAttributeNames } from "./modules/d
 import { cloudProviders } from "./modules/cloudProviders.js";
 import { getLocation } from "./modules/getLocation.js";
 import { getDeployment } from "./modules/getDeployment.js";
+import { getLocalIp } from "./modules/getLocalIp.js";
 import { getRelativePath } from "./modules/getRelativePath.js";
 import { getClockOffset } from "./modules/date/getClockOffset.js";
 import { ObjectId } from "./modules/id/ObjectId.js";
@@ -248,6 +250,7 @@ const utils = {
     cloudProviders,
     getLocation,
     getDeployment,
+    getLocalIp,
     getRelativePath,
 	getClockOffset,
     ObjectId,
