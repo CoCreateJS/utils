@@ -192,6 +192,7 @@ export { queryElements, queryElementsAll, checkMediaQueries } from "./modules/do
  * @environment client
  */
 export { queryData, compileQuery, searchData, sortData, isEqualArray, isEqualObject } from "./modules/object/query.js";
+export { Statistics, Vector, Spatial, Density, createCentroidAccumulator } from "./modules/mathematics.js";
 export { coordinates, geoDistance, geoRadiusBounds, geoWithinBox, geoWithinRadius, geoWithinPolygon } from "./modules/object/geo.js";
 /**
  *
