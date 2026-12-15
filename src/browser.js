@@ -60,7 +60,6 @@ export { getClockOffset } from "./modules/date/getClockOffset.js";
  * @environment client
  */
 export { ObjectId } from "./modules/id/ObjectId.js";
-export { documentSelector } from "./modules/id/documentSelector.js";
 /**
  *
  * @public
@@ -250,7 +249,6 @@ import { cloudProviders } from "./modules/cloudProviders.js";
 import { getRelativePath } from "./modules/getRelativePath.js";
 import { getClockOffset } from "./modules/date/getClockOffset.js";
 import { ObjectId } from "./modules/id/ObjectId.js";
-import { documentSelector } from "./modules/id/documentSelector.js";
 import { uuid } from "./modules/id/uuid.js";
 import { ulid, ulidDecode } from "./modules/id/ulid.js";
 import { checkValue } from "./modules/checkValue.js";
@@ -291,7 +289,6 @@ const utils = {
     getRelativePath,
 	getClockOffset,
     ObjectId,
-    documentSelector,
     uuid,
     ulid,
     ulidDecode,
