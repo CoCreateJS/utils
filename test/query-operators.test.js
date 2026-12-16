@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { compileQuery, queryData, groupData, keyData, sortData } from '../src/modules/object/query.js';
+import { compileQuery, queryData, groupData, keyData, compileGroup, compileKey, sortData } from '../src/modules/object/query.js';
 
 const cases = [
     ['eq number', { v: 2 }, { v: { $eq: 2 } }, true],
@@ -148,4 +148,13 @@ test('keyData supports numeric inclusion and exclusion without mutation', () => 
     assert.equal(keyData(data, {}), data);
     assert.throws(() => keyData(data, { name: 1, password: 0 }));
     assert.throws(() => keyData(data, { name: 2 }));
+});
+
+test('prepared group and key functions preserve sequential selection and request isolation', () => {
+    const rows = [{ team: 'a', rank: 1 }, { team: 'a', rank: 2 }, { team: 'b', rank: 1 }];
+    const groups = [{ key: 'team', limit: 1 }, { key: 'rank', limit: 1 }];
+    assert.deepEqual(rows.filter(compileGroup(groups)), [rows[0]]);
+    assert.deepEqual(rows.filter(compileGroup(groups)), [rows[0]]);
+    const project = compileKey({ rank: 1 });
+    assert.deepEqual(rows.map(project), [{ rank: 1 }, { rank: 2 }, { rank: 1 }]);
 });
