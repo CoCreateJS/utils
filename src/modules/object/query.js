@@ -604,7 +604,9 @@ export function compileGroup(group) {
 }
 
 export function groupData(data, group) {
-    return group == null ? data : data.filter(compileGroup(group));
+    const select = compileGroup(group);
+    const groups = group == null ? [] : Array.isArray(group) ? group : [group];
+    return groups.some(({ limit = 1 }) => limit !== 0) ? data.filter(select) : data;
 }
 
 // Projection retains nested paths without modifying the source.
