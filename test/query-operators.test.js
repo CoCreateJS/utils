@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { compileQuery, queryData } from '../src/modules/object/query.js';
+import { compileQuery, queryData, groupData, keyData, sortData } from '../src/modules/object/query.js';
 
 const cases = [
     ['eq number', { v: 2 }, { v: { $eq: 2 } }, true],
@@ -98,4 +98,39 @@ test('compiled query agrees with direct query for array queries and cross-record
     for (let i = 0; i < 3; i++)
         for (const record of records)
             assert.equal(matches(record), queryData(record, query));
+});
+
+
+test('groupData retains sorted objects and independent group limits', () => {
+    const data = [{ cluster: 'a', load: 8 }, { cluster: 'b', load: 3 },
+        { cluster: 'a', load: 1 }, { cluster: 'b', load: 4 }];
+    const sorted = sortData([...data], [{ key: 'load', direction: 'asc' }]);
+    assert.deepEqual(groupData(sorted, { key: 'cluster' }), [data[2], data[1]]);
+    assert.equal(groupData(sorted, [{ key: 'cluster', limit: 0 }]), sorted);
+    assert.deepEqual(groupData(sorted, [{ key: 'cluster', limit: 2 }]), sorted);
+    assert.equal(groupData(sorted, { key: 'cluster' })[0], data[2]);
+    assert.throws(() => groupData(data, { key: 'cluster', limit: -1 }));
+});
+
+test('groupData handles nested keys, missing values and sequential clauses', () => {
+    const data = [{ x: { id: 1 }, y: 'a' }, { x: { id: '1' }, y: 'a' },
+        { x: { id: null }, y: 'b' }, { y: 'c' }, { y: 'd' }];
+    assert.deepEqual(groupData(data, { key: 'x.id' }), data.slice(0, 4));
+    assert.deepEqual(groupData(data, [{ key: 'x.id' }, { key: 'y' }]),
+        [data[0], data[2], data[3]]);
+    assert.deepEqual(groupData([], { key: 'x' }), []);
+});
+
+test('keyData preserves nested shape and source objects', () => {
+    const data = { uuid: '1', address: { city: 'A', country: 'CR' },
+        items: [{ name: 'a', secret: 1 }, { name: 'b' }], empty: null };
+    assert.deepEqual(keyData(data, ['uuid', 'address.country', 'missing', 'empty']),
+        { uuid: '1', address: { country: 'CR' }, empty: null });
+    assert.deepEqual(keyData(data, 'items[0].name'), { items: [{ name: 'a' }] });
+    assert.deepEqual(keyData(data, ['address', 'address.city']), { address: data.address });
+    assert.deepEqual(keyData(data, ['address.city', 'address']), { address: data.address });
+    assert.deepEqual(keyData(data, []), {});
+    assert.equal(keyData(data), data);
+    assert.equal(data.items[0].secret, 1);
+    assert.throws(() => keyData(data, '__proto__.polluted'));
 });
