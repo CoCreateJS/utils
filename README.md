@@ -476,3 +476,35 @@ the browser and server entries. `createUpdate` still mutates/returns the complet
 target document; storage callers keep their existing contract.
 # Event registration and dispatch are provided by `@cocreate/events`. Import its shared API directly; Utils no longer exports an event factory.
 
+
+
+## Group selection and property projection
+
+Both helpers are available through the browser and server Utils entry points.
+
+```js
+import { groupData, keyData, sortData } from "@cocreate/utils";
+
+const selected = groupData(
+    sortData([...servers], [{ key: "load", direction: "asc" }]),
+    [{ key: "clusterId", limit: 1 }]
+);
+const result = selected.map(object => keyData(object, ["uuid", "host"]));
+```
+
+- `groupData(data, group)` accepts a descriptor or an ordered array of descriptors.
+  Each descriptor selects the first `limit` objects per key value, preserving
+  input order and object references. The default limit is 1; 0 is unlimited.
+  Multiple descriptors apply sequentially. Keys support dotted and numeric
+  bracket paths. Group equality uses JavaScript Map semantics (object keys
+  compare by identity; missing and undefined share a group).
+- `keyData(object, key)` accepts a path or array of paths. It returns a
+  projected object preserving nested structure and numeric array positions.
+  Missing paths are omitted; an empty path list returns an empty object for
+  object inputs. Selecting a parent includes its entire value and supersedes
+  descendant selections. Selected complete values are shared references, not
+  deep clones. Neither helper modifies the input. Omitted or null configuration
+  returns the input unchanged.
+
+These helpers do not depend on DB or perform pagination, persistence or
+replication.
