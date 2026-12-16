@@ -498,7 +498,10 @@ const result = selected.map(object => keyData(object, ["uuid", "host"]));
   Multiple descriptors apply sequentially. Keys support dotted and numeric
   bracket paths. Group equality uses JavaScript Map semantics (object keys
   compare by identity; missing and undefined share a group).
-- `keyData(object, key)` accepts a path or array of paths. It returns a
+- `keyData(object, key)` accepts a path, array of paths, or an object mapping paths to numeric
+  inclusion (1) or exclusion (0). Object projections must use one mode; mixed
+  modes and other values are rejected. An empty projection object returns the
+  input unchanged. Exclusion copies only affected containers. It returns a
   projected object preserving nested structure and numeric array positions.
   Missing paths are omitted; an empty path list returns an empty object for
   object inputs. Selecting a parent includes its entire value and supersedes
