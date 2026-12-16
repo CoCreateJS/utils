@@ -610,7 +610,19 @@ export function groupData(data, group) {
 // Projection retains nested paths without modifying the source.
 export function keyData(data, key) {
     if (key == null) return data;
-    const paths = Array.isArray(key) ? key : [key];
+    let exclude = false;
+    let paths;
+    if (typeof key === "object" && !Array.isArray(key)) {
+        paths = Object.keys(key);
+        if (!paths.length) return data;
+        exclude = key[paths[0]] === 0;
+        for (const path of paths) {
+            if (key[path] !== (exclude ? 0 : 1))
+                throw new TypeError("Projection must use either inclusion or exclusion");
+        }
+    } else {
+        paths = Array.isArray(key) ? key : [key];
+    }
     const root = new Map();
     for (const path of paths) {
         if (typeof path !== "string" || !path)
@@ -647,5 +659,16 @@ export function keyData(data, key) {
         }
         return result;
     }
-    return project(data, root);
+    function omit(source, node) {
+        if (source === null || typeof source !== "object") return source;
+        const result = Array.isArray(source) ? source.slice() : { ...source };
+        for (const [part, children] of node) {
+            if (!Object.hasOwn(source, part) ||
+                (Array.isArray(source) && !/^\d+$/.test(part))) continue;
+            if (children === null) delete result[part];
+            else result[part] = omit(source[part], children);
+        }
+        return result;
+    }
+    return exclude ? omit(data, root) : project(data, root);
 }
