@@ -134,3 +134,18 @@ test('keyData preserves nested shape and source objects', () => {
     assert.equal(data.items[0].secret, 1);
     assert.throws(() => keyData(data, '__proto__.polluted'));
 });
+
+test('keyData supports numeric inclusion and exclusion without mutation', () => {
+    const data = { uuid: '1', name: 'A', password: 'secret',
+        address: { city: 'A', country: 'CR' }, items: [{ name: 'a', secret: 1 }] };
+    assert.deepEqual(keyData(data, { name: 1, 'address.city': 1 }),
+        { name: 'A', address: { city: 'A' } });
+    assert.deepEqual(keyData(data, { password: 0, 'address.city': 0, 'items[0].secret': 0 }),
+        { uuid: '1', name: 'A', address: { country: 'CR' }, items: [{ name: 'a' }] });
+    assert.equal(data.password, 'secret');
+    assert.equal(data.address.city, 'A');
+    assert.equal(data.items[0].secret, 1);
+    assert.equal(keyData(data, {}), data);
+    assert.throws(() => keyData(data, { name: 1, password: 0 }));
+    assert.throws(() => keyData(data, { name: 2 }));
+});
