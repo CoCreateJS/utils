@@ -582,39 +582,39 @@ export function sortData(data, sort) {
 }
 
 // Group selection preserves the incoming order and original objects.
-export function groupData(data, group) {
-    if (group == null) return data;
-    const groups = Array.isArray(group) ? group : [group];
+export function compileGroup(group) {
+    const groups = group == null ? [] : Array.isArray(group) ? group : [group];
+    const stages = [];
     for (const { key, limit = 1 } of groups) {
         if (typeof key !== "string" || !key)
             throw new TypeError("Invalid group key");
         if (!Number.isSafeInteger(limit) || limit < 0)
             throw new TypeError("Invalid group limit");
-        if (limit === 0) continue;
-
-        const read = prepareQueryPath(key);
-        const counts = new Map();
-        const result = [];
-        for (const object of data) {
+        if (limit) stages.push({ read: prepareQueryPath(key), limit, counts: new Map() });
+    }
+    return object => {
+        for (const { read, limit, counts } of stages) {
             const value = read(object);
             const count = counts.get(value) ?? 0;
-            if (count >= limit) continue;
+            if (count >= limit) return false;
             counts.set(value, count + 1);
-            result.push(object);
         }
-        data = result;
-    }
-    return data;
+        return true;
+    };
+}
+
+export function groupData(data, group) {
+    return group == null ? data : data.filter(compileGroup(group));
 }
 
 // Projection retains nested paths without modifying the source.
-export function keyData(data, key) {
-    if (key == null) return data;
+export function compileKey(key) {
+    if (key == null) return data => data;
     let exclude = false;
     let paths;
     if (typeof key === "object" && !Array.isArray(key)) {
         paths = Object.keys(key);
-        if (!paths.length) return data;
+        if (!paths.length) return data => data;
         exclude = key[paths[0]] === 0;
         for (const path of paths) {
             if (key[path] !== (exclude ? 0 : 1))
@@ -670,5 +670,9 @@ export function keyData(data, key) {
         }
         return result;
     }
-    return exclude ? omit(data, root) : project(data, root);
+    return data => exclude ? omit(data, root) : project(data, root);
+}
+
+export function keyData(data, key) {
+    return compileKey(key)(data);
 }
