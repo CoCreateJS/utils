@@ -239,21 +239,6 @@ export function queryElements({ element, prefix, selector } = {}) {
 	}
 }
 
-export function queryElementsAll({ element, prefix, selector } = {}) {
-	if (!element) return [];
-
-	if (!selector && element?.nodeType === 1) {
-		const queryName = prefix == null ? null : `${prefix}query`;
-		if (!queryName || !element.hasAttribute(queryName)) return [];
-		selector = element.attributes.getNamedItem(queryName)?.value;
-	}
-
-	if (typeof selector !== "string" || !selector.trim()) return [];
-
-	const allSelectors = splitSelector(selector, /,/)
-		.map((item) => item.trim())
-		.map((item) => item && (item.endsWith("[]") ? item : `${item}[]`))
-		.join(", ");
-
-	return queryElements({ element, prefix, selector: allSelectors });
+export function queryElement(options = {}) {
+	return queryElements(options)[0] ?? null;
 }
