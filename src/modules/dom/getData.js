@@ -3,12 +3,8 @@ import { dotNotationToObject } from "../object/dotNotationToObject.js";
 export function getDataElements({ form, elements: targets, prefix, operation }) {
 	if (!form && !targets) return [];
 
-	const keyAttribute = prefix ? `${prefix}-key` : "key";
-	const directionAttribute = operation
-		? prefix
-			? `${prefix}-${operation}-data`
-			: `${operation}-data`
-		: null;
+	const keyAttribute = `${prefix ?? ""}key`;
+	const directionAttribute = operation ? `${prefix ?? ""}${operation}-data` : null;
 	const elements = new Set();
 
 	if (targets) {
@@ -30,8 +26,9 @@ export function getDataElements({ form, elements: targets, prefix, operation }) 
 }
 
 /**
- * Collects values from elements keyed with `key` or `{prefix}-key`.
- * A `get-data="false"` or `{prefix}-get-data="false"` attribute opts an element out.
+ * Collects values from elements keyed with `key` or `{prefix}key`.
+ * A `get-data="false"` or `{prefix}get-data="false"` attribute opts an element out.
+ * Prefix is literal; include any separator in the supplied value.
  * Dotted and array keys use the same conversion convention as CoCreate API.
  *
  * Explicit elements take precedence over form discovery. Set normalize=false
@@ -43,7 +40,7 @@ export async function getData({ form, elements, prefix, normalize = true } = {})
 	const data = Object.create(null);
 
 	for (const element of getDataElements({ form, elements, prefix, operation: "get" })) {
-		const key = element.getAttribute(prefix ? `${prefix}-key` : "key");
+		const key = element.getAttribute(`${prefix ?? ""}key`);
 		if (!key || typeof element.getValue !== "function") continue;
 		if (key.split(/[.\[\]]/).some(part => ["__proto__", "constructor", "prototype"].includes(part))) continue;
 

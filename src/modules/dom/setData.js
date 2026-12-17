@@ -2,8 +2,9 @@ import { getValueFromObject } from "../object/getValueFromObject.js";
 import { getDataElements } from "./getData.js";
 
 /**
- * Sets values on elements keyed with `key` or `{prefix}-key`.
- * A `set-data="false"` or `{prefix}-set-data="false"` attribute opts an element out.
+ * Sets values on elements keyed with `key` or `{prefix}key`.
+ * A `set-data="false"` or `{prefix}set-data="false"` attribute opts an element out.
+ * Prefix is literal; include any separator in the supplied value.
  * A key of `{}` maps the complete data object to its element.
  *
  * @param {{ form: Element|Document, prefix?: string, data: Object }} options
@@ -12,7 +13,7 @@ export function setData({ form, prefix, data } = {}) {
 	if (!data || typeof data !== "object") return;
 
 	for (const element of getDataElements({ form, prefix, operation: "set" })) {
-		const key = element.getAttribute(prefix ? `${prefix}-key` : "key");
+		const key = element.getAttribute(`${prefix ?? ""}key`);
 		if (!key) continue;
 
 		const value = key === "{}" ? data : getValueFromObject(data, key);

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { getData } from "../src/modules/dom/getData.js";
+import { setData } from "../src/modules/dom/setData.js";
 
 const element = (attributes, value, template = false) => ({
     nodeType: 1,
@@ -37,5 +38,21 @@ test("default form discovery and existing dash-prefixed API remain compatible", 
     const key = element({ "api-key": "contact.name" }, "Frankie");
     const excluded = element({ "api-key": "hidden", "api-get-data": "false" }, 1);
     const form = { elements: [key, excluded], querySelectorAll: () => [key] };
-    assert.deepEqual(await getData({ form, prefix: "api" }), { contact: { name: "Frankie" } });
+    assert.deepEqual(await getData({ form, prefix: "api-" }), { contact: { name: "Frankie" } });
+});
+
+test("literal prefixes work for get and set with or without separators", async () => {
+    for (const prefix of ["", "api-", "api", "api_", "api."]) {
+        let received;
+        const field = element({ [prefix + "key"]: "value" }, "read");
+        field.setValue = value => { received = value; };
+        const form = { elements: [field] };
+        assert.deepEqual(await getData({ form, prefix }), { value: "read" });
+        setData({ form, prefix, data: { value: "written" } });
+        assert.equal(received, "written");
+        const blocked = element({ [prefix + "key"]: "value", [prefix + "get-data"]: "false", [prefix + "set-data"]: "false" }, "ignored");
+        blocked.setValue = () => assert.fail("excluded");
+        assert.deepEqual(await getData({ form: { elements: [blocked] }, prefix }), {});
+        setData({ form: { elements: [blocked] }, prefix, data: { value: "ignored" } });
+    }
 });

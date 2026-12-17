@@ -23,7 +23,7 @@
  */
 export { getLocation } from "./modules/getLocation.js";
 /**
- * Collects values from elements with key or {prefix}-key and converts dotted keys into nested objects.
+ * Collects values from elements with key or {prefix}key and converts dotted keys into nested objects.
  *
  * @public
  * @environment client
@@ -534,7 +534,7 @@ export { getValueAttribute, transformValue, convertValue, caseHandler, regex, en
 /**
  * Names the property read or written by getData and setData.
  *
- * @name key | {prefix}-key
+ * @name key | {prefix}key
  * @kind attribute
  * @valueType string
  * @environment client
@@ -543,7 +543,7 @@ export { getValueAttribute, transformValue, convertValue, caseHandler, regex, en
 /**
  * When false, excludes the element from getData collection.
  *
- * @name get-data | {prefix}-get-data
+ * @name get-data | {prefix}get-data
  * @kind attribute
  * @valueType boolean-like string
  * @acceptedValues false
@@ -553,7 +553,7 @@ export { getValueAttribute, transformValue, convertValue, caseHandler, regex, en
 /**
  * When false, excludes the element from setData mapping.
  *
- * @name set-data | {prefix}-set-data
+ * @name set-data | {prefix}set-data
  * @kind attribute
  * @valueType boolean-like string
  * @acceptedValues false

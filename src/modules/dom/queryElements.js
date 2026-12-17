@@ -151,7 +151,7 @@ export function queryElements({ element, prefix, selector } = {}) {
 		let elements = new Set();
 
 		if (!selector && element.nodeType === 1) {
-			const queryName = prefix ? `${prefix}-query` : null;
+			const queryName = prefix == null ? null : `${prefix}query`;
 			// Query expressions such as "$closest form" are syntax for this
 			// parser, not values for the AST-aware getAttribute override.
 			if (!queryName || !element.hasAttribute(queryName)) return [];
@@ -243,7 +243,7 @@ export function queryElementsAll({ element, prefix, selector } = {}) {
 	if (!element) return [];
 
 	if (!selector && element?.nodeType === 1) {
-		const queryName = prefix ? `${prefix}-query` : null;
+		const queryName = prefix == null ? null : `${prefix}query`;
 		if (!queryName || !element.hasAttribute(queryName)) return [];
 		selector = element.attributes.getNamedItem(queryName)?.value;
 	}

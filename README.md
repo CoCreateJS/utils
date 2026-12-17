@@ -511,3 +511,7 @@ const result = selected.map(object => keyData(object, ["uuid", "host"]));
 
 These helpers do not depend on DB or perform pagination, persistence or
 replication.
+
+### Literal DOM prefixes
+
+The `prefix` argument of `getData`, `setData`, `queryElements` and `queryElementsAll` is used verbatim. Pass `prefix: "render-"` for `render-query`, or `prefix: "render"` for `renderquery`. Likewise, `prefix: "api-"` selects `api-key` and `api-get-data`, while `prefix: "api"` selects `apikey` and `apiget-data`. Existing callers must supply their separator explicitly. This is a breaking change from implicit dash insertion; deploy callers and Utils together.

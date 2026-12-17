@@ -34,7 +34,7 @@ test("prefixed data only collects elements with the matching key attribute", asy
 		}
 	};
 
-	assert.deepEqual(await getData({ form, prefix: "unique" }), {
+	assert.deepEqual(await getData({ form, prefix: "unique-" }), {
 		array: "users",
 		key: "email",
 		value: "person@example.test"

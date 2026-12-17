@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { queryElements } from '../src/modules/dom/queryElements.js';
+import { queryElements, queryElementsAll } from '../src/modules/dom/queryElements.js';
 
 class Element {
     nodeType = 1;
@@ -88,7 +88,7 @@ test('prefix lookup reads the prefixed query attribute from an iframe and return
         }
     };
 
-    assert.deepEqual(queryElements({ element: iframe, prefix: 'position' }), [inside]);
+    assert.deepEqual(queryElements({ element: iframe, prefix: 'position-' }), [inside]);
     assert.equal(frameDocument.queried, '.inside');
 });
 
@@ -151,4 +151,18 @@ test('activeElement and clickedElement resolve from an element owner document', 
 
     assert.deepEqual(queryElements({ element: source, selector: '$activeElement' }), [active]);
     assert.deepEqual(queryElements({ element: source, selector: '$clickedElement' }), [clicked]);
+});
+
+test('prefix is literal in queryElements and queryElementsAll', () => {
+    for (const prefix of ['', 'render-', 'render', 'render_', 'render.']) {
+        const source = new Element();
+        const match = new Element();
+        source.hasAttribute = name => name === prefix + 'query';
+        source.attributes = { getNamedItem: name => name === prefix + 'query' ? { value: '.child' } : null };
+        source.child = match;
+        source.querySelectorAll = selector => { assert.equal(selector, '.child'); return [match]; };
+        assert.deepEqual(queryElements({ element: source, prefix }), [match]);
+        assert.deepEqual(queryElementsAll({ element: source, prefix }), [match]);
+        assert.deepEqual(queryElements({ element: source }), []);
+    }
 });
