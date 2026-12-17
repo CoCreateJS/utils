@@ -165,7 +165,7 @@ export { cssPath } from "./modules/dom/cssPath.js";
  * @public
  * @environment client
  */
-export { queryElements, queryElementsAll, checkMediaQueries } from "./modules/dom/queryElements.js";
+export { queryElement, queryElements, checkMediaQueries } from "./modules/dom/queryElements.js";
 /**
  *
  * @public
@@ -264,7 +264,7 @@ import { applyUpdate, createUpdate, createUpdateChanges, mergeUpdateChanges } fr
 import { parseTextToHtml } from "./modules/html/parseTextToHtml.js";
 import { escapeHtml } from "./modules/html/escapeHtml.js";
 import { cssPath } from "./modules/dom/cssPath.js";
-import { queryElements, queryElementsAll, checkMediaQueries } from "./modules/dom/queryElements.js";
+import { queryElement, queryElements, checkMediaQueries } from "./modules/dom/queryElements.js";
 import { queryData, compileQuery, searchData, sortData, groupData, keyData, compileGroup, compileKey, isEqualArray, isEqualObject } from "./modules/object/query.js";
 import { coordinates, geoDistance, geoRadiusBounds, geoWithinBox, geoWithinRadius, geoWithinPolygon } from "./modules/object/geo.js";
 import { getAttributes, getAttributeNames, setAttributeNames } from "./modules/dom/attributes.js";
@@ -304,8 +304,8 @@ const utils = {
     parseTextToHtml,
     escapeHtml,
     cssPath,
+    queryElement,
     queryElements,
-    queryElementsAll,
     checkMediaQueries,
     queryData,
     compileQuery,
