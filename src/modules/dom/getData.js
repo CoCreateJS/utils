@@ -29,6 +29,7 @@ export function getDataElements({ form, elements: targets, prefix, operation }) 
  * Collects values from elements keyed with `key` or `{prefix}key`.
  * A `get-data="false"` or `{prefix}get-data="false"` attribute opts an element out.
  * Prefix is literal; include any separator in the supplied value.
+ * A key of `{}` merges the properties of a single object into the collected data.
  * Dotted and array keys use the same conversion convention as CoCreate API.
  *
  * Explicit elements take precedence over form discovery. Set normalize=false
@@ -41,14 +42,23 @@ export async function getData({ form, elements, prefix, normalize = true } = {})
 
 	for (const element of getDataElements({ form, elements, prefix, operation: "get" })) {
 		const key = element.getAttribute(`${prefix ?? ""}key`);
-		if (!key || typeof element.getValue !== "function") continue;
+		if (typeof key !== "string" || !key || typeof element.getValue !== "function") continue;
 		if (key.split(/[.\[\]]/).some(part => ["__proto__", "constructor", "prototype"].includes(part))) continue;
 
 		const value = await element.getValue();
 		if (value === undefined) continue;
 
-		if (key.endsWith("[]")) {
-			if (!data[key]) data[key] = [];
+		if (key === "{}") {
+			// Whole-document controls contribute fields, not a literal "{}" key.
+			// A collection of documents is not a single form record.
+			if (Object.prototype.toString.call(value) !== "[object Object]") continue;
+			for (const [path, field] of Object.entries(value)) {
+				if (!path || field === undefined ||
+					path.split(/[.\[\]]/).some(part => ["__proto__", "constructor", "prototype"].includes(part))) continue;
+				data[path] = field;
+			}
+		} else if (key.endsWith("[]")) {
+			if (!Array.isArray(data[key])) data[key] = data[key] === undefined ? [] : [data[key]];
 			if (Array.isArray(value)) data[key].push(...value);
 			else data[key].push(value);
 		} else {
@@ -60,4 +70,5 @@ export async function getData({ form, elements, prefix, normalize = true } = {})
 }
 
 export default getData;
+
 

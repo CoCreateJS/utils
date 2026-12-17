@@ -56,3 +56,19 @@ test("literal prefixes work for get and set with or without separators", async (
         setData({ form: { elements: [blocked] }, prefix, data: { value: "ignored" } });
     }
 });
+
+
+test("whole-document controls merge fields for normalized and raw collection", async () => {
+    const targets = [
+        element({ key: "{}" }, { name: "Frankie", "address.country": "Costa Rica", roles: ["admin"] }),
+        element({ key: "name" }, "Frank"),
+        element({ key: "{}" }, [{ ignored: true }]),
+        element({ key: "{}" }, "invalid")
+    ];
+    assert.deepEqual(await getData({ elements: targets }), {
+        name: "Frank", address: { country: "Costa Rica" }, roles: ["admin"]
+    });
+    assert.deepEqual(await getData({ elements: targets, normalize: false }), {
+        name: "Frank", "address.country": "Costa Rica", roles: ["admin"]
+    });
+});
