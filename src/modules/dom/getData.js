@@ -59,6 +59,21 @@ export async function getData({ form, elements, prefix, normalize = true } = {})
 	const data = Object.create(null);
 
 	for (const element of getDataElements({ form, elements, prefix, operation: "get" })) {
+		if (prefix && element.hasAttribute(prefix)) {
+			let object;
+			try {
+				object = JSON.parse(element.getAttribute(prefix));
+			} catch {
+				// Invalid JSON does not prevent other declarations from being collected.
+			}
+			if (object && !Array.isArray(object) && typeof object === "object") {
+				for (const [path, field] of Object.entries(object)) {
+					if (!path || path.split(/[.\[\]]/).some(part => ["__proto__", "constructor", "prototype"].includes(part))) continue;
+					data[path] = field;
+				}
+			}
+		}
+
 		const key = element.getAttribute(`${prefix ? `${prefix}-` : ""}key`);
 		if (typeof key !== "string" || !key || typeof element.getValue !== "function") continue;
 		if (key.split(/[.\[\]]/).some(part => ["__proto__", "constructor", "prototype"].includes(part))) continue;
