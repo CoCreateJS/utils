@@ -44,19 +44,6 @@ export function getDataElements({ form, elements: targets, prefix, operation }) 
 	);
 }
 
-/**
- * Collects unprefixed keys or prefixed JSON objects, dotted attributes and explicit keys.
- * Precedence: JSON object, dotted attributes, explicit keys.
- * A `get-data="false"` or `{prefix}-get-data="false"` attribute opts an element out.
- * Supply the namespace without a trailing delimiter.
- * A key of `{}` merges the properties of a single object into the collected data.
- * Dotted and array keys use the same conversion convention as CoCreate API.
- *
- * Explicit elements take precedence over form discovery. Set normalize=false
- * to preserve dotted and operator paths for mutation consumers.
- * @param {{ form?: Element|Document, elements?: Iterable<Element>, prefix?: string, normalize?: boolean }} options
- * @returns {Promise<Object>}
- */
 const unsafePath = /(?:^|[.\[\]])(?:__proto__|constructor|prototype)(?:$|[.\[\]])/;
 const safePath = path => !!path && !unsafePath.test(path);
 
@@ -80,6 +67,19 @@ function collectObject(data, object) {
 	for (const [path, value] of Object.entries(object)) assign(data, path, value);
 }
 
+/**
+ * Collects unprefixed keys or prefixed JSON objects, dotted attributes and explicit keys.
+ * Precedence: JSON object, dotted attributes, explicit keys.
+ * A `get-data="false"` or `{prefix}-get-data="false"` attribute opts an element out.
+ * Supply the namespace without a trailing delimiter.
+ * A key of `{}` merges the properties of a single object into the collected data.
+ * Dotted and array keys use the same conversion convention as CoCreate API.
+ *
+ * Explicit elements take precedence over form discovery. Set normalize=false
+ * to preserve dotted and operator paths for mutation consumers.
+ * @param {{ form?: Element|Document, elements?: Iterable<Element>, prefix?: string, normalize?: boolean }} options
+ * @returns {Promise<Object>}
+ */
 export async function getData({ form, elements, prefix, normalize = true } = {}) {
 	const objects = Object.create(null);
 	const attributes = Object.create(null);

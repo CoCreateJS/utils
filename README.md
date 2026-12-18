@@ -515,3 +515,18 @@ replication.
 ### DOM prefixes
 
 `getData` and `setData` accept an unseparated namespace, such as `prefix: "state"`. `getData` collects JSON objects from `state`, string values from `state.*`, and explicit keys from `state-key` using `getValue()`, in that precedence order. `setData` writes only to `state-key` destinations. Unprefixed `key` remains supported. Configuration attributes such as `state-on` are not data declarations. `queryElements` and `queryElement` retain literal prefix semantics (for example `prefix: "render-"` for `render-query`).
+
+### Data declaration contract
+
+Pass the namespace without a separator, for example `prefix: "state"`. The utility constructs the dash and dot separators.
+
+```html
+<div state='{"enabled":true}' state.user.name="Frankie"></div>
+<input state-key="firstName" state-value="Frankie">
+```
+
+`getData({ form, elements, prefix, normalize: true })` collects JSON objects, dotted attributes and explicit keys in ascending precedence, across the entire scope. Explicit elements override form discovery. Form discovery includes the root, associated controls and descendants. Template controls and `state-get-data="false"` are excluded. JSON preserves types; dotted attributes are strings; explicit keys use the element value API. Invalid JSON is ignored. Unsafe paths are rejected. Array keys accumulate values, and `{}` merges whole-object controls. Use `normalize: false` for flat mutation paths.
+
+`setData({ form, prefix, data })` writes only explicit keys and honors `state-set-data="false"`. Dotted and JSON declarations are not write destinations.
+
+Collection is intended not to mutate control-owned values. Validate the contract with `node --test test/getData.test.js` and run the complete Utils regression suite with `node --test test/*.test.js`. Include grouped array conflicts and large array accumulation in regression and performance checks.

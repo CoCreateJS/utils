@@ -90,3 +90,55 @@ test("unprefixed keys and array accumulation remain supported", async () => {
 	const elements = [makeElement({ key: "items[]" }, 1), makeElement({ key: "items[]" }, 2)];
 	assert.deepEqual(await getData({ elements }), { items: [1, 2] });
 });
+
+test("explicit elements override form discovery", async () => {
+	const form = { elements: [makeElement({ "state-key": "ignored" }, true)] };
+	assert.deepEqual(await getData({ form, elements: [makeElement({ "state.name": "Frankie" })], prefix: "state" }), { name: "Frankie" });
+});
+
+test("discovery includes root, associated controls and descendants once", async () => {
+	const root = makeElement({ "state.root": "yes" });
+	const associated = makeElement({ "state-key": "items[]" }, 1);
+	const descendant = makeElement({ "state.child": "yes" });
+	root.nodeType = 1;
+	root.elements = [associated];
+	root.querySelectorAll = () => [associated, descendant];
+	assert.deepEqual(await getData({ form: root, prefix: "state" }), { root: "yes", child: "yes", items: [1] });
+});
+
+test("normalization does not mutate control-owned objects", async () => {
+	const original = { name: "old", enabled: true };
+	const elements = [makeElement({ "state-key": "user" }, original), makeElement({ "state-key": "user.name" }, "new")];
+	assert.deepEqual(await getData({ elements, prefix: "state" }), { user: { name: "new", enabled: true } });
+	assert.deepEqual(original, { name: "old", enabled: true });
+});
+
+test("large array accumulation preserves order and input arrays", async () => {
+	const original = [0, 1];
+	const elements = [makeElement({ "state-key": "items[]" }, original)];
+	for (let i = 2; i < 4096; i++) elements.push(makeElement({ "state-key": "items[]" }, i));
+	assert.deepEqual(await getData({ elements, prefix: "state" }), { items: Array.from({ length: 4096 }, (_, i) => i) });
+	assert.deepEqual(original, [0, 1]);
+});
+
+test("higher precedence parent replaces lower precedence child", async () => {
+	const elements = [makeElement({ "state-key": "user" }, "new"), makeElement({ "state.user.name": "old" })];
+	assert.deepEqual(await getData({ elements, prefix: "state" }), { user: "new" });
+});
+
+test("grouped array scalar conflicts resolve to nested objects", async () => {
+	const elements = [makeElement({ "state-key": "items[a]" }, "old"), makeElement({ "state-key": "items[a].name" }, "new")];
+	assert.deepEqual(await getData({ elements, prefix: "state" }), { items: [{ name: "new" }] });
+});
+
+test("whole object controls reject unsafe nested paths", async () => {
+	const elements = [makeElement({ "state-key": "{}" }, JSON.parse('{"unsafe":{"__proto__":{"polluted":true}},"enabled":true}'))];
+	assert.deepEqual(await getData({ elements, prefix: "state" }), { enabled: true });
+});
+
+test("invalid JSON and template controls do not interrupt collection", async () => {
+	const excluded = makeElement({ "state-key": "ignored" }, true);
+	excluded.closest = () => ({});
+	const elements = [excluded, makeElement({ state: "{invalid", "state.name": "Frankie" })];
+	assert.deepEqual(await getData({ elements, prefix: "state" }), { name: "Frankie" });
+});
