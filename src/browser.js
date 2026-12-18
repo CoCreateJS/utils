@@ -42,6 +42,7 @@ export * from "./modules/file/index.js";
  * @environment client
  */
 export { cloudProviders } from "./modules/cloudProviders.js";
+export { on, once, off, emit } from "./events.js";
 /**
  *
  * @public
@@ -270,6 +271,7 @@ import { coordinates, geoDistance, geoRadiusBounds, geoWithinBox, geoWithinRadiu
 import { getAttributes, getAttributeNames, setAttributeNames } from "./modules/dom/attributes.js";
 import { renderValue } from "./modules/renderValue.js";
 import { hasSelection } from "./modules/dom/selection.js";
+import eventApi from "./events.js";
 
 import * as fileUtils from "./modules/file/index.js";
 import * as valueHandlers from "./modules/valueHandler.js";
@@ -279,6 +281,7 @@ import { objectToXml } from "./modules/xml/objectToXml.js";
 export { xmlToObject, objectToXml };
 
 const utils = {
+    ...eventApi,
     xmlToObject,
     objectToXml,
     ...valueHandlers,

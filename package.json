@@ -31,7 +31,7 @@
   },
   "homepage": "https://CoCreateJS.com/docs/utils",
   "funding": {
-    "type": "GitHub Sponsors ❤",
+    "type": "GitHub Sponsors \u2764",
     "url": "https://github.com/sponsors/CoCreateJS"
   },
   "type": "module",
@@ -53,6 +53,9 @@
     "./file": "./src/modules/file/index.js"
   },
   "sideEffects": false,
+  "dependencies": {
+    "@cocreate/evaluate": "^2.0.2"
+  },
   "devDependencies": {
     "@cocreate/webpack": "^3.0.2"
   }

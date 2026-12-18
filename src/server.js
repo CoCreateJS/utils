@@ -23,6 +23,7 @@ export * from "./modules/file/index.js";
  * @environment server
  */
 export { cloudProviders } from "./modules/cloudProviders.js";
+export { on, once, off, emit } from "./events.js";
 /**
  *
  * @public
@@ -238,12 +239,14 @@ import { getAttributes, getAttributeNames, setAttributeNames } from "./modules/d
 
 import * as fileUtils from "./modules/file/index.js";
 import * as valueHandlers from "./modules/valueHandler.js";
+import eventApi from "./events.js";
 
 import { xmlToObject } from "./modules/xml/xmlToObject.js";
 import { objectToXml } from "./modules/xml/objectToXml.js";
 export { xmlToObject, objectToXml };
 
 const utils = {
+    ...eventApi,
     xmlToObject,
     objectToXml,
     ...valueHandlers,
