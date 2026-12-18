@@ -30,16 +30,19 @@ async function applyToElements(elements, keyAttribute, prefix, data, options) {
 	for (const element of elements) {
 		if (options.isActive && !options.isActive()) return;
 		if (!element || element.closest?.("[template]") || element.getAttribute?.(direction) === "false" || element.getAttribute?.("set-data") === "false") continue;
-		const key = element.getAttribute?.(keyAttribute);
+		const key = prefix ? element.getAttribute?.(keyAttribute) : null;
 		const value = key === "{}" ? data : key ? getValueFromObject(data, key) : undefined;
 		if (value !== undefined && (typeof element.renderValue === "function" || typeof element.setValue === "function")) {
-			if (typeof element.renderValue === "function") await element.renderValue(value);
-			else await element.setValue(value, { dispatch: options.dispatch });
+			const result = typeof element.renderValue === "function"
+				? element.renderValue(value)
+				: element.setValue(value, { dispatch: options.dispatch });
+			if (result?.then) await result;
 			continue;
 		}
 		for (const [path, value] of Object.entries(data)) {
 			if (options.isActive && !options.isActive()) return;
-			await applyElementData(element, path, value, options);
+			const result = applyElementData(element, path, value, options);
+			if (result?.then) await result;
 		}
 	}
 }
