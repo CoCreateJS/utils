@@ -512,6 +512,6 @@ const result = selected.map(object => keyData(object, ["uuid", "host"]));
 These helpers do not depend on DB or perform pagination, persistence or
 replication.
 
-### Literal DOM prefixes
+### DOM prefixes
 
-The `prefix` argument of `getData`, `setData` and `queryElements` is used verbatim. `queryElements` returns an array; use `queryElement` when you need a single result. Pass `prefix: "render-"` for `render-query`, or `prefix: "render"` for `renderquery`. Likewise, `prefix: "api-"` selects `api-key` and `api-get-data`, while `prefix: "api"` selects `apikey` and `apiget-data`. Existing callers must supply their separator explicitly. This is a breaking change from implicit dash insertion; deploy callers and Utils together.
+`getData` and `setData` accept an unseparated namespace, such as `prefix: "state"`. `getData` collects JSON objects from `state`, string values from `state.*`, and explicit keys from `state-key` using `getValue()`, in that precedence order. `setData` writes only to `state-key` destinations. Unprefixed `key` remains supported. Configuration attributes such as `state-on` are not data declarations. `queryElements` and `queryElement` retain literal prefix semantics (for example `prefix: "render-"` for `render-query`).

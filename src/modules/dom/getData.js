@@ -44,7 +44,8 @@ export function getDataElements({ form, elements: targets, prefix, operation }) 
 }
 
 /**
- * Collects values from elements keyed with `key` or `{prefix}-key`.
+ * Collects unprefixed keys or prefixed JSON objects, dotted attributes and explicit keys.
+ * Precedence: JSON object, dotted attributes, explicit keys.
  * A `get-data="false"` or `{prefix}-get-data="false"` attribute opts an element out.
  * Supply the namespace without a trailing delimiter.
  * A key of `{}` merges the properties of a single object into the collected data.
