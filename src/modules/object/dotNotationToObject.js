@@ -117,7 +117,10 @@ export function dotNotationToObject(data = {}, obj = {}) {
                     }
 
                     if (i === last) array[index] = value;
-                    else parent = array[index];
+                    else {
+                        const current = array[index];
+                        parent = current && typeof current === "object" ? current : (array[index] = {});
+                    }
                 }
             }
         }

@@ -67,6 +67,14 @@ function collectObject(data, object) {
 	for (const [path, value] of Object.entries(object)) assign(data, path, value);
 }
 
+function cloneValue(value) {
+	if (Array.isArray(value)) return value.map(cloneValue);
+	if (value && Object.getPrototypeOf(value) === Object.prototype) {
+		return Object.fromEntries(Object.entries(value).map(([key, field]) => [key, cloneValue(field)]));
+	}
+	return value;
+}
+
 /**
  * Collects unprefixed keys or prefixed JSON objects, dotted attributes and explicit keys.
  * Precedence: JSON object, dotted attributes, explicit keys.
@@ -124,7 +132,9 @@ export async function getData({ form, elements, prefix, normalize = true } = {})
 			data[path] = source[path];
 		}
 	}
-	return normalize ? dotNotationToObject(data) : { ...data };
+	if (!normalize) return { ...data };
+	for (const path of Object.keys(data)) data[path] = cloneValue(data[path]);
+	return dotNotationToObject(data);
 }
 
 export default getData;
