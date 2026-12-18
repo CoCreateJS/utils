@@ -10,21 +10,23 @@ const enabled = value => value !== false && value !== null && value !== undefine
  */
 export function applyElementData(element, key, raw, { cycle = false, deactivate = false, dispatch, isActive = () => true } = {}) {
     if (!isActive() || typeof key !== "string" || !key) return;
-    const values = cycle ? (Array.isArray(raw) ? raw : typeof raw === "string" ? raw.split(",").map(value => value.trim()) : [raw]) : [raw];
+    const values = cycle ? (Array.isArray(raw) ? raw : typeof raw === "string" ? raw.split(",").map(value => value.trim()) : [raw]) : null;
+    if (cycle && !values.length) return;
     const next = old => deactivate ? "" : cycle ? values[(values.indexOf(old) + 1) % values.length] : raw;
 
     if (cycle && key === "class") {
-        const old = values.find(value => value.split(" ").every(name => element.classList.contains(name))) || "";
+        const tokens = value => typeof value === "string" ? value.trim().split(/\s+/).filter(Boolean) : [];
+        const old = values.find(value => tokens(value).length && tokens(value).every(name => element.classList.contains(name))) || "";
         const value = next(old);
-        if (old) element.classList.remove(...old.split(" "));
-        if (value) element.classList.add(...value.split(" "));
+        if (old) element.classList.remove(...tokens(old));
+        if (value) element.classList.add(...tokens(value));
         return;
     }
     if (cycle && key === "style") {
-        const old = values.find(value => element.getAttribute("style")?.replace(/\s/g, "").includes(value.replace(/\s/g, ""))) || "";
+        const old = values.find(value => typeof value === "string" && value.trim() && element.getAttribute("style")?.replace(/\s/g, "").includes(value.replace(/\s/g, ""))) || "";
         if (old) element.style.removeProperty(old.split(":")[0].trim());
         const value = next(old);
-        if (value) for (const declaration of value.split(";")) {
+        if (typeof value === "string" && value) for (const declaration of value.split(";")) {
             const index = declaration.indexOf(":");
             if (index > 0) element.style.setProperty(declaration.slice(0, index).trim(), declaration.slice(index + 1).trim());
         }
@@ -35,7 +37,7 @@ export function applyElementData(element, key, raw, { cycle = false, deactivate 
             if (isActive()) return element.setValue(next(old), { dispatch });
         };
         if (!cycle) return write();
-        const old = element.getValue();
+        const old = element.getValue?.();
         return old?.then ? old.then(write) : write(old);
     }
     if (key.startsWith("$")) {
@@ -54,7 +56,7 @@ export function applyElementData(element, key, raw, { cycle = false, deactivate 
         if (typeof old === "function") return old.call(target, value);
         target[property] = value;
     } else if (booleanAttributes.has(key.toLowerCase())) {
-        const states = values.map(enabled);
+        const states = cycle ? values.map(enabled) : null;
         const value = cycle ? states[(states.indexOf(element.hasAttribute(key)) + 1) % states.length] : enabled(raw);
         element.toggleAttribute(key, !deactivate && value === true);
     } else {
