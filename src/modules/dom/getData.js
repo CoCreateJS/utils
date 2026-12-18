@@ -74,6 +74,16 @@ export async function getData({ form, elements, prefix, normalize = true } = {})
 			}
 		}
 
+		if (prefix) {
+			const dottedPrefix = `${prefix}.`;
+			for (const attribute of element.attributes || []) {
+				if (!attribute.name.startsWith(dottedPrefix)) continue;
+				const path = attribute.name.slice(dottedPrefix.length);
+				if (!path || path.split(/[.\[\]]/).some(part => ["__proto__", "constructor", "prototype"].includes(part))) continue;
+				data[path] = attribute.value;
+			}
+		}
+
 		const key = element.getAttribute(`${prefix ? `${prefix}-` : ""}key`);
 		if (typeof key !== "string" || !key || typeof element.getValue !== "function") continue;
 		if (key.split(/[.\[\]]/).some(part => ["__proto__", "constructor", "prototype"].includes(part))) continue;
