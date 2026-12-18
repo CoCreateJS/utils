@@ -45,7 +45,12 @@ export async function getData({ form, elements, prefix, normalize = true } = {})
 		if (typeof key !== "string" || !key || typeof element.getValue !== "function") continue;
 		if (key.split(/[.\[\]]/).some(part => ["__proto__", "constructor", "prototype"].includes(part))) continue;
 
-		const value = await element.getValue();
+		// `prefix` is a literal attribute prefix (including its separator), while
+		// Element Prototype's dataKey names the unseparated namespace.
+		const dataKey = typeof prefix === "string" && prefix.length > 1 && prefix.endsWith("-")
+			? prefix.slice(0, -1)
+			: undefined;
+		const value = await element.getValue(dataKey ? { dataKey } : undefined);
 		if (value === undefined) continue;
 
 		if (key === "{}") {

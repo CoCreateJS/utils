@@ -7,7 +7,7 @@ const element = (attributes, value, template = false) => ({
     nodeType: 1,
     hasAttribute: name => Object.hasOwn(attributes, name),
     getAttribute: name => attributes[name] ?? null,
-    getValue: async () => value,
+    getValue: async function (options) { this.valueOptions = options; return value; },
     closest: () => template ? {} : null
 });
 
@@ -39,6 +39,18 @@ test("default form discovery and existing dash-prefixed API remain compatible", 
     const excluded = element({ "api-key": "hidden", "api-get-data": "false" }, 1);
     const form = { elements: [key, excluded], querySelectorAll: () => [key] };
     assert.deepEqual(await getData({ form, prefix: "api-" }), { contact: { name: "Frankie" } });
+});
+
+test("getData translates literal dash prefixes to dataKey without affecting ordinary keys", async () => {
+	const namespaced = element({ "api-key": "name" }, "Frankie");
+	const ordinary = element({ key: "name" }, "Frankie");
+	const literal = element({ apikey: "name" }, "Frankie");
+	await getData({ elements: [namespaced], prefix: "api-" });
+	await getData({ elements: [ordinary] });
+	await getData({ elements: [literal], prefix: "api" });
+	assert.deepEqual(namespaced.valueOptions, { dataKey: "api" });
+	assert.equal(ordinary.valueOptions, undefined);
+	assert.equal(literal.valueOptions, undefined);
 });
 
 test("literal prefixes work for get and set with or without separators", async () => {
