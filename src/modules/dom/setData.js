@@ -1,3 +1,4 @@
+import { applyElementData } from "./applyElementData.js";
 import { getValueFromObject } from "../object/getValueFromObject.js";
 import { getDataElements } from "./getData.js";
 
@@ -9,10 +10,11 @@ import { getDataElements } from "./getData.js";
  *
  * @param {{ form: Element|Document, prefix?: string, data: Object }} options
  */
-export function setData({ form, prefix, data } = {}) {
+export function setData({ form, elements, prefix, data, cycle, deactivate, dispatch, isActive } = {}) {
 	if (!data || typeof data !== "object") return;
 
 	const keyAttribute = prefix ? `${prefix}-key` : "key";
+	if (elements != null) return applyToElements(elements, keyAttribute, prefix, data, { cycle, deactivate, dispatch, isActive });
 	for (const element of getDataElements({ form, prefix, operation: "set" })) {
 		const key = element.getAttribute(keyAttribute);
 		if (!key) continue;
@@ -20,6 +22,25 @@ export function setData({ form, prefix, data } = {}) {
 		const value = key === "{}" ? data : getValueFromObject(data, key);
 		if (typeof element.renderValue === "function") element.renderValue(value);
 		else if (typeof element.setValue === "function") element.setValue(value);
+	}
+}
+
+async function applyToElements(elements, keyAttribute, prefix, data, options) {
+	const direction = prefix ? `${prefix}-set-data` : "set-data";
+	for (const element of elements) {
+		if (options.isActive && !options.isActive()) return;
+		if (!element || element.closest?.("[template]") || element.getAttribute?.(direction) === "false" || element.getAttribute?.("set-data") === "false") continue;
+		const key = element.getAttribute?.(keyAttribute);
+		const value = key === "{}" ? data : key ? getValueFromObject(data, key) : undefined;
+		if (value !== undefined && (typeof element.renderValue === "function" || typeof element.setValue === "function")) {
+			if (typeof element.renderValue === "function") await element.renderValue(value);
+			else await element.setValue(value, { dispatch: options.dispatch });
+			continue;
+		}
+		for (const [path, value] of Object.entries(data)) {
+			if (options.isActive && !options.isActive()) return;
+			await applyElementData(element, path, value, options);
+		}
 	}
 }
 
