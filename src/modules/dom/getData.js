@@ -7,16 +7,34 @@ export function getDataElements({ form, elements: targets, prefix, operation }) 
 	const directionAttribute = operation ? `${prefix ? `${prefix}-` : ""}${operation}-data` : null;
 	const elements = new Set();
 
+	const discoverDeclarations = operation === "get" && !!prefix;
+	const dottedPrefix = discoverDeclarations ? `${prefix}.` : null;
+	const matches = (element) => {
+		if (element?.hasAttribute?.(keyAttribute)) return true;
+		if (!discoverDeclarations || !element?.hasAttribute) return false;
+		if (element.hasAttribute(prefix)) return true;
+		for (const attribute of element.attributes || []) {
+			if (attribute.name.startsWith(dottedPrefix) && attribute.name.length > dottedPrefix.length) return true;
+		}
+		return false;
+	};
+
 	if (targets) {
-		for (const element of targets) if (element?.hasAttribute?.(keyAttribute)) elements.add(element);
+		for (const element of targets) if (matches(element)) elements.add(element);
 	} else {
-		if (form.nodeType === 1 && form.hasAttribute(keyAttribute)) elements.add(form);
+		if (form.nodeType === 1 && matches(form)) elements.add(form);
 
 		for (const element of Array.from(form.elements || [])) {
-			if (element.hasAttribute?.(keyAttribute)) elements.add(element);
+			if (matches(element)) elements.add(element);
 		}
 
-		form.querySelectorAll?.(`[${keyAttribute}]`).forEach(element => elements.add(element));
+		if (discoverDeclarations) {
+			form.querySelectorAll?.("*").forEach(element => {
+				if (matches(element)) elements.add(element);
+			});
+		} else {
+			form.querySelectorAll?.(`[${keyAttribute}]`).forEach(element => elements.add(element));
+		}
 	}
 
 	return Array.from(elements).filter((element) =>
