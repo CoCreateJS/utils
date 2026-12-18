@@ -34,7 +34,7 @@ function writeLeaf(object, key, value) {
     else object[key] = value;
 }
 
-export function dotNotationToObject(data = {}, obj = {}) {
+export function dotNotationToObject(data = {}, obj = {}, { replaceScalar = false } = {}) {
     try {
         obj ??= {};
         let groupsByArray;
@@ -56,7 +56,8 @@ export function dotNotationToObject(data = {}, obj = {}) {
                         writeLeaf(parent, segment, value);
                     } else {
                         if (segment === "__proto__") throw new TypeError("Invalid object path");
-                        parent = ownValue(parent, segment) || (parent[segment] = {});
+                        const current = ownValue(parent, segment);
+                        parent = current && (!replaceScalar || typeof current === "object") ? current : (parent[segment] = {});
                     }
                     continue;
                 }
@@ -100,7 +101,8 @@ export function dotNotationToObject(data = {}, obj = {}) {
                             }
                         } else array[selector] = value;
                     } else {
-                        parent = ownValue(array, selector) || (array[selector] = {});
+                        const current = ownValue(array, selector);
+                        parent = current && (!replaceScalar || typeof current === "object") ? current : (array[selector] = {});
                     }
                 } else {
                     groupsByArray ??= new WeakMap();
