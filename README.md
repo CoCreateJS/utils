@@ -530,3 +530,20 @@ Pass the namespace without a separator, for example `prefix: "state"`. The utili
 `setData({ form, prefix, data })` writes only explicit keys and honors `state-set-data="false"`. Dotted and JSON declarations are not write destinations.
 
 Collection is intended not to mutate control-owned values. Validate the contract with `node --test test/getData.test.js` and run the complete Utils regression suite with `node --test test/*.test.js`. Include grouped array conflicts and large array accumulation in regression and performance checks.
+
+## Explicit element assignment
+
+`setData({ form, prefix, data })` retains synchronous key-based form binding.
+`setData({ elements, data })` targets only the supplied iterable, without descendant discovery. Await this path for asynchronous methods.
+
+```js
+await setData({ elements: [element], data: {
+    title: "a,b",
+    "$style.color": "red",
+    hidden: false
+} });
+```
+
+Ordinary keys address HTML attributes; dollar-prefixed keys address JavaScript properties or methods, including nested paths. Literal assignments do not split comma-separated strings or cycle arrays. With an explicit prefix, a matching namespaced key binding takes precedence over direct operations. Template exclusions and setter opt-outs apply.
+
+Events enables `cycle: true` for cyclic values, with optional `deactivate`, `dispatch` and `isActive` execution context. Only trusted operation objects should be used for direct assignment: property and method access can have side effects. Form data binding does not use this operation interpreter.
