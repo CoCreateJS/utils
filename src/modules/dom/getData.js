@@ -3,8 +3,8 @@ import { dotNotationToObject } from "../object/dotNotationToObject.js";
 export function getDataElements({ form, elements: targets, prefix, operation }) {
 	if (!form && !targets) return [];
 
-	const keyAttribute = `${prefix ?? ""}key`;
-	const directionAttribute = operation ? `${prefix ?? ""}${operation}-data` : null;
+	const keyAttribute = `${prefix ? `${prefix}-` : ""}key`;
+	const directionAttribute = operation ? `${prefix ? `${prefix}-` : ""}${operation}-data` : null;
 	const elements = new Set();
 
 	if (targets) {
@@ -26,9 +26,9 @@ export function getDataElements({ form, elements: targets, prefix, operation }) 
 }
 
 /**
- * Collects values from elements keyed with `key` or `{prefix}key`.
- * A `get-data="false"` or `{prefix}get-data="false"` attribute opts an element out.
- * Prefix is literal; include any separator in the supplied value.
+ * Collects values from elements keyed with `key` or `{prefix}-key`.
+ * A `get-data="false"` or `{prefix}-get-data="false"` attribute opts an element out.
+ * Supply the namespace without a trailing delimiter.
  * A key of `{}` merges the properties of a single object into the collected data.
  * Dotted and array keys use the same conversion convention as CoCreate API.
  *
@@ -41,16 +41,11 @@ export async function getData({ form, elements, prefix, normalize = true } = {})
 	const data = Object.create(null);
 
 	for (const element of getDataElements({ form, elements, prefix, operation: "get" })) {
-		const key = element.getAttribute(`${prefix ?? ""}key`);
+		const key = element.getAttribute(`${prefix ? `${prefix}-` : ""}key`);
 		if (typeof key !== "string" || !key || typeof element.getValue !== "function") continue;
 		if (key.split(/[.\[\]]/).some(part => ["__proto__", "constructor", "prototype"].includes(part))) continue;
 
-		// `prefix` is a literal attribute prefix (including its separator), while
-		// Element Prototype's dataKey names the unseparated namespace.
-		const dataKey = typeof prefix === "string" && prefix.length > 1 && prefix.endsWith("-")
-			? prefix.slice(0, -1)
-			: undefined;
-		const value = await element.getValue(dataKey ? { dataKey } : undefined);
+		const value = await element.getValue(prefix ? { dataKey: prefix } : undefined);
 		if (value === undefined) continue;
 
 		if (key === "{}") {
