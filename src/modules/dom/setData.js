@@ -12,8 +12,9 @@ import { getDataElements } from "./getData.js";
 export function setData({ form, prefix, data } = {}) {
 	if (!data || typeof data !== "object") return;
 
+	const keyAttribute = prefix ? `${prefix}-key` : "key";
 	for (const element of getDataElements({ form, prefix, operation: "set" })) {
-		const key = element.getAttribute(`${prefix ? `${prefix}-` : ""}key`);
+		const key = element.getAttribute(keyAttribute);
 		if (!key) continue;
 
 		const value = key === "{}" ? data : getValueFromObject(data, key);

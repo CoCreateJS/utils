@@ -3,8 +3,9 @@ import { dotNotationToObject } from "../object/dotNotationToObject.js";
 export function getDataElements({ form, elements: targets, prefix, operation }) {
 	if (!form && !targets) return [];
 
-	const keyAttribute = `${prefix ? `${prefix}-` : ""}key`;
-	const directionAttribute = operation ? `${prefix ? `${prefix}-` : ""}${operation}-data` : null;
+	const namespace = prefix ? `${prefix}-` : "";
+	const keyAttribute = `${namespace}key`;
+	const directionAttribute = operation ? `${namespace}${operation}-data` : null;
 	const elements = new Set();
 
 	const discoverDeclarations = operation === "get" && !!prefix;
@@ -56,79 +57,74 @@ export function getDataElements({ form, elements: targets, prefix, operation }) 
  * @param {{ form?: Element|Document, elements?: Iterable<Element>, prefix?: string, normalize?: boolean }} options
  * @returns {Promise<Object>}
  */
-export async function getData({ form, elements, prefix, normalize = true } = {}) {
-	const data = Object.create(null);
-	const targets = getDataElements({ form, elements, prefix, operation: "get" });
-	const safePath = path => !!path && !path.split(/[.\[\]]/).some(part => ["__proto__", "constructor", "prototype"].includes(part));
-	const safeValue = value => {
-		if (value && typeof value === "object") {
-			for (const [key, field] of Object.entries(value)) {
-				if (!safePath(key) || !safeValue(field)) return false;
-			}
-		}
-		return true;
-	};
-	const assign = (path, value) => {
-		delete data[path];
-		data[path] = value;
-	};
+const unsafePath = /(?:^|[.\[\]])(?:__proto__|constructor|prototype)(?:$|[.\[\]])/;
+const safePath = path => !!path && !unsafePath.test(path);
 
-	if (prefix) {
-		for (const element of targets) {
-			if (!element.hasAttribute(prefix)) continue;
-			let object;
-			try {
-				object = JSON.parse(element.getAttribute(prefix));
-			} catch {
-				continue;
-			}
-			if (!object || Array.isArray(object) || typeof object !== "object") continue;
-			for (const [path, field] of Object.entries(object)) {
-				if (safePath(path) && safeValue(field)) assign(path, field);
-			}
-		}
-
-		const dottedPrefix = `${prefix}.`;
-		for (const element of targets) {
-			for (const attribute of element.attributes || []) {
-				if (!attribute.name.startsWith(dottedPrefix)) continue;
-				const path = attribute.name.slice(dottedPrefix.length);
-				if (safePath(path)) assign(path, attribute.value);
-			}
-		}
+function safeValue(value, seen = new WeakSet()) {
+	if (!value || typeof value !== "object" || seen.has(value)) return true;
+	seen.add(value);
+	for (const [key, field] of Object.entries(value)) {
+		if (!safePath(key) || !safeValue(field, seen)) return false;
 	}
+	return true;
+}
 
-	for (const element of targets) {
-		const key = element.getAttribute(`${prefix ? `${prefix}-` : ""}key`);
-		if (typeof key !== "string" || !key || typeof element.getValue !== "function") continue;
-		if (key.split(/[.\[\]]/).some(part => ["__proto__", "constructor", "prototype"].includes(part))) continue;
+function assign(data, path, value) {
+	if (!safePath(path) || value === undefined || !safeValue(value)) return;
+	delete data[path];
+	data[path] = value;
+}
 
+function collectObject(data, object) {
+	if (Object.prototype.toString.call(object) !== "[object Object]") return;
+	for (const [path, value] of Object.entries(object)) assign(data, path, value);
+}
+
+export async function getData({ form, elements, prefix, normalize = true } = {}) {
+	const objects = Object.create(null);
+	const attributes = Object.create(null);
+	const keys = Object.create(null);
+	const keyAttribute = prefix ? `${prefix}-key` : "key";
+	const dottedPrefix = `${prefix}.`;
+
+	for (const element of getDataElements({ form, elements, prefix, operation: "get" })) {
+		if (prefix) {
+			if (element.hasAttribute(prefix)) {
+				let object;
+				try {
+					object = JSON.parse(element.getAttribute(prefix));
+				} catch {
+					// Ignore invalid JSON declarations.
+				}
+				collectObject(objects, object);
+			}
+			for (const attribute of element.attributes || []) {
+				if (attribute.name.startsWith(dottedPrefix))
+					assign(attributes, attribute.name.slice(dottedPrefix.length), attribute.value);
+			}
+		}
+
+		const key = element.getAttribute(keyAttribute);
+		if (!safePath(key) || typeof element.getValue !== "function") continue;
 		const value = await element.getValue(prefix ? { dataKey: prefix } : undefined);
 		if (value === undefined) continue;
 
-		if (key === "{}") {
-			// Whole-document controls contribute fields, not a literal "{}" key.
-			// A collection of documents is not a single form record.
-			if (Object.prototype.toString.call(value) !== "[object Object]") continue;
-			for (const [path, field] of Object.entries(value)) {
-				if (!path || field === undefined ||
-					path.split(/[.\[\]]/).some(part => ["__proto__", "constructor", "prototype"].includes(part))) continue;
-				if (prefix) assign(path, field);
-				else data[path] = field;
-			}
-		} else if (key.endsWith("[]")) {
-			if (!Array.isArray(data[key])) data[key] = data[key] === undefined ? [] : [data[key]];
-			if (Array.isArray(value)) data[key].push(...value);
-			else data[key].push(value);
-		} else {
-			if (prefix) assign(key, value);
-			else data[key] = value;
-		}
+		if (key === "{}") collectObject(keys, value);
+		else if (key.endsWith("[]")) {
+			if (!safeValue(value)) continue;
+			const previous = keys[key];
+			assign(keys, key, [...(Array.isArray(previous) ? previous : previous === undefined ? [] : [previous]), ...(Array.isArray(value) ? value : [value])]);
+		} else assign(keys, key, value);
 	}
 
-	return normalize ? dotNotationToObject(data, {}, { replaceScalar: !!prefix }) : { ...data };
+	const data = Object.create(null);
+	for (const source of [objects, attributes, keys]) {
+		for (const path of Object.keys(source)) {
+			delete data[path];
+			data[path] = source[path];
+		}
+	}
+	return normalize ? dotNotationToObject(data) : { ...data };
 }
 
 export default getData;
-
-
