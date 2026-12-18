@@ -1,0 +1,55 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { setData } from "../src/modules/dom/setData.js";
+
+function element(initial = {}) {
+    const attrs = new Map(Object.entries(initial));
+    return {
+        getAttribute: key => attrs.get(key) ?? null,
+        setAttribute: (key, value) => attrs.set(key, String(value)),
+        hasAttribute: key => attrs.has(key),
+        toggleAttribute(key, enabled) { if (enabled) attrs.set(key, ""); else attrs.delete(key); },
+        closest: () => null,
+        style: {},
+        setValue(value) { this.value = value; }
+    };
+}
+
+test("explicit destinations preserve literal values and ignore unrelated keys", async () => {
+    const target = element({ key: "title" });
+    const items = [1, 2];
+    await setData({ elements: [target], data: { title: "a,b", "$items": items, "$style.color": "red", hidden: false } });
+    assert.equal(target.getAttribute("title"), "a,b");
+    assert.equal(target.items, items);
+    assert.equal(target.style.color, "red");
+    assert.equal(target.hasAttribute("hidden"), false);
+    assert.equal(target.value, undefined);
+});
+
+test("explicit namespace bindings take precedence", async () => {
+    const target = element({ "state-key": "name" });
+    await setData({ elements: [target], prefix: "state", data: { name: "Frankie" } });
+    assert.equal(target.value, "Frankie");
+    assert.equal(target.getAttribute("name"), null);
+});
+
+test("cycling and cancellation preserve sequential method execution", async () => {
+    const target = element();
+    await setData({ elements: [target], cycle: true, data: { title: "one,two", hidden: [true, false] } });
+    await setData({ elements: [target], cycle: true, data: { title: "one,two", hidden: [true, false] } });
+    assert.equal(target.getAttribute("title"), "two");
+    assert.equal(target.hasAttribute("hidden"), false);
+    let active = true;
+    target.pause = async () => { active = false; };
+    await setData({ elements: [target], data: { "$pause": "start", title: "stale" }, isActive: () => active });
+    assert.equal(target.getAttribute("title"), "two");
+});
+
+test("opt-outs and unsafe property paths are ignored", async () => {
+    const excluded = element({ "set-data": "false" });
+    const target = element();
+    await setData({ elements: [excluded, target], data: { title: "ok", "$Constructor.prototype.polluted": true } });
+    assert.equal(excluded.getAttribute("title"), null);
+    assert.equal(target.getAttribute("title"), "ok");
+    assert.equal(Object.prototype.polluted, undefined);
+});
