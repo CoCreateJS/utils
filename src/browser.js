@@ -41,7 +41,6 @@ export * from "./modules/file/index.js";
  * @public
  * @environment client
  */
-export { cloudProviders } from "./modules/cloudProviders.js";
 export { on, once, off, emit } from "./events.js";
 /**
  *
@@ -150,7 +149,6 @@ export { escapeHtml } from "./modules/html/escapeHtml.js";
  * @public
  * @environment client
  */
-export { cssPath } from "./modules/dom/cssPath.js";
 /**
  *
  * @public
@@ -247,7 +245,6 @@ export { hasSelection } from "./modules/dom/selection.js";
 import { getLocation } from "./modules/getLocation.js";
 import { getData } from "./modules/dom/getData.js";
 import { setData } from "./modules/dom/setData.js";
-import { cloudProviders } from "./modules/cloudProviders.js";
 import { getRelativePath } from "./modules/getRelativePath.js";
 import { getClockOffset } from "./modules/date/getClockOffset.js";
 import { ObjectId } from "./modules/id/ObjectId.js";
@@ -264,7 +261,6 @@ import { resolveProperty } from "./modules/object/resolveProperty.js";
 import { applyUpdate, createUpdate, createUpdateChanges, mergeUpdateChanges } from "./modules/object/update.js";
 import { parseTextToHtml } from "./modules/html/parseTextToHtml.js";
 import { escapeHtml } from "./modules/html/escapeHtml.js";
-import { cssPath } from "./modules/dom/cssPath.js";
 import { queryElement, queryElements, checkMediaQueries } from "./modules/dom/queryElements.js";
 import { queryData, compileQuery, searchData, sortData, groupData, keyData, compileGroup, compileKey, isEqualArray, isEqualObject } from "./modules/object/query.js";
 import { coordinates, geoDistance, geoRadiusBounds, geoWithinBox, geoWithinRadius, geoWithinPolygon } from "./modules/object/geo.js";
@@ -289,7 +285,6 @@ const utils = {
     getLocation,
     getData,
     setData,
-    cloudProviders,
     getRelativePath,
 	getClockOffset,
     ObjectId,
@@ -306,7 +301,6 @@ const utils = {
     searchParamsToObject,
     parseTextToHtml,
     escapeHtml,
-    cssPath,
     queryElement,
     queryElements,
     checkMediaQueries,

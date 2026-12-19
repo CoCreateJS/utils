@@ -22,7 +22,6 @@ export * from "./modules/file/index.js";
  * @public
  * @environment server
  */
-export { cloudProviders } from "./modules/cloudProviders.js";
 export { on, once, off, emit } from "./events.js";
 /**
  *
@@ -210,7 +209,6 @@ export { HTMLScanner } from "./modules/html/html-scanner.js";
  * @environment server
  */
 export { getAttributes, getAttributeNames, setAttributeNames } from "./modules/dom/attributes.js";
-import { cloudProviders } from "./modules/cloudProviders.js";
 import { getLocation } from "./modules/getLocation.js";
 import { getDeployment } from "./modules/getDeployment.js";
 import { getLocalIp } from "./modules/getLocalIp.js";
@@ -251,7 +249,6 @@ const utils = {
     objectToXml,
     ...valueHandlers,
     ...fileUtils,
-    cloudProviders,
     getLocation,
     getDeployment,
     getLocalIp,

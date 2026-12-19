@@ -15,8 +15,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  ********************************************************************************/
 
-import getCountryLocation from './getCountryLocation.js';
-import cloudProviders from './cloudProviders.js';
+import { getContinent } from './getContinent.js';
 
 // Strict validation patterns for IPv4 and IPv6 addresses
 const IPV4_REGEX = /^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$/;
@@ -156,22 +155,18 @@ function getLocalNodeIP() {
 }
 
 /**
- * Resolves a raw client information object into concrete latitude, longitude, and ISO country code.
- * Optimized path:
- * 1. Direct valid coordinates -> Immediate return with continent added
- * 2. Missing coordinates but region present -> Attempt cloud region match for lat/lon
- * 3. Fallback -> Return getCountryLocation coordinates
+ * Normalizes available coordinates and country metadata for a client information object.
  *
  * @param {Object|string} info - Client telemetry or location metadata
- * @returns {{latitude: number, longitude: number, countryCode: string, continent: string}|null} Resolved location object
+ * @returns {{latitude: number|null, longitude: number|null, countryCode: string, continent: string}|null} Resolved location object
  */
 export function resolveInfo(info) {
     if (!info || typeof info !== 'object') return null;
 
-    const { latitude, longitude, countryCode, region } = info;
+    const { latitude, longitude, countryCode } = info;
     
     // Fetch location data; use fallback empty object in case of undefined return
-    const countryLocation = getCountryLocation(countryCode) || {};
+    const continent = getContinent(countryCode);
 
     // 1. Direct path: Valid numeric coordinates present
     if (latitude !== null && longitude !== null && latitude !== undefined && longitude !== undefined) {
@@ -179,37 +174,15 @@ export function resolveInfo(info) {
             latitude, 
             longitude, 
             countryCode, 
-            continent: countryLocation.continent || null
+            continent
         };
     }
 
-    // 2. Region String Match Path: Try cloudProviders if coordinates are missing
-    if (region) {
-        const cleanRegion = String(region).trim().toLowerCase();
-        const match = cloudProviders.find(cloud =>
-            cloud.name && cloud.name.toLowerCase().includes(cleanRegion)
-        );
-
-        if (match) {
-            // If the cloud provider match has a specific country, update the continent reference
-            const matchCountryCode = match.country || countryCode;
-            const matchLocation = match.country ? (getCountryLocation(match.country) || {}) : countryLocation;
-            
-            return {
-                latitude: match.lat ?? match.latitude ?? null,
-                longitude: match.lng ?? match.longitude ?? null,
-                countryCode: matchCountryCode,
-                continent: matchLocation.continent || countryLocation.continent || null 
-            };
-        }
-    }
-
-    // 3. Ultimate Fallback: Use getCountryLocation coordinates
     return {
-        latitude: countryLocation.latitude ?? countryLocation.lat ?? null,
-        longitude: countryLocation.longitude ?? countryLocation.lng ?? null,
-        countryCode: countryLocation.countryCode ?? countryLocation.country ?? countryCode,
-        continent: countryLocation.continent || null
+        latitude: latitude ?? null,
+        longitude: longitude ?? null,
+        countryCode,
+        continent
     };
 }
 
@@ -233,7 +206,7 @@ function normalizeInfoPayload(rawData = {}, sourceProvider = "unknown", isPartia
         timestamp: Date.now()
     };
 
-    // Enhance and normalize the payload using the external fallback maps
+    // Normalize country metadata while leaving unavailable coordinates empty.
     const resolved = resolveInfo(payload);
     
     if (resolved) {
