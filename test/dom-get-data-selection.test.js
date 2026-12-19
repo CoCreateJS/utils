@@ -34,18 +34,18 @@ test("explicit selection, normalized creation and raw mutation paths", async () 
     assert.equal({}.unsafe, undefined);
 });
 
-test("default form discovery and existing dash-prefixed API remain compatible", async () => {
+test("default form discovery and a named prefix select their key declarations", async () => {
     const key = element({ "api-key": "contact.name" }, "Frankie");
     const excluded = element({ "api-key": "hidden", "api-get-data": "false" }, 1);
     const form = { elements: [key, excluded], querySelectorAll: () => [key] };
-    assert.deepEqual(await getData({ form, prefix: "api-" }), { contact: { name: "Frankie" } });
+    assert.deepEqual(await getData({ form, prefix: "api" }), { contact: { name: "Frankie" } });
 });
 
-test("getData translates literal dash prefixes to dataKey without affecting ordinary keys", async () => {
+test("getData passes named prefixes to dataKey without affecting ordinary keys", async () => {
 	const namespaced = element({ "api-key": "name" }, "Frankie");
 	const ordinary = element({ key: "name" }, "Frankie");
 	const literal = element({ apikey: "name" }, "Frankie");
-	await getData({ elements: [namespaced], prefix: "api-" });
+	await getData({ elements: [namespaced], prefix: "api" });
 	await getData({ elements: [ordinary] });
 	await getData({ elements: [literal], prefix: "api" });
 	assert.deepEqual(namespaced.valueOptions, { dataKey: "api" });
@@ -53,16 +53,17 @@ test("getData translates literal dash prefixes to dataKey without affecting ordi
 	assert.equal(literal.valueOptions, undefined);
 });
 
-test("literal prefixes work for get and set with or without separators", async () => {
-    for (const prefix of ["", "api-", "api", "api_", "api."]) {
+test("empty and named prefixes work for get and set", async () => {
+    for (const prefix of ["", "api"]) {
         let received;
-        const field = element({ [prefix + "key"]: "value" }, "read");
+        const namespace = prefix ? prefix + "-" : "";
+        const field = element({ [namespace + "key"]: "value" }, "read");
         field.setValue = value => { received = value; };
         const form = { elements: [field] };
         assert.deepEqual(await getData({ form, prefix }), { value: "read" });
         setData({ form, prefix, data: { value: "written" } });
         assert.equal(received, "written");
-        const blocked = element({ [prefix + "key"]: "value", [prefix + "get-data"]: "false", [prefix + "set-data"]: "false" }, "ignored");
+        const blocked = element({ [namespace + "key"]: "value", [namespace + "get-data"]: "false", [namespace + "set-data"]: "false" }, "ignored");
         blocked.setValue = () => assert.fail("excluded");
         assert.deepEqual(await getData({ form: { elements: [blocked] }, prefix }), {});
         setData({ form: { elements: [blocked] }, prefix, data: { value: "ignored" } });
