@@ -148,7 +148,7 @@ if (typeof DedicatedWorkerGlobalScope !== "undefined" &&
 
         try {
             const args = deserialize(request);
-            const exports = await import(module);
+            const exports = await import(/* webpackIgnore: true */ module);
             result = await exports[method](...args);
         } catch (error) {
             status = 2;
