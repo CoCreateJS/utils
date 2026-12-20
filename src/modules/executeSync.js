@@ -11,6 +11,7 @@ let worker;
 let initialization;
 let ready = false;
 let cancelInitialization;
+let memory;
 
 executeSync.init = function ({ timeout = 5000 } = {}) {
     if (initialization) return initialization;
@@ -62,6 +63,7 @@ executeSync.init = function ({ timeout = 5000 } = {}) {
 };
 
 executeSync.close = function () {
+    memory = undefined;
     if (cancelInitialization) {
         cancelInitialization(new Error("executeSync initialization cancelled"));
         return;
@@ -85,11 +87,19 @@ export function executeSync({ module, method = "default", args = [] }, {
 
     const url = new URL(module, globalThis.location.href).href;
     const request = serialize(args);
-    const buffer = new SharedArrayBuffer(8 + capacity);
-    const state = new Int32Array(buffer, 0, 2);
-    const bytes = new Uint8Array(buffer, 8);
+    if (!memory || memory.bytes.length < capacity) {
+        const buffer = new SharedArrayBuffer(8 + capacity);
+        memory = {
+            buffer,
+            state: new Int32Array(buffer, 0, 2),
+            bytes: new Uint8Array(buffer, 8)
+        };
+    }
+    const { buffer, state, bytes } = memory;
+    Atomics.store(state, 1, 0);
+    Atomics.store(state, 0, 0);
     const deadline = performance.now() + timeout;
-    worker.postMessage({ module: url, method, request, buffer }, [request.buffer]);
+    worker.postMessage({ module: url, method, request, buffer, capacity }, [request.buffer]);
 
     let status;
     while ((status = Atomics.load(state, 0)) === 0) {
@@ -118,7 +128,7 @@ if (typeof DedicatedWorkerGlobalScope !== "undefined" &&
     globalThis.addEventListener("message", async ({ data }) => {
         if (!(data?.buffer instanceof SharedArrayBuffer)) return;
 
-        const { module, method, request, buffer } = data;
+        const { module, method, request, buffer, capacity } = data;
         const state = new Int32Array(buffer, 0, 2);
         const bytes = new Uint8Array(buffer, 8);
         let status = 1;
@@ -135,7 +145,7 @@ if (typeof DedicatedWorkerGlobalScope !== "undefined" &&
 
         try {
             const encoded = serialize(result);
-            if (encoded.length > bytes.length) {
+            if (encoded.length > capacity || encoded.length > bytes.length) {
                 status = 3;
             } else {
                 bytes.set(encoded);
