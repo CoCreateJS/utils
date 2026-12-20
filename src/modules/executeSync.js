@@ -107,8 +107,9 @@ export function executeSync({ module, method = "default", args = [] }, {
     memory.sent = true;
 
     let status;
+    let polls = 0;
     while ((status = Atomics.load(state, 0)) === 0) {
-        if (performance.now() >= deadline) {
+        if ((polls++ & 63) === 0 && performance.now() >= deadline) {
             executeSync.close();
             throw new Error("executeSync timed out");
         }
