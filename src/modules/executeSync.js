@@ -172,7 +172,6 @@ if (typeof DedicatedWorkerGlobalScope !== "undefined" &&
         }
 
         Atomics.store(state, 0, status);
-        Atomics.notify(state, 0);
     });
     setTimeout(() => globalThis.postMessage({ type: "executeSync:ready" }), 0);
 }
