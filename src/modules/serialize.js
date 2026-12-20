@@ -1,9 +1,13 @@
 // Experimental graph codec. Metadata is UTF-8 JSON; ArrayBuffers are raw sections.
-const typedArrays = new Map([
+const viewTypes = [
     Int8Array, Uint8Array, Uint8ClampedArray, Int16Array, Uint16Array,
     Int32Array, Uint32Array, Float32Array, Float64Array, BigInt64Array,
     BigUint64Array, DataView, globalThis.Float16Array
-].filter(Boolean).map(type => [type.name, type]));
+].filter(Boolean);
+const typedArrays = new Map(viewTypes.map(type => [type.name, type]));
+const viewPrototypes = new Map(viewTypes.map(type => [type.prototype, type]));
+const encoder = new TextEncoder();
+const decoder = new TextDecoder("utf-8", { fatal: true });
 
 export function serialize(value) {
     const seen = new Map();
@@ -33,6 +37,7 @@ export function serialize(value) {
         seen.set(value, id);
         nodes.push(null);
         const prototype = Object.getPrototypeOf(value);
+        const viewType = viewPrototypes.get(prototype);
         let node;
 
         if (Object.getOwnPropertySymbols(value).length) throw new TypeError("Unsupported symbol property");
@@ -45,25 +50,29 @@ export function serialize(value) {
             node = ["m", Array.from(value, ([key, item]) => [encode(key), encode(item)])];
         else if (prototype === Set.prototype) node = ["s", Array.from(value, encode)];
         else if (prototype === ArrayBuffer.prototype) {
+            if (value.resizable) throw new TypeError("Unsupported resizable buffer");
             const bytes = new Uint8Array(value);
             node = ["b", size, bytes.length];
             sections.push(bytes);
             size += bytes.length;
-        } else if (ArrayBuffer.isView(value) && typedArrays.get(prototype.constructor.name)?.prototype === prototype)
-            node = ["v", prototype.constructor.name, encode(value.buffer), value.byteOffset, value instanceof DataView ? value.byteLength : value.length];
+        } else if (viewType && ArrayBuffer.isView(value))
+            node = ["v", viewType.name, encode(value.buffer), value.byteOffset, viewType === DataView ? value.byteLength : value.length];
         else throw new TypeError("Unsupported object type");
 
         // Built-in objects do not carry arbitrary extra properties in this format.
-        if (!["a", "o"].includes(node[0]) && Object.keys(value).some(key =>
-            node[0] !== "v" || !/^(0|[1-9][0-9]*)$/.test(key) || Number(key) >= value.length))
-            throw new TypeError("Unsupported built-in property");
+        if (node[0] !== "a" && node[0] !== "o") {
+            const keys = Object.keys(value);
+            // Typed array indices are always enumerable; extra keys increase the count.
+            if (keys.length !== (viewType && viewType !== DataView ? value.length : 0))
+                throw new TypeError("Unsupported built-in property");
+        }
 
         nodes[id] = node;
         return ["r", id];
     }
 
     const root = encode(value);
-    const metadata = new TextEncoder().encode(JSON.stringify([root, nodes]));
+    const metadata = encoder.encode(JSON.stringify([root, nodes]));
     if (metadata.length > 0xffffffff) throw new RangeError("Metadata too large");
     const bytes = new Uint8Array(4 + metadata.length + size);
     new DataView(bytes.buffer).setUint32(0, metadata.length);
@@ -80,11 +89,14 @@ export function deserialize(bytes) {
     if (!(bytes instanceof Uint8Array) || bytes.length < 4) throw new TypeError("Invalid packet");
     const length = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength).getUint32(0);
     if (length > bytes.length - 4) throw new RangeError("Invalid metadata length");
-    const [root, nodes] = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes.subarray(4, 4 + length)));
-    if (!Array.isArray(nodes)) throw new TypeError("Invalid graph");
+    const metadata = bytes.subarray(4, 4 + length);
+    const graph = JSON.parse(decoder.decode(metadata.buffer instanceof ArrayBuffer ? metadata : new Uint8Array(metadata)));
+    if (!Array.isArray(graph) || graph.length !== 2 || !Array.isArray(graph[1]))
+        throw new TypeError("Invalid graph");
+    const [root, nodes] = graph;
     const binary = bytes.subarray(4 + length);
     const values = new Array(nodes.length);
-    const active = new Set();
+    const pending = Symbol("pending");
 
     function decode(value) {
         if (!Array.isArray(value)) {
@@ -111,18 +123,23 @@ export function deserialize(bytes) {
 
     function resolve(id) {
         if (!Number.isSafeInteger(id) || id < 0 || id >= nodes.length) throw new RangeError("Invalid reference");
-        if (Object.hasOwn(values, id)) return values[id];
-        if (active.has(id)) throw new TypeError("Invalid circular reference");
-        active.add(id);
+        if (Object.hasOwn(values, id)) {
+            if (values[id] === pending) throw new TypeError("Invalid circular reference");
+            return values[id];
+        }
+        values[id] = pending;
+        if (!Array.isArray(nodes[id])) throw new TypeError("Invalid node");
         const [tag, a, b, c, d] = nodes[id];
         let value;
         switch (tag) {
             case "a":
+                if (!Number.isInteger(a) || a < 0 || a > 0xffffffff) throw new RangeError("Invalid array length");
                 value = values[id] = new Array(a);
                 properties(value, b);
                 if (value.length !== a) throw new RangeError("Invalid array length");
                 break;
             case "o":
+                if (typeof a !== "boolean") throw new TypeError("Invalid object prototype");
                 value = values[id] = Object.create(a ? null : Object.prototype);
                 properties(value, b);
                 break;
@@ -154,7 +171,6 @@ export function deserialize(bytes) {
             }
             default: throw new TypeError("Invalid node tag");
         }
-        active.delete(id);
         return values[id] = value;
     }
 
