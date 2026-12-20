@@ -6,6 +6,9 @@ const viewTypes = [
 ].filter(Boolean);
 const typedArrays = new Map(viewTypes.map(type => [type.name, type]));
 const viewPrototypes = new Map(viewTypes.map(type => [type.prototype, type]));
+const errorTypes = [Error, TypeError, RangeError, ReferenceError, SyntaxError, URIError, EvalError, AggregateError];
+const errors = new Map(errorTypes.map(type => [type.name, type]));
+const errorPrototypes = new Map(errorTypes.map(type => [type.prototype, type]));
 const encoder = new TextEncoder();
 const decoder = new TextDecoder("utf-8", { fatal: true });
 
@@ -38,12 +41,21 @@ export function serialize(value) {
         nodes.push(null);
         const prototype = Object.getPrototypeOf(value);
         const viewType = viewPrototypes.get(prototype);
+        const errorType = errorPrototypes.get(prototype);
         let node;
 
         if (Object.getOwnPropertySymbols(value).length) throw new TypeError("Unsupported symbol property");
         if (prototype === Array.prototype) node = ["a", value.length, properties(value)];
         else if (prototype === Object.prototype || prototype === null)
             node = ["o", prototype === null, properties(value)];
+        else if (errorType) {
+            const entries = Object.getOwnPropertyNames(value).map(key => {
+                const descriptor = Object.getOwnPropertyDescriptor(value, key);
+                if (!("value" in descriptor) && key !== "stack") throw new TypeError("Unsupported accessor");
+                return [key, encode(value[key]), descriptor.enumerable];
+            });
+            node = ["e", errorType.name, entries];
+        }
         else if (prototype === Date.prototype) node = ["d", encode(value.getTime())];
         else if (prototype === RegExp.prototype) node = ["x", value.source, value.flags, encode(value.lastIndex)];
         else if (prototype === Map.prototype)
@@ -60,7 +72,7 @@ export function serialize(value) {
         else throw new TypeError("Unsupported object type");
 
         // Built-in objects do not carry arbitrary extra properties in this format.
-        if (node[0] !== "a" && node[0] !== "o") {
+        if (node[0] !== "a" && node[0] !== "o" && node[0] !== "e") {
             const keys = Object.keys(value);
             // Typed array indices are always enumerable; extra keys increase the count.
             if (keys.length !== (viewType && viewType !== DataView ? value.length : 0))
@@ -97,15 +109,30 @@ export function deserialize(bytes) {
     const binary = bytes.subarray(4 + length);
     const values = new Array(nodes.length);
     const pending = Symbol("pending");
+    const arities = { a: 3, o: 3, d: 2, x: 4, m: 2, s: 2, b: 3, v: 5, e: 3 };
+    let offset = 0;
+    for (const node of nodes) {
+        if (!Array.isArray(node) || !Object.hasOwn(arities, node[0]) || node.length !== arities[node[0]])
+            throw new TypeError("Invalid node");
+        if (node[0] === "b") {
+            if (node[1] !== offset || !Number.isSafeInteger(node[2]) || node[2] < 0 || node[2] > binary.length - offset)
+                throw new RangeError("Invalid binary section");
+            offset += node[2];
+        }
+    }
+    if (offset !== binary.length) throw new RangeError("Invalid binary length");
 
     function decode(value) {
         if (!Array.isArray(value)) {
             if (value === null || ["string", "number", "boolean"].includes(typeof value)) return value;
             throw new TypeError("Invalid value");
         }
+        if (value.length !== (value[0] === "u" ? 1 : 2)) throw new TypeError("Invalid value length");
         switch (value[0]) {
             case "u": return undefined;
-            case "i": return BigInt(value[1]);
+            case "i":
+                if (typeof value[1] !== "string" || !/^-?(0|[1-9][0-9]*)$/.test(value[1])) throw new TypeError("Invalid bigint");
+                return BigInt(value[1]);
             case "n":
                 if (!["NaN", "Infinity", "-Infinity", "-0"].includes(value[1])) throw new TypeError("Invalid number");
                 return Number(value[1]);
@@ -115,7 +142,10 @@ export function deserialize(bytes) {
     }
 
     function properties(target, entries) {
-        for (const [key, value] of entries) {
+        if (!Array.isArray(entries)) throw new TypeError("Invalid properties");
+        for (const entry of entries) {
+            if (!Array.isArray(entry) || entry.length !== 2) throw new TypeError("Invalid property");
+            const [key, value] = entry;
             if (typeof key !== "string" || Object.hasOwn(target, key)) throw new TypeError("Invalid property");
             Object.defineProperty(target, key, { value: decode(value), enumerable: true, writable: true, configurable: true });
         }
@@ -143,17 +173,40 @@ export function deserialize(bytes) {
                 value = values[id] = Object.create(a ? null : Object.prototype);
                 properties(value, b);
                 break;
-            case "d": value = new Date(decode(a)); break;
+            case "e": {
+                const type = errors.get(a);
+                if (!type || !Array.isArray(b)) throw new TypeError("Invalid error");
+                value = values[id] = type === AggregateError ? new type([]) : new type();
+                for (const key of Object.getOwnPropertyNames(value)) delete value[key];
+                for (const entry of b) {
+                    if (!Array.isArray(entry) || entry.length !== 3 || typeof entry[0] !== "string" ||
+                        typeof entry[2] !== "boolean" || Object.hasOwn(value, entry[0])) throw new TypeError("Invalid error property");
+                    Object.defineProperty(value, entry[0], { value: decode(entry[1]), enumerable: entry[2], writable: true, configurable: true });
+                }
+                break;
+            }
+            case "d": {
+                const time = decode(a);
+                if (typeof time !== "number") throw new TypeError("Invalid date");
+                value = new Date(time);
+                break;
+            }
             case "x":
+                if (typeof a !== "string" || typeof b !== "string") throw new TypeError("Invalid regexp");
                 value = values[id] = new RegExp(a, b);
                 value.lastIndex = decode(c);
                 break;
             case "m":
                 value = values[id] = new Map();
-                for (const [key, item] of a) value.set(decode(key), decode(item));
+                if (!Array.isArray(a)) throw new TypeError("Invalid map");
+                for (const entry of a) {
+                    if (!Array.isArray(entry) || entry.length !== 2) throw new TypeError("Invalid map entry");
+                    value.set(decode(entry[0]), decode(entry[1]));
+                }
                 break;
             case "s":
                 value = values[id] = new Set();
+                if (!Array.isArray(a)) throw new TypeError("Invalid set");
                 for (const item of a) value.add(decode(item));
                 break;
             case "b":
