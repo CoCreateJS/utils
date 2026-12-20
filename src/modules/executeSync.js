@@ -1,10 +1,12 @@
 /**
  * Experimental browser-only synchronous execution bridge.
  * Operations are trusted, independently importable module exports.
- * Arguments use structured clone; results must be JSON-compatible or undefined.
+ * Arguments and results use the standalone graph codec.
  * The calling thread is blocked until completion or timeout.
  * Call and await executeSync.init() before executing; close() releases the worker.
  */
+import { serialize, deserialize } from "./serialize.js";
+
 let worker;
 let initialization;
 let ready = false;
@@ -82,11 +84,12 @@ export function executeSync({ module, method = "default", args = [] }, {
         throw new RangeError("Invalid executeSync timeout or capacity");
 
     const url = new URL(module, globalThis.location.href).href;
+    const request = serialize(args);
     const buffer = new SharedArrayBuffer(8 + capacity);
     const state = new Int32Array(buffer, 0, 2);
     const bytes = new Uint8Array(buffer, 8);
     const deadline = performance.now() + timeout;
-    worker.postMessage({ module: url, method, args, buffer });
+    worker.postMessage({ module: url, method, request, buffer }, [request.buffer]);
 
     let status;
     while ((status = Atomics.load(state, 0)) === 0) {
@@ -101,18 +104,13 @@ export function executeSync({ module, method = "default", args = [] }, {
     if (status === 4)
         throw new Error("executeSync could not serialize the result");
 
-    const result = JSON.parse(new TextDecoder().decode(
-        bytes.slice(0, Atomics.load(state, 1))
-    ));
+    const length = Atomics.load(state, 1);
+    if ((status !== 1 && status !== 2) || length < 4 || length > capacity)
+        throw new Error("Invalid executeSync response");
 
-    if (status === 2) {
-        const error = new Error(result.message);
-        error.name = result.name;
-        if (result.stack) error.stack = result.stack;
-        throw error;
-    }
-
-    return result.value;
+    const result = deserialize(bytes.subarray(0, length));
+    if (status === 2) throw result;
+    return result;
 }
 
 if (typeof DedicatedWorkerGlobalScope !== "undefined" &&
@@ -120,26 +118,23 @@ if (typeof DedicatedWorkerGlobalScope !== "undefined" &&
     globalThis.addEventListener("message", async ({ data }) => {
         if (!(data?.buffer instanceof SharedArrayBuffer)) return;
 
-        const { module, method, args, buffer } = data;
+        const { module, method, request, buffer } = data;
         const state = new Int32Array(buffer, 0, 2);
         const bytes = new Uint8Array(buffer, 8);
         let status = 1;
         let result;
 
         try {
+            const args = deserialize(request);
             const exports = await import(module);
-            result = { value: await exports[method](...args) };
+            result = await exports[method](...args);
         } catch (error) {
             status = 2;
-            result = {
-                name: String(error?.name ?? "Error"),
-                message: String(error?.message ?? error),
-                stack: error?.stack
-            };
+            result = error;
         }
 
         try {
-            const encoded = new TextEncoder().encode(JSON.stringify(result));
+            const encoded = serialize(result);
             if (encoded.length > bytes.length) {
                 status = 3;
             } else {
