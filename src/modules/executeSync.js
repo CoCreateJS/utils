@@ -130,6 +130,7 @@ export function executeSync({ module, method = "default", args = [] }, {
 
 if (typeof DedicatedWorkerGlobalScope !== "undefined" &&
     globalThis instanceof DedicatedWorkerGlobalScope) {
+    const modules = new Map();
     globalThis.addEventListener("message", async ({ data }) => {
         if (!data || !(data.request instanceof Uint8Array)) return;
 
@@ -147,7 +148,11 @@ if (typeof DedicatedWorkerGlobalScope !== "undefined" &&
 
         try {
             const args = deserialize(request);
-            const exports = await import(module);
+            let exports = modules.get(module);
+            if (!exports) {
+                exports = await import(module);
+                modules.set(module, exports);
+            }
             result = await exports[method](...args);
         } catch (error) {
             status = 2;
