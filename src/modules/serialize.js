@@ -14,6 +14,8 @@ const maxMetadata = 16 * 1024 * 1024;
 const maxBinary = 64 * 1024 * 1024;
 const maxNodes = 100000;
 const maxDepth = 256;
+// Graph references flatten metadata: the deepest valid token is six arrays deep.
+const maxJSONDepth = 6;
 const encoder = new TextEncoder();
 const decoder = new TextDecoder("utf-8", { fatal: true });
 
@@ -109,12 +111,33 @@ export function serialize(value) {
     return bytes;
 }
 
+function parseMetadata(bytes) {
+    // Snapshot shared input so validation and parsing see the same bytes.
+    const source = decoder.decode(bytes.buffer instanceof ArrayBuffer ? bytes : new Uint8Array(bytes));
+    let depth = 0;
+    let quoted = false;
+    for (let i = 0; i < source.length; i++) {
+        const code = source.charCodeAt(i);
+        if (quoted) {
+            if (code === 92) i++;
+            else if (code === 34) quoted = false;
+        } else if (code === 34) quoted = true;
+        else if (code === 91 || code === 123) {
+            if (++depth > maxJSONDepth) throw new RangeError("Metadata too deep");
+        } else if (code === 93 || code === 125) {
+            if (--depth < 0) throw new SyntaxError("Invalid metadata");
+        }
+    }
+    if (quoted || depth !== 0) throw new SyntaxError("Invalid metadata");
+    return JSON.parse(source);
+}
+
 export function deserialize(bytes) {
     if (!(bytes instanceof Uint8Array) || bytes.length < 4) throw new TypeError("Invalid packet");
     const length = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength).getUint32(0);
     if (length > maxMetadata || bytes.length - 4 - length > maxBinary || length > bytes.length - 4) throw new RangeError("Invalid metadata length");
     const metadata = bytes.subarray(4, 4 + length);
-    const graph = JSON.parse(decoder.decode(metadata.buffer instanceof ArrayBuffer ? metadata : new Uint8Array(metadata)));
+    const graph = parseMetadata(metadata);
     if (!Array.isArray(graph) || graph.length !== 2 || !Array.isArray(graph[1]))
         throw new TypeError("Invalid graph");
     const [root, nodes] = graph;
