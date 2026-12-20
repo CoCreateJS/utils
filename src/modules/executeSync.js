@@ -92,14 +92,19 @@ export function executeSync({ module, method = "default", args = [] }, {
         memory = {
             buffer,
             state: new Int32Array(buffer, 0, 2),
-            bytes: new Uint8Array(buffer, 8)
+            bytes: new Uint8Array(buffer, 8),
+            sent: false
         };
     }
     const { buffer, state, bytes } = memory;
     Atomics.store(state, 1, 0);
     Atomics.store(state, 0, 0);
     const deadline = performance.now() + timeout;
-    worker.postMessage({ module: url, method, request, buffer, capacity }, [request.buffer]);
+    worker.postMessage({
+        module: url, method, request, capacity,
+        buffer: memory.sent ? undefined : buffer
+    }, [request.buffer]);
+    memory.sent = true;
 
     let status;
     while ((status = Atomics.load(state, 0)) === 0) {
@@ -126,11 +131,17 @@ export function executeSync({ module, method = "default", args = [] }, {
 if (typeof DedicatedWorkerGlobalScope !== "undefined" &&
     globalThis instanceof DedicatedWorkerGlobalScope) {
     globalThis.addEventListener("message", async ({ data }) => {
-        if (!(data?.buffer instanceof SharedArrayBuffer)) return;
+        if (!data || !(data.request instanceof Uint8Array)) return;
 
         const { module, method, request, buffer, capacity } = data;
-        const state = new Int32Array(buffer, 0, 2);
-        const bytes = new Uint8Array(buffer, 8);
+        if (buffer instanceof SharedArrayBuffer) {
+            memory = {
+                state: new Int32Array(buffer, 0, 2),
+                bytes: new Uint8Array(buffer, 8)
+            };
+        }
+        if (!memory) return;
+        const { state, bytes } = memory;
         let status = 1;
         let result;
 
