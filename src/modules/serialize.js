@@ -9,6 +9,11 @@ const viewPrototypes = new Map(viewTypes.map(type => [type.prototype, type]));
 const errorTypes = [Error, TypeError, RangeError, ReferenceError, SyntaxError, URIError, EvalError, AggregateError];
 const errors = new Map(errorTypes.map(type => [type.name, type]));
 const errorPrototypes = new Map(errorTypes.map(type => [type.prototype, type]));
+// Experimental resource ceilings; the bridge may impose a smaller packet capacity.
+const maxMetadata = 16 * 1024 * 1024;
+const maxBinary = 64 * 1024 * 1024;
+const maxNodes = 100000;
+const maxDepth = 256;
 const encoder = new TextEncoder();
 const decoder = new TextDecoder("utf-8", { fatal: true });
 
@@ -26,7 +31,15 @@ export function serialize(value) {
         });
     }
 
+    let depth = 0;
     function encode(value) {
+        if (depth >= maxDepth) throw new RangeError("Graph too deep");
+        depth++;
+        try { return encodeValue(value); }
+        finally { depth--; }
+    }
+
+    function encodeValue(value) {
         if (value === null || typeof value === "string" || typeof value === "boolean")
             return value;
         if (typeof value === "number")
@@ -36,6 +49,7 @@ export function serialize(value) {
         if (typeof value !== "object") throw new TypeError("Unsupported value");
         if (seen.has(value)) return ["r", seen.get(value)];
 
+        if (nodes.length >= maxNodes) throw new RangeError("Too many nodes");
         const id = nodes.length;
         seen.set(value, id);
         nodes.push(null);
@@ -44,7 +58,7 @@ export function serialize(value) {
         const errorType = errorPrototypes.get(prototype);
         let node;
 
-        if (Object.getOwnPropertySymbols(value).length) throw new TypeError("Unsupported symbol property");
+        if (!viewType && Object.getOwnPropertySymbols(value).length) throw new TypeError("Unsupported symbol property");
         if (prototype === Array.prototype) node = ["a", value.length, properties(value)];
         else if (prototype === Object.prototype || prototype === null)
             node = ["o", prototype === null, properties(value)];
@@ -67,17 +81,15 @@ export function serialize(value) {
             node = ["b", size, bytes.length];
             sections.push(bytes);
             size += bytes.length;
+            if (size > maxBinary) throw new RangeError("Binary data too large");
         } else if (viewType && ArrayBuffer.isView(value))
             node = ["v", viewType.name, encode(value.buffer), value.byteOffset, viewType === DataView ? value.byteLength : value.length];
         else throw new TypeError("Unsupported object type");
 
-        // Built-in objects do not carry arbitrary extra properties in this format.
-        if (node[0] !== "a" && node[0] !== "o" && node[0] !== "e") {
-            const keys = Object.keys(value);
-            // Typed array indices are always enumerable; extra keys increase the count.
-            if (keys.length !== (viewType && viewType !== DataView ? value.length : 0))
-                throw new TypeError("Unsupported built-in property");
-        }
+        // Views serialize only their intrinsic buffer, offset and length.
+        // Do not enumerate numeric indices or custom properties.
+        if (!viewType && node[0] !== "a" && node[0] !== "o" && node[0] !== "e" && Object.keys(value).length)
+            throw new TypeError("Unsupported built-in property");
 
         nodes[id] = node;
         return ["r", id];
@@ -85,7 +97,7 @@ export function serialize(value) {
 
     const root = encode(value);
     const metadata = encoder.encode(JSON.stringify([root, nodes]));
-    if (metadata.length > 0xffffffff) throw new RangeError("Metadata too large");
+    if (metadata.length > maxMetadata) throw new RangeError("Metadata too large");
     const bytes = new Uint8Array(4 + metadata.length + size);
     new DataView(bytes.buffer).setUint32(0, metadata.length);
     bytes.set(metadata, 4);
@@ -100,12 +112,13 @@ export function serialize(value) {
 export function deserialize(bytes) {
     if (!(bytes instanceof Uint8Array) || bytes.length < 4) throw new TypeError("Invalid packet");
     const length = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength).getUint32(0);
-    if (length > bytes.length - 4) throw new RangeError("Invalid metadata length");
+    if (length > maxMetadata || bytes.length - 4 - length > maxBinary || length > bytes.length - 4) throw new RangeError("Invalid metadata length");
     const metadata = bytes.subarray(4, 4 + length);
     const graph = JSON.parse(decoder.decode(metadata.buffer instanceof ArrayBuffer ? metadata : new Uint8Array(metadata)));
     if (!Array.isArray(graph) || graph.length !== 2 || !Array.isArray(graph[1]))
         throw new TypeError("Invalid graph");
     const [root, nodes] = graph;
+    if (nodes.length > maxNodes) throw new RangeError("Too many nodes");
     const binary = bytes.subarray(4 + length);
     const values = new Array(nodes.length);
     const pending = Symbol("pending");
@@ -151,13 +164,23 @@ export function deserialize(bytes) {
         }
     }
 
+    let depth = 0;
+    let visited = 0;
     function resolve(id) {
+        if (depth >= maxDepth) throw new RangeError("Graph too deep");
+        depth++;
+        try { return resolveNode(id); }
+        finally { depth--; }
+    }
+
+    function resolveNode(id) {
         if (!Number.isSafeInteger(id) || id < 0 || id >= nodes.length) throw new RangeError("Invalid reference");
         if (Object.hasOwn(values, id)) {
             if (values[id] === pending) throw new TypeError("Invalid circular reference");
             return values[id];
         }
         values[id] = pending;
+        visited++;
         if (!Array.isArray(nodes[id])) throw new TypeError("Invalid node");
         const [tag, a, b, c, d] = nodes[id];
         let value;
@@ -227,5 +250,7 @@ export function deserialize(bytes) {
         return values[id] = value;
     }
 
-    return decode(root);
+    const result = decode(root);
+    if (visited !== nodes.length) throw new TypeError("Unreachable graph nodes");
+    return result;
 }
