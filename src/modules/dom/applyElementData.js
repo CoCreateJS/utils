@@ -6,15 +6,15 @@ const enabled = value => value !== false && value !== null && value !== undefine
 
 /**
  * Apply one operation to an explicit element.
- * Cycling is opt-in; literal assignments preserve arrays and comma-separated strings.
+ * Toggling is opt-in; literal assignments preserve arrays and comma-separated strings.
  */
-export function applyElementData(element, key, raw, { cycle = false, deactivate = false, dispatch, isActive = () => true } = {}) {
+export function applyElementData(element, key, raw, { toggle = false, deactivate = false, dispatch, isActive = () => true } = {}) {
     if (!isActive() || typeof key !== "string" || !key) return;
-    const values = cycle ? (Array.isArray(raw) ? raw : typeof raw === "string" ? raw.split(",").map(value => value.trim()) : [raw]) : null;
-    if (cycle && !values.length) return;
-    const next = old => deactivate ? "" : cycle ? values[(values.indexOf(old) + 1) % values.length] : raw;
+    const values = toggle ? (Array.isArray(raw) ? raw : typeof raw === "string" ? raw.split(",").map(value => value.trim()) : [raw]) : null;
+    if (toggle && !values.length) return;
+    const next = old => deactivate ? "" : toggle ? values[(values.indexOf(old) + 1) % values.length] : raw;
 
-    if (cycle && key === "class") {
+    if (toggle && key === "class") {
         const tokens = value => typeof value === "string" ? value.trim().split(/\s+/).filter(Boolean) : [];
         const old = values.find(value => tokens(value).length && tokens(value).every(name => element.classList.contains(name))) || "";
         const value = next(old);
@@ -22,7 +22,7 @@ export function applyElementData(element, key, raw, { cycle = false, deactivate 
         if (value) element.classList.add(...tokens(value));
         return;
     }
-    if (cycle && key === "style") {
+    if (toggle && key === "style") {
         const old = values.find(value => typeof value === "string" && value.trim() && element.getAttribute("style")?.replace(/\s/g, "").includes(value.replace(/\s/g, ""))) || "";
         if (old) element.style.removeProperty(old.split(":")[0].trim());
         const value = next(old);
@@ -36,7 +36,7 @@ export function applyElementData(element, key, raw, { cycle = false, deactivate 
         const write = old => {
             if (isActive()) return element.setValue(next(old), { dispatch });
         };
-        if (!cycle) return write();
+        if (!toggle) return write();
         const old = element.getValue?.();
         return old?.then ? old.then(write) : write(old);
     }
@@ -56,10 +56,10 @@ export function applyElementData(element, key, raw, { cycle = false, deactivate 
         if (typeof old === "function") return old.call(target, value);
         target[property] = value;
     } else if (booleanAttributes.has(key.toLowerCase())) {
-        const states = cycle ? values.map(enabled) : null;
-        const value = cycle ? states[(states.indexOf(element.hasAttribute(key)) + 1) % states.length] : enabled(raw);
+        const states = toggle ? values.map(enabled) : null;
+        const value = toggle ? states[(states.indexOf(element.hasAttribute(key)) + 1) % states.length] : enabled(raw);
         element.toggleAttribute(key, !deactivate && value === true);
     } else {
-        element.setAttribute(key, next(cycle ? element.getAttribute(key) : undefined));
+        element.setAttribute(key, next(toggle ? element.getAttribute(key) : undefined));
     }
 }

@@ -8,13 +8,13 @@ import { getDataElements } from "./getData.js";
  * Supply the namespace without a trailing delimiter.
  * A key of `{}` maps the complete data object to its element.
  *
- * @param {{ form: Element|Document, prefix?: string, data: Object }} options
+ * @param {{ form: Element|Document, prefix?: string, data: Object, toggle?: boolean }} options
  */
-export function setData({ form, elements, prefix, data, cycle, deactivate, dispatch, isActive } = {}) {
+export function setData({ form, elements, prefix, data, toggle = false, deactivate, dispatch, isActive } = {}) {
 	if (!data || typeof data !== "object") return;
 
 	const keyAttribute = prefix ? `${prefix}-key` : "key";
-	if (elements != null) return applyToElements(elements, keyAttribute, prefix, data, { cycle, deactivate, dispatch, isActive });
+	if (elements != null) return applyToElements(elements, keyAttribute, prefix, data, { toggle, deactivate, dispatch, isActive });
 	for (const element of getDataElements({ form, prefix, operation: "set" })) {
 		const key = element.getAttribute(keyAttribute);
 		if (!key) continue;

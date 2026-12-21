@@ -33,16 +33,36 @@ test("explicit namespace bindings take precedence", async () => {
     assert.equal(target.getAttribute("name"), null);
 });
 
-test("cycling and cancellation preserve sequential method execution", async () => {
+test("toggling and cancellation preserve sequential method execution", async () => {
     const target = element();
-    await setData({ elements: [target], cycle: true, data: { title: "one,two", hidden: [true, false] } });
-    await setData({ elements: [target], cycle: true, data: { title: "one,two", hidden: [true, false] } });
+    await setData({ elements: [target], toggle: true, data: { title: "one,two", hidden: [true, false] } });
+    await setData({ elements: [target], toggle: true, data: { title: "one,two", hidden: [true, false] } });
     assert.equal(target.getAttribute("title"), "two");
     assert.equal(target.hasAttribute("hidden"), false);
     let active = true;
     target.pause = async () => { active = false; };
     await setData({ elements: [target], data: { "$pause": "start", title: "stale" }, isActive: () => active });
     assert.equal(target.getAttribute("title"), "two");
+});
+
+test("toggling preserves arrays and supports three or more values", async () => {
+    const target = element();
+    const commaTarget = element();
+    const values = ["one", "two", "three"];
+    for (let index = 0; index < values.length; index++) {
+        await setData({ elements: [target], toggle: true, data: { title: values } });
+        await setData({ elements: [commaTarget], toggle: true, data: { title: values.join(",") } });
+        assert.equal(target.getAttribute("title"), values[index]);
+        assert.equal(commaTarget.getAttribute("title"), values[index]);
+    }
+});
+
+test("toggle defaults to literal assignment", async () => {
+    const target = element();
+    const values = ["one", "two"];
+    await setData({ elements: [target], data: { title: values, value: "one,two" } });
+    assert.equal(target.getAttribute("title"), "one,two");
+    assert.equal(target.getAttribute("value"), "one,two");
 });
 
 test("opt-outs and unsafe property paths are ignored", async () => {

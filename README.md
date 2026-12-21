@@ -546,4 +546,4 @@ await setData({ elements: [element], data: {
 
 Ordinary keys address HTML attributes; dollar-prefixed keys address JavaScript properties or methods, including nested paths. Literal assignments do not split comma-separated strings or cycle arrays. With an explicit prefix, a matching namespaced key binding takes precedence over direct operations. Template exclusions and setter opt-outs apply.
 
-Events enables `cycle: true` for cyclic values, with optional `deactivate`, `dispatch` and `isActive` execution context. Only trusted operation objects should be used for direct assignment: property and method access can have side effects. Form data binding does not use this operation interpreter.
+Events enables `toggle: true` for toggling values, with optional `deactivate`, `dispatch` and `isActive` execution context. Only trusted operation objects should be used for direct assignment: property and method access can have side effects. Form data binding does not use this operation interpreter.
