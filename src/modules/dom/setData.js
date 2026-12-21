@@ -47,7 +47,7 @@ async function applyToElements(elements, keyAttribute, prefix, data, options) {
 			if (options.isActive && !options.isActive()) return assignments;
 			const result = applyElementData(element, path, value, options);
 			const assignment = result?.then ? await result : result;
-			if (assignment) assignments.push({ element, ...assignment });
+			if (assignment) assignments.push(assignment);
 		}
 	}
 	return assignments;
