@@ -172,9 +172,10 @@ function matchQueryOperator(value, operator, expected, options, document) {
         case "$gte": return value >= expected;
         case "$in": case "$nin": {
             const choices = Array.isArray(expected) ? expected : [expected];
-            const matched = Array.isArray(value)
-                ? value.some(item => choices.includes(item))
-                : choices.includes(value);
+            const contains = item => item !== null && typeof item === "object"
+                ? choices.some(choice => isEqualValue(item, choice))
+                : choices.includes(item);
+            const matched = Array.isArray(value) ? value.some(contains) : contains(value);
             return operator === "$in" ? matched : !matched;
         }
         case "$includes":
