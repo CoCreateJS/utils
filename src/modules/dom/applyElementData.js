@@ -20,7 +20,7 @@ export function applyElementData(element, key, raw, { toggle = false, deactivate
         const value = next(old);
         if (old) element.classList.remove(...tokens(old));
         if (value) element.classList.add(...tokens(value));
-        return { key, value: element.getAttribute(key) ?? "" };
+        return { element, key, value: element.getAttribute(key) ?? "" };
     }
     if (toggle && key === "style") {
         const old = values.find(value => typeof value === "string" && value.trim() && element.getAttribute("style")?.replace(/\s/g, "").includes(value.replace(/\s/g, ""))) || "";
@@ -30,14 +30,14 @@ export function applyElementData(element, key, raw, { toggle = false, deactivate
             const index = declaration.indexOf(":");
             if (index > 0) element.style.setProperty(declaration.slice(0, index).trim(), declaration.slice(index + 1).trim());
         }
-        return { key, value: element.getAttribute(key) ?? "" };
+        return { element, key, value: element.getAttribute(key) ?? "" };
     }
     if (key.toLowerCase() === "$value" && typeof element.setValue === "function") {
         const write = old => {
             if (!isActive()) return;
             const value = next(old);
             const result = element.setValue(value, { dispatch });
-            return result?.then ? result.then(() => ({ key, value })) : { key, value };
+            return result?.then ? result.then(() => ({ element, key, value })) : { element, key, value };
         };
         if (!toggle) return write();
         const old = element.getValue?.();
@@ -61,14 +61,14 @@ export function applyElementData(element, key, raw, { toggle = false, deactivate
             return result?.then ? result.then(() => undefined) : undefined;
         }
         target[property] = value;
-        return { key, value };
+        return { element, key, value };
     } else if (booleanAttributes.has(key.toLowerCase())) {
         const states = toggle ? values.map(enabled) : null;
         const value = toggle ? states[(states.indexOf(element.hasAttribute(key)) + 1) % states.length] : enabled(raw);
         element.toggleAttribute(key, !deactivate && value === true);
-        return { key, value: element.hasAttribute(key) };
+        return { element, key, value: element.hasAttribute(key) };
     } else {
         element.setAttribute(key, next(toggle ? element.getAttribute(key) : undefined));
-        return { key, value: element.getAttribute(key) };
+        return { element, key, value: element.getAttribute(key) };
     }
 }
