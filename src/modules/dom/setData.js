@@ -8,6 +8,8 @@ import { getDataElements } from "./getData.js";
  * Supply the namespace without a trailing delimiter.
  * A key of `{}` maps the complete data object to its element.
  *
+ * Explicit elements return resolved assignments with their destination element.
+ *
  * @param {{ form: Element|Document, prefix?: string, data: Object, toggle?: boolean }} options
  */
 export function setData({ form, elements, prefix, data, toggle = false, deactivate, dispatch, isActive } = {}) {
@@ -26,9 +28,10 @@ export function setData({ form, elements, prefix, data, toggle = false, deactiva
 }
 
 async function applyToElements(elements, keyAttribute, prefix, data, options) {
+	const assignments = [];
 	const direction = prefix ? `${prefix}-set-data` : "set-data";
 	for (const element of elements) {
-		if (options.isActive && !options.isActive()) return;
+		if (options.isActive && !options.isActive()) return assignments;
 		if (!element || element.closest?.("[template]") || element.getAttribute?.(direction) === "false" || element.getAttribute?.("set-data") === "false") continue;
 		const key = prefix ? element.getAttribute?.(keyAttribute) : null;
 		const value = key === "{}" ? data : key ? getValueFromObject(data, key) : undefined;
@@ -37,14 +40,17 @@ async function applyToElements(elements, keyAttribute, prefix, data, options) {
 				? element.renderValue(value)
 				: element.setValue(value, { dispatch: options.dispatch });
 			if (result?.then) await result;
+			assignments.push({ element, key: "$value", value });
 			continue;
 		}
 		for (const [path, value] of Object.entries(data)) {
-			if (options.isActive && !options.isActive()) return;
+			if (options.isActive && !options.isActive()) return assignments;
 			const result = applyElementData(element, path, value, options);
-			if (result?.then) await result;
+			const assignment = result?.then ? await result : result;
+			if (assignment) assignments.push({ element, ...assignment });
 		}
 	}
+	return assignments;
 }
 
 export default setData;
