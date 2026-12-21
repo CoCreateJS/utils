@@ -15,14 +15,16 @@ export function applyElementData(element, key, raw, { toggle = false, deactivate
     const next = old => deactivate ? "" : toggle ? values[(values.indexOf(old) + 1) % values.length] : raw;
 
     if (toggle && key === "class") {
+        const previousValue = element.getAttribute(key);
         const tokens = value => typeof value === "string" ? value.trim().split(/\s+/).filter(Boolean) : [];
         const old = values.find(value => tokens(value).length && tokens(value).every(name => element.classList.contains(name))) || "";
         const value = next(old);
         if (old) element.classList.remove(...tokens(old));
         if (value) element.classList.add(...tokens(value));
-        return { element, key, value: element.getAttribute(key) ?? "" };
+        return { element, key, previousValue, value: element.getAttribute(key) };
     }
     if (toggle && key === "style") {
+        const previousValue = element.getAttribute(key);
         const old = values.find(value => typeof value === "string" && value.trim() && element.getAttribute("style")?.replace(/\s/g, "").includes(value.replace(/\s/g, ""))) || "";
         if (old) element.style.removeProperty(old.split(":")[0].trim());
         const value = next(old);
@@ -30,18 +32,24 @@ export function applyElementData(element, key, raw, { toggle = false, deactivate
             const index = declaration.indexOf(":");
             if (index > 0) element.style.setProperty(declaration.slice(0, index).trim(), declaration.slice(index + 1).trim());
         }
-        return { element, key, value: element.getAttribute(key) ?? "" };
+        return { element, key, previousValue, value: element.getAttribute(key) };
     }
     if (key.toLowerCase() === "$value" && typeof element.setValue === "function") {
-        const write = old => {
+        const canRead = typeof element.getValue === "function" || "value" in element;
+        const read = () => typeof element.getValue === "function" ? element.getValue() : element.value;
+        const write = previousValue => {
             if (!isActive()) return;
-            const value = next(old);
+            const value = next(previousValue);
             const result = element.setValue(value, { dispatch });
-            return result?.then ? result.then(() => ({ element, key, value })) : { element, key, value };
+            const record = () => {
+                const actual = canRead ? read() : value;
+                const assignment = resolved => ({ element, key, previousValue, value: resolved });
+                return actual?.then ? actual.then(assignment) : assignment(actual);
+            };
+            return result?.then ? result.then(record) : record();
         };
-        if (!toggle) return write();
-        const old = element.getValue?.();
-        return old?.then ? old.then(write) : write(old);
+        const previousValue = canRead ? read() : undefined;
+        return previousValue?.then ? previousValue.then(write) : write(previousValue);
     }
     if (key.startsWith("$")) {
         const parts = key.slice(1).split(".");
@@ -61,14 +69,16 @@ export function applyElementData(element, key, raw, { toggle = false, deactivate
             return result?.then ? result.then(() => undefined) : undefined;
         }
         target[property] = value;
-        return { element, key, value };
+        return { element, key, previousValue: old, value: target[property] };
     } else if (booleanAttributes.has(key.toLowerCase())) {
+        const previousValue = element.hasAttribute(key);
         const states = toggle ? values.map(enabled) : null;
-        const value = toggle ? states[(states.indexOf(element.hasAttribute(key)) + 1) % states.length] : enabled(raw);
+        const value = toggle ? states[(states.indexOf(previousValue) + 1) % states.length] : enabled(raw);
         element.toggleAttribute(key, !deactivate && value === true);
-        return { element, key, value: element.hasAttribute(key) };
+        return { element, key, previousValue, value: element.hasAttribute(key) };
     } else {
-        element.setAttribute(key, next(toggle ? element.getAttribute(key) : undefined));
-        return { element, key, value: element.getAttribute(key) };
+        const previousValue = element.getAttribute(key);
+        element.setAttribute(key, next(toggle ? previousValue : undefined));
+        return { element, key, previousValue, value: element.getAttribute(key) };
     }
 }

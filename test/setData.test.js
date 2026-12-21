@@ -65,6 +65,34 @@ test("toggle defaults to literal assignment", async () => {
     assert.equal(target.getAttribute("value"), "one,two");
 });
 
+test("assignment records retain prior values and read back assigned properties", async () => {
+	const target = element({ empty: "", hidden: "" });
+	let normalized = "before";
+	Object.defineProperty(target, "normalized", {
+		get: () => normalized,
+		set: value => { normalized = String(value).toUpperCase(); }
+	});
+	const assignments = await setData({ elements: [target], data: { absent: "new", empty: "new", hidden: false, $normalized: "after" } });
+	assert.deepEqual(assignments.map(({ key, previousValue, value }) => [key, previousValue, value]), [
+		["absent", null, "new"],
+		["empty", "", "new"],
+		["hidden", true, false],
+		["$normalized", "before", "AFTER"]
+	]);
+});
+
+test("async custom control assignments record readable before and after values", async () => {
+	const target = element();
+	target.value = "before";
+	target.getValue = async () => target.value;
+	target.setValue = async value => {
+		await Promise.resolve();
+		target.value = String(value).toUpperCase();
+	};
+	const assignments = await setData({ elements: [target], data: { $value: "after" } });
+	assert.deepEqual(assignments.map(({ key, previousValue, value }) => [key, previousValue, value]), [["$value", "before", "AFTER"]]);
+});
+
 test("opt-outs and unsafe property paths are ignored", async () => {
     const excluded = element({ "set-data": "false" });
     const target = element();

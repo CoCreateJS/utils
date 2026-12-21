@@ -36,11 +36,14 @@ async function applyToElements(elements, keyAttribute, prefix, data, options) {
 		const key = prefix ? element.getAttribute?.(keyAttribute) : null;
 		const value = key === "{}" ? data : key ? getValueFromObject(data, key) : undefined;
 		if (value !== undefined && (typeof element.renderValue === "function" || typeof element.setValue === "function")) {
+			const canRead = typeof element.getValue === "function" || "value" in element;
+			const read = () => typeof element.getValue === "function" ? element.getValue() : element.value;
+			const previousValue = canRead ? await read() : undefined;
 			const result = typeof element.renderValue === "function"
 				? element.renderValue(value)
 				: element.setValue(value, { dispatch: options.dispatch });
 			if (result?.then) await result;
-			assignments.push({ element, key: "$value", value });
+			assignments.push({ element, key: "$value", previousValue, value: canRead ? await read() : value });
 			continue;
 		}
 		for (const [path, value] of Object.entries(data)) {
