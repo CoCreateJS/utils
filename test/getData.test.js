@@ -75,14 +75,14 @@ test("prefixed scalar conflicts are replaced by higher precedence paths", async 
 	assert.deepEqual(await getData({ elements, prefix: "state" }), { user: { name: "Frankie" } });
 });
 
-test("setData remains key-based with an unseparated prefix", () => {
+test("setData remains key-based with an unseparated prefix", async () => {
 	const keyed = makeElement({ "state-key": "name" });
 	const dotted = makeElement({ "state.name": "old" });
 	const values = [];
 	keyed.setValue = value => values.push(value);
 	dotted.setValue = () => assert.fail("dotted attribute is not a write destination");
 	const form = { elements: [keyed, dotted], querySelectorAll: () => [keyed] };
-	setData({ form, prefix: "state", data: { name: "Frankie" } });
+	await setData({ form, prefix: "state", data: { name: "Frankie" } });
 	assert.deepEqual(values, ["Frankie"]);
 });
 

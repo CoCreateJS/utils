@@ -8,7 +8,7 @@ const enabled = value => value !== false && value !== null && value !== undefine
  * Apply one operation to an explicit element.
  * Toggling is opt-in; literal assignments preserve arrays and comma-separated strings.
  */
-export function applyElementData(element, key, raw, { toggle = false, deactivate = false, dispatch, isActive = () => true } = {}) {
+export async function applyElementData(element, key, raw, { toggle = false, deactivate = false, dispatch, isActive = () => true } = {}) {
     if (!isActive() || typeof key !== "string" || !key) return;
     const values = toggle ? (Array.isArray(raw) ? raw : typeof raw === "string" ? raw.split(",").map(value => value.trim()) : [raw]) : null;
     if (toggle && !values.length) return;
@@ -37,19 +37,11 @@ export function applyElementData(element, key, raw, { toggle = false, deactivate
     if (key.toLowerCase() === "$value" && typeof element.setValue === "function") {
         const canRead = typeof element.getValue === "function" || "value" in element;
         const read = () => typeof element.getValue === "function" ? element.getValue() : element.value;
-        const write = previousValue => {
-            if (!isActive()) return;
-            const value = next(previousValue);
-            const result = element.setValue(value, { dispatch });
-            const record = () => {
-                const actual = canRead ? read() : value;
-                const assignment = resolved => ({ element, key, previousValue, value: resolved });
-                return actual?.then ? actual.then(assignment) : assignment(actual);
-            };
-            return result?.then ? result.then(record) : record();
-        };
-        const previousValue = canRead ? read() : undefined;
-        return previousValue?.then ? previousValue.then(write) : write(previousValue);
+        const previousValue = canRead ? await read() : undefined;
+        if (!isActive()) return;
+        const value = next(previousValue);
+        await element.setValue(value, { dispatch });
+        return { element, key, previousValue, value: canRead ? await read() : value };
     }
     if (key.startsWith("$")) {
         const parts = key.slice(1).split(".");
@@ -65,8 +57,8 @@ export function applyElementData(element, key, raw, { toggle = false, deactivate
         const old = target[property];
         const value = next(old);
         if (typeof old === "function") {
-            const result = old.call(target, value);
-            return result?.then ? result.then(() => undefined) : undefined;
+            await old.call(target, value);
+            return;
         }
         target[property] = value;
         return { element, key, previousValue: old, value: target[property] };

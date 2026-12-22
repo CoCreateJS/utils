@@ -61,12 +61,12 @@ test("empty and named prefixes work for get and set", async () => {
         field.setValue = value => { received = value; };
         const form = { elements: [field] };
         assert.deepEqual(await getData({ form, prefix }), { value: "read" });
-        setData({ form, prefix, data: { value: "written" } });
+        await setData({ form, prefix, data: { value: "written" } });
         assert.equal(received, "written");
         const blocked = element({ [namespace + "key"]: "value", [namespace + "get-data"]: "false", [namespace + "set-data"]: "false" }, "ignored");
         blocked.setValue = () => assert.fail("excluded");
         assert.deepEqual(await getData({ form: { elements: [blocked] }, prefix }), {});
-        setData({ form: { elements: [blocked] }, prefix, data: { value: "ignored" } });
+        await setData({ form: { elements: [blocked] }, prefix, data: { value: "ignored" } });
     }
 });
 
