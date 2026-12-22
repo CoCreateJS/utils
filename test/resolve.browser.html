@@ -1,0 +1,46 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>resolve browser validation</title></head>
+<body>
+<div id="identity-target"></div>
+<pre id="result" data-result="running">running</pre>
+<script type="module">
+    import { resolve } from "../src/modules/resolve.js";
+
+    const result = document.querySelector("#result");
+    try {
+        const asyncOperation = async () => 42;
+        const originalPromise = asyncOperation();
+        let firstCallThrewPromise = false;
+        try {
+            resolve(originalPromise);
+        } catch (thrown) {
+            if (!(thrown instanceof Promise)) throw thrown;
+            firstCallThrewPromise = true;
+            await thrown;
+        }
+        if (!firstCallThrewPromise) throw new Error("first invocation did not suspend");
+
+        const directValue = resolve(originalPromise);
+        if (directValue !== 42) throw new Error(`subsequent invocation returned ${String(directValue)}`);
+        if (directValue instanceof Promise) throw new Error("subsequent invocation returned a Promise");
+
+        const element = document.querySelector("#identity-target");
+        const elementPromise = Promise.resolve(element);
+        try {
+            resolve(elementPromise);
+        } catch (thrown) {
+            if (!(thrown instanceof Promise)) throw thrown;
+            await thrown;
+        }
+        if (resolve(elementPromise) !== element) throw new Error("resolved element identity changed");
+
+        result.dataset.result = "passed";
+        result.textContent = JSON.stringify({ firstCallThrewPromise, directValue, elementIdentityPreserved: true });
+    } catch (error) {
+        result.dataset.result = "failed";
+        result.textContent = error.stack || String(error);
+    }
+</script>
+</body>
+</html>
