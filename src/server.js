@@ -352,7 +352,7 @@ export default utils;
  * @public
  * @environment server
  */
-export { getValueAttribute, transformValue, convertValue, caseHandler, regex, encodeValue, decodeValue, parseJson, toBoolean, toArray } from "./modules/valueHandler.js";
+export { getValueAttribute, getValueAttributeAsync, transformValue, transformValueAsync, convertValue, caseHandler, regex, encodeValue, decodeValue, parseJson, toBoolean, toArray } from "./modules/valueHandler.js";
 
 /**
  *

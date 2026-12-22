@@ -14,6 +14,14 @@ function getValueAttribute(element, name, prefix = "value", raw = false) {
         : element.getAttribute(attribute);
 }
 
+async function getValueAttributeAsync(element, name, prefix = "value") {
+    const scoped = `${prefix}-${name}`;
+    const attribute = prefix !== "value" && element.hasAttribute(scoped)
+        ? scoped
+        : `value-${name}`;
+    return await element.getAttributeAsync(attribute);
+}
+
 const regexOperations = new Set([
     "replace", "replaceall", "test", "match", "split", "lastindex", "search", "exec"
 ]);
@@ -295,12 +303,68 @@ function transformValue(element, value, prefix = "value") {
     return decodeValue(value, getValueAttribute(element, "decode", prefix) || "");
 }
 
+async function transformValueAsync(element, value, prefix = "value") {
+    if (typeof value === "string") {
+        const lowercase = await getValueAttributeAsync(element, "lowercase", prefix);
+        if (lowercase != null && lowercase !== false && lowercase !== "false")
+            value = value.toLowerCase();
+        const uppercase = await getValueAttributeAsync(element, "uppercase", prefix);
+        if (uppercase != null && uppercase !== false && uppercase !== "false")
+            value = value.toUpperCase();
+    }
+
+    try {
+        const attributes = typeof element.attributes.length === "number"
+            ? element.attributes
+            : Object.entries(element.attributes).map(([name, value]) => ({ name, value }));
+        for (let i = 0; i < attributes.length; i++) {
+            if (typeof value !== "string") break;
+            const name = attributes[i].name;
+            const operation = name.startsWith(`${prefix}-`)
+                ? name.slice(prefix.length + 1)
+                : name.startsWith("value-") ? name.slice(6) : "";
+            if (!regexOperations.has(operation) ||
+                name !== valueAttributeName(element, operation, prefix)) continue;
+
+            let regexAttributeValue = attributes[i].value;
+            if (!regexAttributeValue || regexAttributeValue === "false") continue;
+            let { regex, replacement } = regexParser(regexAttributeValue);
+            if (regex) regexAttributeValue = regex;
+            replacement = replacement || await getValueAttributeAsync(element, "replacement", prefix) || "";
+
+            switch (operation) {
+                case "replace": value = value.replace(regexAttributeValue, replacement); break;
+                case "replaceall": value = value.replaceAll(regexAttributeValue, replacement); break;
+                case "test": value = regex.test(value); break;
+                case "match": {
+                    const matches = value.match(regexAttributeValue);
+                    if (matches) value = matches[1] || matches[0];
+                    break;
+                }
+                case "split": value = value.split(regexAttributeValue); break;
+                case "lastindex": regex.lastIndex = 0; regex.test(value); value = regex.lastIndex; break;
+                case "search": value = value.search(regexAttributeValue); break;
+                case "exec": {
+                    const result = regex.exec(value);
+                    if (result) value = result[1] || result[2] || result[0];
+                    break;
+                }
+            }
+        }
+    } catch (error) {
+        console.warn("Warning: Transformation error during regex operation:", error, element);
+    }
+
+    value = encodeValue(value, await getValueAttributeAsync(element, "encode", prefix) || "");
+    return decodeValue(value, await getValueAttributeAsync(element, "decode", prefix) || "");
+}
+
 function convertValue(value, valueType = "") {
     if (valueType === "boolean") return toBoolean(value);
     return toArray(parseJson(value, valueType), valueType);
 }
 
 export {
-    getValueAttribute, transformValue, convertValue, caseHandler, regex,
+    getValueAttribute, getValueAttributeAsync, transformValue, transformValueAsync, convertValue, caseHandler, regex,
     encodeValue, decodeValue, parseJson, toBoolean, toArray
 };
