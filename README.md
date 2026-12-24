@@ -154,7 +154,7 @@ with their own nested scopes can pass a custom `resolveValue` callback.
 
 ```js
 import { renderValue } from "@cocreate/utils";
-import { evaluateAsync } from "@cocreate/evaluate";
+import { evaluate } from "@cocreate/evaluate";
 
 const html = await renderValue(
 	undefined,
@@ -168,7 +168,7 @@ const html = await renderValue(
 	undefined,
 	undefined,
 	undefined,
-	{ escapeOutput: true, evaluateAsync }
+	{ escapeOutput: true, evaluate }
 );
 ```
 

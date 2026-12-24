@@ -7,8 +7,8 @@ const registryFor = event => event.includes("$") ? expressions : exact;
 
 function evaluateExpression(expression, node, payload) {
     evaluator ??= import("@cocreate/evaluate");
-    return evaluator.then(({ evaluateAsync }) =>
-        evaluateAsync({ executeAST: expression, node, payload }));
+    return evaluator.then(({ evaluate }) =>
+        evaluate({ executeAST: expression, node, payload }));
 }
 
 function register(event, listener, once = false) {

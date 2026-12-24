@@ -27,7 +27,7 @@ async function renderValue(
     resolveValue,
     options = {}
 ) {
-    const { evaluateAsync } = options;
+    const { evaluate } = options;
     data = data && typeof data === "object" ? data : {};
     let output = placeholder;
     const contextElement = node && node.nodeType !== 1
@@ -59,7 +59,7 @@ async function renderValue(
                         const quoteType = quoteMatch[1];
                         const content = quoteMatch[2];
                         if (content.trim().startsWith("$")) {
-                            let resolved = await evaluateAsync({
+                            let resolved = await evaluate({
                                 executeAST: content,
                                 node: contextElement,
                                 payload: { data },
@@ -79,7 +79,7 @@ async function renderValue(
                         );
                     }
 
-                    preProcessed = await evaluateAsync({
+                    preProcessed = await evaluate({
                         executeAST: preProcessed,
                         node: contextElement,
                         payload: { data },
