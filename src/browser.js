@@ -131,7 +131,6 @@ export { resolveProperty } from "./modules/object/resolveProperty.js";
  * @public
  * @environment client
  */
-export { resolve } from "./modules/resolve.js";
 /**
  *
  * @public
@@ -264,7 +263,6 @@ import { dotNotationToObject } from "./modules/object/dotNotationToObject.js";
 import { objectToDotNotation } from "./modules/object/objectToDotNotation.js";
 import { getValueFromObject } from "./modules/object/getValueFromObject.js";
 import { resolveProperty } from "./modules/object/resolveProperty.js";
-import { resolve } from "./modules/resolve.js";
 import { applyUpdate, createUpdate, createUpdateChanges, mergeUpdateChanges } from "./modules/object/update.js";
 import { parseTextToHtml } from "./modules/html/parseTextToHtml.js";
 import { escapeHtml } from "./modules/html/escapeHtml.js";
@@ -304,7 +302,6 @@ const utils = {
     objectToDotNotation,
     getValueFromObject,
     resolveProperty,
-    resolve,
     objectToSearchParams,
     searchParamsToObject,
     parseTextToHtml,
