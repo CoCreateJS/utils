@@ -18,6 +18,17 @@ test('ordinary updates apply directly to the target and retain the accepted patc
     assert.equal(target.value, 3);
 });
 
+test('applyUpdate reconciles splice mutations as final-value changes', async () => {
+    const target = { list: [1, 3] };
+    const result = await applyUpdate(target, { $splice: { list: [1, 0, 2] } });
+    assert.deepEqual(target.list, [1, 2, 3]);
+    assert.deepEqual(result.mutation, { $splice: { list: [1, 0, 2] } });
+    const changes = createUpdateChanges({ list: [1, 3] }, target);
+    assert.deepEqual(changes, { $set: { list: [1, 2, 3] } });
+    assert.deepEqual(createUpdate(structuredClone({ list: [1, 3] }), changes), { list: [1, 2, 3] });
+    assert.deepEqual(mergeUpdateChanges({}, changes), changes);
+});
+
 test('older updates add only missing nested assignments and retain an accepted sync mutation', async () => {
     const target = { updated: { on: 200, by: 'local' }, profile: { city: 'Lima' }, count: 4 };
     const result = await applyUpdate(target, {

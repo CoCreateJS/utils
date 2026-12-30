@@ -59,6 +59,8 @@ const cases = [
     ['bracket append shorthand', { v: [1] }, { 'v[]': 2 }, { v: [1, 2] }],
     ['bracket operator shorthand', { v: [1] }, { 'v[$push]': 2 }, { v: [1, 2] }],
     ['string pop shorthand', { v: [1, 2] }, { v: '$pop' }, { v: [1] }],
+    ['$splice shorthand uses an empty native argument list', { v: [1, 2] }, { v: '$splice' }, { v: [1, 2] }],
+    ['$slice shorthand uses an empty native argument list', { v: [1, 2] }, { v: '$slice' }, { v: [1, 2] }],
     ['legacy bracket assignment inserts', { v: [1, 3] }, { 'v[1]': 2 }, { v: [1, 2, 3] }],
     ['global operator', { x: 1 }, {}, { x: 3 }, { '$inc.x': 2 }],
     ['local operator overrides global', { x: 1 }, { $inc: { x: 3 } }, { x: 4 }, { '$inc.x': 2 }]
