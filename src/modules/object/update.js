@@ -9,7 +9,7 @@ const updateOperators = new Set([
 ]);
 const isArrayIndex = key => key[0] >= "0" && key[0] <= "9" &&
     /^(0|[1-9]\d*)$/.test(key) && Number(key) < 2 ** 32 - 1;
-const noCreate = new Set(["$rename", "$unset", "$delete", "$slice", "$pop", "$shift", "$pull"]);
+const noCreate = new Set(["$rename", "$unset", "$delete", "$splice", "$slice", "$pop", "$shift", "$pull"]);
 
 function assertUpdateKey(key) {
     if (!key || key === "__proto__" || key === "prototype" || key === "constructor")
@@ -68,6 +68,8 @@ function prepareUpdateOperations(data) {
             throw new TypeError("Add to set each requires an array and no other modifiers");
         if (operator === "$inc" && (typeof value !== "number" || !Number.isFinite(value)))
             throw new TypeError("Increment requires a finite number");
+        if ((operator === "$splice" || operator === "$slice") && !Array.isArray(value))
+            throw new TypeError(`${operator} requires an argument array`);
 
         operations.push({ operator, keys, value, destination });
     }
@@ -109,9 +111,27 @@ function applyUpdateOperations(data, object = {}) {
                 delete parent[key];
                 break;
             }
-            case "$delete": case "$unset": case "$slice":
+            case "$delete": case "$unset":
                 deleteValue(parent, key);
                 break;
+            case "$splice": {
+                const array = parent[key];
+                if (!Array.isArray(array)) throw new TypeError("$splice requires an array target");
+                array.splice(...value);
+                break;
+            }
+            case "$slice": {
+                const target = parent[key];
+                if (target === undefined) break;
+                const isString = typeof target === "string" || target instanceof String;
+                const isTypedArray = ArrayBuffer.isView(target) && !(target instanceof DataView);
+                const isArrayBuffer = target instanceof ArrayBuffer;
+                const isBlob = typeof Blob !== "undefined" && target instanceof Blob;
+                if (!Array.isArray(target) && !isString && !isTypedArray && !isArrayBuffer && !isBlob)
+                    throw new TypeError("$slice requires an Array, String, TypedArray, ArrayBuffer, or Blob target");
+                parent[key] = target.slice(...value);
+                break;
+            }
             case "$shift":
                 if (parent[key] !== undefined) arrayAt(parent, key).shift();
                 break;
@@ -142,7 +162,7 @@ function applyUpdateOperations(data, object = {}) {
                         : array.filter(item => item !== value);
                 break;
             }
-            case "$push": case "$splice":
+            case "$push":
                 if (typeof key === "number" && parent.length >= key) parent.splice(key, 0, value);
                 else arrayAt(parent, key).push(value);
                 break;
@@ -189,7 +209,7 @@ export function createUpdate(update, data, globalOperators) {
                     for (const path of Object.keys(value)) operatorKeys[key + "." + path] = value[path];
                 } else operatorKeys[key] = value;
             } else if (typeof value === "string" && updateOperators.has(value)) {
-                (operatorKeys ??= {})[value + "." + key] = value;
+                (operatorKeys ??= {})[value + "." + key] = value === "$slice" || value === "$splice" ? [] : value;
             } else if (key.endsWith("]")) {
                 operatorKeys ??= {};
                 const match = key.match(/^(.*(?:\[\d+\].*?)?)\[(.*?)\](?:\[\])?$/);

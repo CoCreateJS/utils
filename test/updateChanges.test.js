@@ -84,7 +84,7 @@ for (const [name, before, mutation] of [
     ['unset', { profile: { city: 'Lima', name: 'Ana' } }, { $unset: { 'profile.city': true } }],
     ['increment', { score: 1 }, { $inc: { score: 3 } }],
     ['literal operator string', { value: 'old' }, { $set: { value: '$pop' } }],
-    ['array insertion', { list: [1, 3] }, { '$splice.list[1]': 2 }],
+    ['array insertion', { list: [1, 3] }, { '$splice.list': [1, 0, 2] }],
     ['array removal', { list: [1, 2] }, { $pop: { list: true } }],
     ['falsy values', { a: 1, b: true, c: 'value' }, { a: 0, b: false, c: '' }],
     ['null', { a: 1 }, { a: null }],

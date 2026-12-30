@@ -33,11 +33,10 @@ const cases = [
     ['$each creates missing array', {}, { $each: { v: [1, 2] } }, { v: [1, 2] }],
     ['$each scalar', { v: [1] }, { $each: { v: 2 } }, { v: [1, 2] }],
     ['$each inserts at position', { v: [1, 4] }, { '$each.v[1]': [2, 3] }, { v: [1, 2, 3, 4] }],
-    ['$splice positional insertion', { v: [1, 3] }, { '$splice.v[1]': 2 }, { v: [1, 2, 3] }],
+    ['$splice native insertion', { v: [1, 3] }, { $splice: { v: [1, 0, 2] } }, { v: [1, 2, 3] }],
     ['$unset removes field', { x: 1, y: 2 }, { $unset: { x: true } }, { y: 2 }],
     ['$delete removes field', { x: 1 }, { $delete: { x: true } }, {}],
-    // CoCreate's $slice is a deletion alias, not MongoDB's array-slicing modifier.
-    ['$slice removes position', { v: [1, 2, 3] }, { '$slice.v[1]': true }, { v: [1, 3] }],
+    ['$delete removes position', { v: [1, 2, 3] }, { '$delete.v[1]': true }, { v: [1, 3] }],
     ['$unset removes position', { v: [1, 2, 3] }, { '$unset.v[1]': true }, { v: [1, 3] }],
     ['$pop removes last', { v: [1, 2, 3] }, { $pop: { v: true } }, { v: [1, 2] }],
     ['$shift removes first', { v: [1, 2, 3] }, { $shift: { v: true } }, { v: [2, 3] }],
