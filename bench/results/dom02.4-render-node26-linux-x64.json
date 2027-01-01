@@ -1,0 +1,178 @@
+{
+  "node": "v26.15.0",
+  "flags": [
+    "--expose-gc"
+  ],
+  "records": [
+    {
+      "workload": "plain_mixed_200",
+      "trials": 10,
+      "warmups": 3,
+      "output_hash_equal": true,
+      "output_hashes": {
+        "original_dev": "b0ec283d43107b6fe9d515855d3fc626a2749e0c1cb730d6c8e68768f691cb29",
+        "DOM02_1": "b0ec283d43107b6fe9d515855d3fc626a2749e0c1cb730d6c8e68768f691cb29",
+        "DOM02_2": "b0ec283d43107b6fe9d515855d3fc626a2749e0c1cb730d6c8e68768f691cb29"
+      },
+      "timings": {
+        "original_dev": {
+          "median_ms": 4.370844000000034,
+          "min_ms": 3.5116569999999,
+          "max_ms": 7.276339999999891,
+          "mean_ms": 4.506608799999947,
+          "stdev_ms": 1.0073984709788484
+        },
+        "DOM02_1": {
+          "median_ms": 81.30811799999992,
+          "min_ms": 68.04018199999973,
+          "max_ms": 115.11564999999996,
+          "mean_ms": 83.650092,
+          "stdev_ms": 15.675249231047736
+        },
+        "DOM02_2": {
+          "median_ms": 66.2549670000003,
+          "min_ms": 51.848429999999894,
+          "max_ms": 75.70292999999992,
+          "mean_ms": 66.66747280000003,
+          "stdev_ms": 7.35870932625291
+        }
+      }
+    },
+    {
+      "workload": "recursive_includes",
+      "trials": 10,
+      "warmups": 3,
+      "output_hash_equal": true,
+      "output_hashes": {
+        "original_dev": "f8556e8801351b34df4c2cbc97f112622c4936fd83d3c11354ca6e0150ed189f",
+        "DOM02_1": "f8556e8801351b34df4c2cbc97f112622c4936fd83d3c11354ca6e0150ed189f",
+        "DOM02_2": "f8556e8801351b34df4c2cbc97f112622c4936fd83d3c11354ca6e0150ed189f"
+      },
+      "timings": {
+        "original_dev": {
+          "median_ms": 2.5630590000000666,
+          "min_ms": 1.1957240000001548,
+          "max_ms": 2.8249150000001464,
+          "mean_ms": 2.0738730000000034,
+          "stdev_ms": 0.651847172579233
+        },
+        "DOM02_1": {
+          "median_ms": 10.880609999999706,
+          "min_ms": 9.977333000000272,
+          "max_ms": 14.709923999999774,
+          "mean_ms": 11.121237599999995,
+          "stdev_ms": 1.311632389000786
+        },
+        "DOM02_2": {
+          "median_ms": 9.85572000000002,
+          "min_ms": 9.434882000000016,
+          "max_ms": 11.628344000000197,
+          "mean_ms": 10.117458200000055,
+          "stdev_ms": 0.7713814460260764
+        }
+      }
+    },
+    {
+      "workload": "database_array",
+      "trials": 10,
+      "warmups": 3,
+      "output_hash_equal": true,
+      "output_hashes": {
+        "original_dev": "36fc072e992a037427e7b279174058745b5a85ef07c5e8c8f9be2fd6a645d4ec",
+        "DOM02_1": "36fc072e992a037427e7b279174058745b5a85ef07c5e8c8f9be2fd6a645d4ec",
+        "DOM02_2": "36fc072e992a037427e7b279174058745b5a85ef07c5e8c8f9be2fd6a645d4ec"
+      },
+      "timings": {
+        "original_dev": {
+          "median_ms": 1.3194760000001224,
+          "min_ms": 0.5761310000002595,
+          "max_ms": 1.532430000000204,
+          "mean_ms": 1.1084865000000719,
+          "stdev_ms": 0.35578165123352107
+        },
+        "DOM02_1": {
+          "median_ms": 3.117819999999938,
+          "min_ms": 2.9002160000000003,
+          "max_ms": 4.040298000000348,
+          "mean_ms": 3.164719100000093,
+          "stdev_ms": 0.3073348882205562
+        },
+        "DOM02_2": {
+          "median_ms": 3.0042779999998857,
+          "min_ms": 2.8129939999998896,
+          "max_ms": 3.76978199999985,
+          "mean_ms": 3.03782369999999,
+          "stdev_ms": 0.27050709803588563
+        }
+      }
+    },
+    {
+      "workload": "state_translation_replace",
+      "trials": 10,
+      "warmups": 3,
+      "output_hash_equal": true,
+      "output_hashes": {
+        "original_dev": "af91e1c85b4e627fc405d6d4b5bd15d196f3e1d024d141019e382f33eb7e1e4d",
+        "DOM02_1": "af91e1c85b4e627fc405d6d4b5bd15d196f3e1d024d141019e382f33eb7e1e4d",
+        "DOM02_2": "af91e1c85b4e627fc405d6d4b5bd15d196f3e1d024d141019e382f33eb7e1e4d"
+      },
+      "timings": {
+        "original_dev": {
+          "median_ms": 0.7477840000001379,
+          "min_ms": 0.3504870000001574,
+          "max_ms": 1.043149999999514,
+          "mean_ms": 0.6909504000000652,
+          "stdev_ms": 0.2028207137479465
+        },
+        "DOM02_1": {
+          "median_ms": 2.369775999999547,
+          "min_ms": 2.1735520000001998,
+          "max_ms": 4.575448999999935,
+          "mean_ms": 2.8522819999997866,
+          "stdev_ms": 0.886690833488264
+        },
+        "DOM02_2": {
+          "median_ms": 2.352114999999685,
+          "min_ms": 2.0594300000002477,
+          "max_ms": 9.866810000000442,
+          "mean_ms": 3.4339011999999456,
+          "stdev_ms": 2.4067340701804314
+        }
+      }
+    },
+    {
+      "workload": "stylesheet_head",
+      "trials": 10,
+      "warmups": 3,
+      "output_hash_equal": true,
+      "output_hashes": {
+        "original_dev": "5da554a290ff691d0ddde63c0a39d500ebe49819c0f6926614de4ca0334bd65e",
+        "DOM02_1": "5da554a290ff691d0ddde63c0a39d500ebe49819c0f6926614de4ca0334bd65e",
+        "DOM02_2": "5da554a290ff691d0ddde63c0a39d500ebe49819c0f6926614de4ca0334bd65e"
+      },
+      "timings": {
+        "original_dev": {
+          "median_ms": 4.9590760000000955,
+          "min_ms": 4.362384999999449,
+          "max_ms": 5.588638000000174,
+          "mean_ms": 4.921482100000139,
+          "stdev_ms": 0.40708766155964293
+        },
+        "DOM02_1": {
+          "median_ms": 44.25979400000051,
+          "min_ms": 40.77850600000056,
+          "max_ms": 51.08568600000035,
+          "mean_ms": 44.8668587000001,
+          "stdev_ms": 3.397944276233298
+        },
+        "DOM02_2": {
+          "median_ms": 40.75033599999915,
+          "min_ms": 35.402532999999494,
+          "max_ms": 47.96437499999956,
+          "mean_ms": 40.53931099999981,
+          "stdev_ms": 3.0515894217802164
+        }
+      }
+    }
+  ]
+}

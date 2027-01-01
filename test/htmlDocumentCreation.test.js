@@ -63,6 +63,24 @@ test("createElementNS retains namespace, prefix and qualified-name casing", () =
   assert.equal(svg.outerHTML, "<linearGradient></linearGradient>");
 });
 
+test("created elements retain own tag descriptors and their interface prototypes", () => {
+  const document = parseHTML("<div><svg viewBox='0 0 1 1'></svg><template></template></div>");
+  const [html, svg, template] = [document.createElement("div"), document.documentElement.childNodes[0], document.documentElement.childNodes[1]];
+  for (const element of [html, svg, template]) {
+    const tagName = Object.getOwnPropertyDescriptor(element, "tagName");
+    const localName = Object.getOwnPropertyDescriptor(element, "localName");
+    const namespaceURI = Object.getOwnPropertyDescriptor(element, "_namespaceURI");
+    const prefix = Object.getOwnPropertyDescriptor(element, "_prefix");
+    assert.deepEqual([tagName.writable, tagName.enumerable, tagName.configurable], [false, true, false]);
+    assert.deepEqual([localName.writable, localName.enumerable, localName.configurable], [false, true, false]);
+    assert.deepEqual([namespaceURI.writable, namespaceURI.enumerable, namespaceURI.configurable], [false, false, false]);
+    assert.deepEqual([prefix.writable, prefix.enumerable, prefix.configurable], [false, false, false]);
+  }
+  assert.equal(html instanceof document.defaultView.HTMLElement, true);
+  assert.equal(svg instanceof document.defaultView.SVGElement, true);
+  assert.equal(template instanceof document.defaultView.HTMLTemplateElement, true);
+});
+
 test("createElementNS validates qualified names and namespace restrictions", () => {
   const document = parseHTML("");
   assert.throws(() => document.createElementNS(SVG), TypeError);

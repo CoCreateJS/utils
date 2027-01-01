@@ -1286,12 +1286,10 @@ function createElementNode({ nodeName, tagName, localName, namespaceURI, prefix 
   const ElementClass = namespaceURI === SVG_NAMESPACE ? SVGElement : namespaceURI === MATHML_NAMESPACE ? MathMLElement :
     isHTML && localName === "template" ? HTMLTemplateElement : isHTML ? HTMLElement : Element;
   const element = new ElementClass(NODE_TYPES.ELEMENT, nodeName, -1, -1, ownerDocument);
-  Object.defineProperties(element, {
-    tagName: { value: tagName, enumerable: true },
-    localName: { value: localName, enumerable: true },
-    _namespaceURI: { value: namespaceURI, enumerable: false },
-    _prefix: { value: prefix, enumerable: false }
-  });
+  Object.defineProperty(element, "tagName", { value: tagName, enumerable: true });
+  Object.defineProperty(element, "localName", { value: localName, enumerable: true });
+  Object.defineProperty(element, "_namespaceURI", { value: namespaceURI, enumerable: false });
+  Object.defineProperty(element, "_prefix", { value: prefix, enumerable: false });
   element[FOREIGN_CONTENT] = namespaceURI !== HTML_NAMESPACE;
   element.isSelfClosing = isHTML && HTML_VOID_ELEMENTS.has(String(localName).toLowerCase());
   setInternalAttributes(element, attributes);
