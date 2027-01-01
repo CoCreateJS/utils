@@ -27,6 +27,18 @@ function inspectTree(document) {
   return { elementCount, nodeCount, attributeCount, maxDepth };
 }
 
+function traverse(document, collection = "childNodes", include = () => true) {
+  const pending = [document];
+  let count = 0;
+  while (pending.length) {
+    const node = pending.pop();
+    if (include(node)) count++;
+    const children = node[collection];
+    for (let index = children.length - 1; index >= 0; index--) pending.push(children[index]);
+  }
+  return count;
+}
+
 function summarize(samples) {
   const values = [...samples].sort((a, b) => a - b);
   return {
@@ -78,6 +90,41 @@ for (const { profile, requestedElements, source } of cases) {
   result.parser_time = summarize(timingSamples);
   result.parser_time.trials = trials;
   result.parser_time.warmups = warmups;
+
+  const document = parseHTML(source);
+  const allNodes = [];
+  const pending = [document];
+  while (pending.length) {
+    const node = pending.pop();
+    allNodes.push(node);
+    for (let index = node.childNodes.length - 1; index >= 0; index--) pending.push(node.childNodes[index]);
+  }
+  const elementCount = result.shape.elementCount;
+  const textCount = allNodes.filter(node => node.nodeType === NODE_TYPES.TEXT).length;
+  const traversalCases = {
+    complete_document: () => traverse(document),
+    element_only: () => traverse(document, "children", node => node.nodeType === NODE_TYPES.ELEMENT),
+    parent_access: () => allNodes.reduce((count, node) => count + (node.parentNode ? 1 : 0), 0),
+    sibling_access: () => allNodes.reduce((count, node) => count + Number(Boolean(node.previousSibling)) + Number(Boolean(node.nextSibling)), 0),
+    repeated_document_traversal_3x: () => traverse(document) + traverse(document) + traverse(document),
+    text_node_enumeration: () => traverse(document, "childNodes", node => node.nodeType === NODE_TYPES.TEXT)
+  };
+  for (const [name, operation] of Object.entries(traversalCases)) {
+    const expected = name === "element_only" ? elementCount :
+      name === "parent_access" ? allNodes.length - 1 :
+      name === "sibling_access" ? allNodes.reduce((count, node) => count + Number(Boolean(node.previousSibling)) + Number(Boolean(node.nextSibling)), 0) :
+      name === "repeated_document_traversal_3x" ? allNodes.length * 3 :
+      name === "text_node_enumeration" ? textCount : allNodes.length;
+    for (let index = 0; index < warmups + trials; index++) {
+      const start = performance.now();
+      const count = operation();
+      const elapsed = performance.now() - start;
+      if (count !== expected) throw new Error(`Traversal benchmark ${name} returned ${count}, expected ${expected}`);
+      if (index >= warmups) (result.traversal ??= {})[name] ??= [];
+      if (index >= warmups) result.traversal[name].push(elapsed);
+    }
+  }
+  for (const [name, samples] of Object.entries(result.traversal)) result.traversal[name] = summarize(samples);
 }
 
 console.log(JSON.stringify({

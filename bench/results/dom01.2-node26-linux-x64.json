@@ -1,0 +1,1293 @@
+{
+  "environment": {
+    "node": "v26.15.0",
+    "platform": "linux",
+    "arch": "x64",
+    "cpu_model": "AMD EPYC 7571",
+    "logical_cpus": 2,
+    "explicit_gc": false
+  },
+  "results": [
+    {
+      "profile": "realistic",
+      "requested_elements": 100,
+      "shape": {
+        "elementCount": 103,
+        "nodeCount": 155,
+        "attributeCount": 245,
+        "maxDepth": 5,
+        "bytes": 6186,
+        "source_characters": 6186,
+        "fixture_counter_elements": 103
+      },
+      "parser_time": {
+        "median_ms": 2.261,
+        "min_ms": 1.491,
+        "max_ms": 2.58,
+        "p95_ms": 2.58,
+        "trials": 5,
+        "warmups": 1
+      },
+      "first_measured_heap_delta_bytes": 195808,
+      "first_measured_rss_delta_bytes": 0,
+      "traversal": {
+        "complete_document": {
+          "median_ms": 0.073,
+          "min_ms": 0.064,
+          "max_ms": 0.091,
+          "p95_ms": 0.091
+        },
+        "element_only": {
+          "median_ms": 0.077,
+          "min_ms": 0.066,
+          "max_ms": 0.101,
+          "p95_ms": 0.101
+        },
+        "parent_access": {
+          "median_ms": 0.034,
+          "min_ms": 0.024,
+          "max_ms": 0.048,
+          "p95_ms": 0.048
+        },
+        "sibling_access": {
+          "median_ms": 0.071,
+          "min_ms": 0.065,
+          "max_ms": 0.093,
+          "p95_ms": 0.093
+        },
+        "repeated_document_traversal_3x": {
+          "median_ms": 0.145,
+          "min_ms": 0.143,
+          "max_ms": 0.175,
+          "p95_ms": 0.175
+        },
+        "text_node_enumeration": {
+          "median_ms": 0.074,
+          "min_ms": 0.064,
+          "max_ms": 0.093,
+          "p95_ms": 0.093
+        }
+      }
+    },
+    {
+      "profile": "realistic",
+      "requested_elements": 1000,
+      "shape": {
+        "elementCount": 1003,
+        "nodeCount": 1505,
+        "attributeCount": 2495,
+        "maxDepth": 5,
+        "bytes": 62577,
+        "source_characters": 62577,
+        "fixture_counter_elements": 1003
+      },
+      "parser_time": {
+        "median_ms": 10.558,
+        "min_ms": 9.258,
+        "max_ms": 12.936,
+        "p95_ms": 12.936,
+        "trials": 5,
+        "warmups": 1
+      },
+      "first_measured_heap_delta_bytes": 1597144,
+      "first_measured_rss_delta_bytes": 0,
+      "traversal": {
+        "complete_document": {
+          "median_ms": 0.246,
+          "min_ms": 0.227,
+          "max_ms": 0.253,
+          "p95_ms": 0.253
+        },
+        "element_only": {
+          "median_ms": 0.171,
+          "min_ms": 0.165,
+          "max_ms": 0.175,
+          "p95_ms": 0.175
+        },
+        "parent_access": {
+          "median_ms": 0.06,
+          "min_ms": 0.053,
+          "max_ms": 0.068,
+          "p95_ms": 0.068
+        },
+        "sibling_access": {
+          "median_ms": 0.177,
+          "min_ms": 0.157,
+          "max_ms": 0.191,
+          "p95_ms": 0.191
+        },
+        "repeated_document_traversal_3x": {
+          "median_ms": 0.667,
+          "min_ms": 0.657,
+          "max_ms": 0.81,
+          "p95_ms": 0.81
+        },
+        "text_node_enumeration": {
+          "median_ms": 0.253,
+          "min_ms": 0.244,
+          "max_ms": 0.287,
+          "p95_ms": 0.287
+        }
+      }
+    },
+    {
+      "profile": "realistic",
+      "requested_elements": 10000,
+      "shape": {
+        "elementCount": 10003,
+        "nodeCount": 15005,
+        "attributeCount": 24995,
+        "maxDepth": 5,
+        "bytes": 631041,
+        "source_characters": 631041,
+        "fixture_counter_elements": 10003
+      },
+      "parser_time": {
+        "median_ms": 112.207,
+        "min_ms": 98.144,
+        "max_ms": 153.761,
+        "p95_ms": 153.761,
+        "trials": 5,
+        "warmups": 1
+      },
+      "first_measured_heap_delta_bytes": 16046752,
+      "first_measured_rss_delta_bytes": 606208,
+      "traversal": {
+        "complete_document": {
+          "median_ms": 3.786,
+          "min_ms": 3.202,
+          "max_ms": 4.264,
+          "p95_ms": 4.264
+        },
+        "element_only": {
+          "median_ms": 2.155,
+          "min_ms": 1.728,
+          "max_ms": 3.482,
+          "p95_ms": 3.482
+        },
+        "parent_access": {
+          "median_ms": 0.645,
+          "min_ms": 0.478,
+          "max_ms": 0.834,
+          "p95_ms": 0.834
+        },
+        "sibling_access": {
+          "median_ms": 0.762,
+          "min_ms": 0.533,
+          "max_ms": 1.784,
+          "p95_ms": 1.784
+        },
+        "repeated_document_traversal_3x": {
+          "median_ms": 10.441,
+          "min_ms": 10.116,
+          "max_ms": 11.428,
+          "p95_ms": 11.428
+        },
+        "text_node_enumeration": {
+          "median_ms": 4.055,
+          "min_ms": 3.841,
+          "max_ms": 5.032,
+          "p95_ms": 5.032
+        }
+      }
+    },
+    {
+      "profile": "realistic",
+      "requested_elements": 50000,
+      "shape": {
+        "elementCount": 50003,
+        "nodeCount": 75005,
+        "attributeCount": 124995,
+        "maxDepth": 5,
+        "bytes": 3174736,
+        "source_characters": 3174736,
+        "fixture_counter_elements": 50003
+      },
+      "parser_time": {
+        "median_ms": 591.477,
+        "min_ms": 520.322,
+        "max_ms": 614.788,
+        "p95_ms": 614.788,
+        "trials": 5,
+        "warmups": 1
+      },
+      "first_measured_heap_delta_bytes": 36559288,
+      "first_measured_rss_delta_bytes": 48365568,
+      "traversal": {
+        "complete_document": {
+          "median_ms": 18.919,
+          "min_ms": 17.592,
+          "max_ms": 49.748,
+          "p95_ms": 49.748
+        },
+        "element_only": {
+          "median_ms": 7.402,
+          "min_ms": 7.047,
+          "max_ms": 7.52,
+          "p95_ms": 7.52
+        },
+        "parent_access": {
+          "median_ms": 3.971,
+          "min_ms": 3.886,
+          "max_ms": 4.705,
+          "p95_ms": 4.705
+        },
+        "sibling_access": {
+          "median_ms": 4.306,
+          "min_ms": 4.233,
+          "max_ms": 4.604,
+          "p95_ms": 4.604
+        },
+        "repeated_document_traversal_3x": {
+          "median_ms": 47.024,
+          "min_ms": 41.447,
+          "max_ms": 50.026,
+          "p95_ms": 50.026
+        },
+        "text_node_enumeration": {
+          "median_ms": 15.552,
+          "min_ms": 14.673,
+          "max_ms": 15.785,
+          "p95_ms": 15.785
+        }
+      }
+    },
+    {
+      "profile": "wide",
+      "requested_elements": 100,
+      "shape": {
+        "elementCount": 103,
+        "nodeCount": 155,
+        "attributeCount": 196,
+        "maxDepth": 5,
+        "bytes": 5043,
+        "source_characters": 5043,
+        "fixture_counter_elements": 103
+      },
+      "parser_time": {
+        "median_ms": 1.074,
+        "min_ms": 0.784,
+        "max_ms": 1.248,
+        "p95_ms": 1.248,
+        "trials": 5,
+        "warmups": 1
+      },
+      "first_measured_heap_delta_bytes": 159320,
+      "first_measured_rss_delta_bytes": 0,
+      "traversal": {
+        "complete_document": {
+          "median_ms": 0.018,
+          "min_ms": 0.017,
+          "max_ms": 0.019,
+          "p95_ms": 0.019
+        },
+        "element_only": {
+          "median_ms": 0.013,
+          "min_ms": 0.013,
+          "max_ms": 0.013,
+          "p95_ms": 0.013
+        },
+        "parent_access": {
+          "median_ms": 0.004,
+          "min_ms": 0.004,
+          "max_ms": 0.004,
+          "p95_ms": 0.004
+        },
+        "sibling_access": {
+          "median_ms": 0.005,
+          "min_ms": 0.005,
+          "max_ms": 0.005,
+          "p95_ms": 0.005
+        },
+        "repeated_document_traversal_3x": {
+          "median_ms": 0.057,
+          "min_ms": 0.055,
+          "max_ms": 0.081,
+          "p95_ms": 0.081
+        },
+        "text_node_enumeration": {
+          "median_ms": 0.02,
+          "min_ms": 0.017,
+          "max_ms": 0.021,
+          "p95_ms": 0.021
+        }
+      }
+    },
+    {
+      "profile": "wide",
+      "requested_elements": 1000,
+      "shape": {
+        "elementCount": 1003,
+        "nodeCount": 1505,
+        "attributeCount": 1996,
+        "maxDepth": 5,
+        "bytes": 50994,
+        "source_characters": 50994,
+        "fixture_counter_elements": 1003
+      },
+      "parser_time": {
+        "median_ms": 8.859,
+        "min_ms": 7.719,
+        "max_ms": 19.624,
+        "p95_ms": 19.624,
+        "trials": 5,
+        "warmups": 1
+      },
+      "first_measured_heap_delta_bytes": 1552776,
+      "first_measured_rss_delta_bytes": 0,
+      "traversal": {
+        "complete_document": {
+          "median_ms": 0.119,
+          "min_ms": 0.118,
+          "max_ms": 0.144,
+          "p95_ms": 0.144
+        },
+        "element_only": {
+          "median_ms": 0.097,
+          "min_ms": 0.079,
+          "max_ms": 0.13,
+          "p95_ms": 0.13
+        },
+        "parent_access": {
+          "median_ms": 0.029,
+          "min_ms": 0.028,
+          "max_ms": 0.036,
+          "p95_ms": 0.036
+        },
+        "sibling_access": {
+          "median_ms": 0.035,
+          "min_ms": 0.031,
+          "max_ms": 0.037,
+          "p95_ms": 0.037
+        },
+        "repeated_document_traversal_3x": {
+          "median_ms": 0.376,
+          "min_ms": 0.346,
+          "max_ms": 0.382,
+          "p95_ms": 0.382
+        },
+        "text_node_enumeration": {
+          "median_ms": 0.141,
+          "min_ms": 0.14,
+          "max_ms": 0.155,
+          "p95_ms": 0.155
+        }
+      }
+    },
+    {
+      "profile": "wide",
+      "requested_elements": 10000,
+      "shape": {
+        "elementCount": 10003,
+        "nodeCount": 15005,
+        "attributeCount": 19996,
+        "maxDepth": 5,
+        "bytes": 515058,
+        "source_characters": 515058,
+        "fixture_counter_elements": 10003
+      },
+      "parser_time": {
+        "median_ms": 85.211,
+        "min_ms": 75.89,
+        "max_ms": 87.877,
+        "p95_ms": 87.877,
+        "trials": 5,
+        "warmups": 1
+      },
+      "first_measured_heap_delta_bytes": -9696456,
+      "first_measured_rss_delta_bytes": 655360,
+      "traversal": {
+        "complete_document": {
+          "median_ms": 2.782,
+          "min_ms": 2.656,
+          "max_ms": 3.127,
+          "p95_ms": 3.127
+        },
+        "element_only": {
+          "median_ms": 1.219,
+          "min_ms": 1.175,
+          "max_ms": 1.337,
+          "p95_ms": 1.337
+        },
+        "parent_access": {
+          "median_ms": 0.623,
+          "min_ms": 0.525,
+          "max_ms": 0.777,
+          "p95_ms": 0.777
+        },
+        "sibling_access": {
+          "median_ms": 0.596,
+          "min_ms": 0.524,
+          "max_ms": 1.354,
+          "p95_ms": 1.354
+        },
+        "repeated_document_traversal_3x": {
+          "median_ms": 8.959,
+          "min_ms": 8.099,
+          "max_ms": 9.197,
+          "p95_ms": 9.197
+        },
+        "text_node_enumeration": {
+          "median_ms": 3.156,
+          "min_ms": 2.934,
+          "max_ms": 3.255,
+          "p95_ms": 3.255
+        }
+      }
+    },
+    {
+      "profile": "wide",
+      "requested_elements": 50000,
+      "shape": {
+        "elementCount": 50003,
+        "nodeCount": 75005,
+        "attributeCount": 99996,
+        "maxDepth": 5,
+        "bytes": 2594753,
+        "source_characters": 2594753,
+        "fixture_counter_elements": 50003
+      },
+      "parser_time": {
+        "median_ms": 489.504,
+        "min_ms": 465.46,
+        "max_ms": 505.916,
+        "p95_ms": 505.916,
+        "trials": 5,
+        "warmups": 1
+      },
+      "first_measured_heap_delta_bytes": 45974216,
+      "first_measured_rss_delta_bytes": 33947648,
+      "traversal": {
+        "complete_document": {
+          "median_ms": 13.855,
+          "min_ms": 13.48,
+          "max_ms": 16.545,
+          "p95_ms": 16.545
+        },
+        "element_only": {
+          "median_ms": 8.04,
+          "min_ms": 7.729,
+          "max_ms": 8.451,
+          "p95_ms": 8.451
+        },
+        "parent_access": {
+          "median_ms": 4.566,
+          "min_ms": 4.538,
+          "max_ms": 5.503,
+          "p95_ms": 5.503
+        },
+        "sibling_access": {
+          "median_ms": 4.744,
+          "min_ms": 4.643,
+          "max_ms": 5.036,
+          "p95_ms": 5.036
+        },
+        "repeated_document_traversal_3x": {
+          "median_ms": 44.477,
+          "min_ms": 39.507,
+          "max_ms": 61.653,
+          "p95_ms": 61.653
+        },
+        "text_node_enumeration": {
+          "median_ms": 15.827,
+          "min_ms": 14.724,
+          "max_ms": 16.58,
+          "p95_ms": 16.58
+        }
+      }
+    },
+    {
+      "profile": "deep",
+      "requested_elements": 100,
+      "shape": {
+        "elementCount": 100,
+        "nodeCount": 102,
+        "attributeCount": 99,
+        "maxDepth": 100,
+        "bytes": 3581,
+        "source_characters": 3581,
+        "fixture_counter_elements": 100
+      },
+      "parser_time": {
+        "median_ms": 0.798,
+        "min_ms": 0.686,
+        "max_ms": 1.676,
+        "p95_ms": 1.676,
+        "trials": 5,
+        "warmups": 1
+      },
+      "first_measured_heap_delta_bytes": 141544,
+      "first_measured_rss_delta_bytes": 0,
+      "traversal": {
+        "complete_document": {
+          "median_ms": 0.008,
+          "min_ms": 0.007,
+          "max_ms": 0.082,
+          "p95_ms": 0.082
+        },
+        "element_only": {
+          "median_ms": 0.007,
+          "min_ms": 0.007,
+          "max_ms": 0.007,
+          "p95_ms": 0.007
+        },
+        "parent_access": {
+          "median_ms": 0.002,
+          "min_ms": 0.002,
+          "max_ms": 0.002,
+          "p95_ms": 0.002
+        },
+        "sibling_access": {
+          "median_ms": 0.002,
+          "min_ms": 0.002,
+          "max_ms": 0.002,
+          "p95_ms": 0.002
+        },
+        "repeated_document_traversal_3x": {
+          "median_ms": 0.022,
+          "min_ms": 0.022,
+          "max_ms": 0.022,
+          "p95_ms": 0.022
+        },
+        "text_node_enumeration": {
+          "median_ms": 0.007,
+          "min_ms": 0.007,
+          "max_ms": 0.007,
+          "p95_ms": 0.007
+        }
+      }
+    },
+    {
+      "profile": "deep",
+      "requested_elements": 1000,
+      "shape": {
+        "elementCount": 1000,
+        "nodeCount": 1002,
+        "attributeCount": 999,
+        "maxDepth": 1000,
+        "bytes": 35981,
+        "source_characters": 35981,
+        "fixture_counter_elements": 1000
+      },
+      "parser_time": {
+        "median_ms": 7.372,
+        "min_ms": 6.789,
+        "max_ms": 8.045,
+        "p95_ms": 8.045,
+        "trials": 5,
+        "warmups": 1
+      },
+      "first_measured_heap_delta_bytes": 1398664,
+      "first_measured_rss_delta_bytes": 0,
+      "traversal": {
+        "complete_document": {
+          "median_ms": 0.127,
+          "min_ms": 0.117,
+          "max_ms": 0.151,
+          "p95_ms": 0.151
+        },
+        "element_only": {
+          "median_ms": 0.107,
+          "min_ms": 0.104,
+          "max_ms": 0.128,
+          "p95_ms": 0.128
+        },
+        "parent_access": {
+          "median_ms": 0.029,
+          "min_ms": 0.028,
+          "max_ms": 0.03,
+          "p95_ms": 0.03
+        },
+        "sibling_access": {
+          "median_ms": 0.031,
+          "min_ms": 0.031,
+          "max_ms": 0.032,
+          "p95_ms": 0.032
+        },
+        "repeated_document_traversal_3x": {
+          "median_ms": 0.367,
+          "min_ms": 0.344,
+          "max_ms": 0.373,
+          "p95_ms": 0.373
+        },
+        "text_node_enumeration": {
+          "median_ms": 0.12,
+          "min_ms": 0.114,
+          "max_ms": 0.135,
+          "p95_ms": 0.135
+        }
+      }
+    },
+    {
+      "profile": "deep",
+      "requested_elements": 10000,
+      "shape": {
+        "elementCount": 10000,
+        "nodeCount": 10002,
+        "attributeCount": 9999,
+        "maxDepth": 10000,
+        "bytes": 359981,
+        "source_characters": 359981,
+        "fixture_counter_elements": 10000
+      },
+      "parser_time": {
+        "median_ms": 66.257,
+        "min_ms": 65.65,
+        "max_ms": 87.501,
+        "p95_ms": 87.501,
+        "trials": 5,
+        "warmups": 1
+      },
+      "first_measured_heap_delta_bytes": 13989344,
+      "first_measured_rss_delta_bytes": -266223616,
+      "traversal": {
+        "complete_document": {
+          "median_ms": 1.095,
+          "min_ms": 0.816,
+          "max_ms": 1.362,
+          "p95_ms": 1.362
+        },
+        "element_only": {
+          "median_ms": 0.727,
+          "min_ms": 0.714,
+          "max_ms": 0.807,
+          "p95_ms": 0.807
+        },
+        "parent_access": {
+          "median_ms": 0.182,
+          "min_ms": 0.171,
+          "max_ms": 0.472,
+          "p95_ms": 0.472
+        },
+        "sibling_access": {
+          "median_ms": 0.217,
+          "min_ms": 0.207,
+          "max_ms": 0.233,
+          "p95_ms": 0.233
+        },
+        "repeated_document_traversal_3x": {
+          "median_ms": 3.468,
+          "min_ms": 2.531,
+          "max_ms": 3.91,
+          "p95_ms": 3.91
+        },
+        "text_node_enumeration": {
+          "median_ms": 0.909,
+          "min_ms": 0.797,
+          "max_ms": 0.933,
+          "p95_ms": 0.933
+        }
+      }
+    },
+    {
+      "profile": "deep",
+      "requested_elements": 50000,
+      "shape": {
+        "elementCount": 50000,
+        "nodeCount": 50002,
+        "attributeCount": 49999,
+        "maxDepth": 50000,
+        "bytes": 1799981,
+        "source_characters": 1799981,
+        "fixture_counter_elements": 50000
+      },
+      "parser_time": {
+        "median_ms": 434.748,
+        "min_ms": 422.362,
+        "max_ms": 494.969,
+        "p95_ms": 494.969,
+        "trials": 5,
+        "warmups": 1
+      },
+      "first_measured_heap_delta_bytes": 40939288,
+      "first_measured_rss_delta_bytes": 39845888,
+      "traversal": {
+        "complete_document": {
+          "median_ms": 6.123,
+          "min_ms": 5.69,
+          "max_ms": 6.311,
+          "p95_ms": 6.311
+        },
+        "element_only": {
+          "median_ms": 4.797,
+          "min_ms": 4.665,
+          "max_ms": 4.961,
+          "p95_ms": 4.961
+        },
+        "parent_access": {
+          "median_ms": 1.457,
+          "min_ms": 1.289,
+          "max_ms": 1.864,
+          "p95_ms": 1.864
+        },
+        "sibling_access": {
+          "median_ms": 1.527,
+          "min_ms": 1.363,
+          "max_ms": 1.712,
+          "p95_ms": 1.712
+        },
+        "repeated_document_traversal_3x": {
+          "median_ms": 19.783,
+          "min_ms": 19.186,
+          "max_ms": 21.854,
+          "p95_ms": 21.854
+        },
+        "text_node_enumeration": {
+          "median_ms": 6.505,
+          "min_ms": 5.067,
+          "max_ms": 7.717,
+          "p95_ms": 7.717
+        }
+      }
+    },
+    {
+      "profile": "attribute-heavy",
+      "requested_elements": 100,
+      "shape": {
+        "elementCount": 103,
+        "nodeCount": 155,
+        "attributeCount": 637,
+        "maxDepth": 5,
+        "bytes": 12036,
+        "source_characters": 12036,
+        "fixture_counter_elements": 103
+      },
+      "parser_time": {
+        "median_ms": 1.757,
+        "min_ms": 1.74,
+        "max_ms": 1.759,
+        "p95_ms": 1.759,
+        "trials": 5,
+        "warmups": 1
+      },
+      "first_measured_heap_delta_bytes": 234776,
+      "first_measured_rss_delta_bytes": 0,
+      "traversal": {
+        "complete_document": {
+          "median_ms": 0.019,
+          "min_ms": 0.018,
+          "max_ms": 0.045,
+          "p95_ms": 0.045
+        },
+        "element_only": {
+          "median_ms": 0.014,
+          "min_ms": 0.014,
+          "max_ms": 0.014,
+          "p95_ms": 0.014
+        },
+        "parent_access": {
+          "median_ms": 0.005,
+          "min_ms": 0.005,
+          "max_ms": 0.005,
+          "p95_ms": 0.005
+        },
+        "sibling_access": {
+          "median_ms": 0.006,
+          "min_ms": 0.005,
+          "max_ms": 0.006,
+          "p95_ms": 0.006
+        },
+        "repeated_document_traversal_3x": {
+          "median_ms": 0.058,
+          "min_ms": 0.057,
+          "max_ms": 0.059,
+          "p95_ms": 0.059
+        },
+        "text_node_enumeration": {
+          "median_ms": 0.021,
+          "min_ms": 0.02,
+          "max_ms": 0.022,
+          "p95_ms": 0.022
+        }
+      }
+    },
+    {
+      "profile": "attribute-heavy",
+      "requested_elements": 1000,
+      "shape": {
+        "elementCount": 1003,
+        "nodeCount": 1505,
+        "attributeCount": 6487,
+        "maxDepth": 5,
+        "bytes": 122193,
+        "source_characters": 122193,
+        "fixture_counter_elements": 1003
+      },
+      "parser_time": {
+        "median_ms": 16.732,
+        "min_ms": 12.115,
+        "max_ms": 61.066,
+        "p95_ms": 61.066,
+        "trials": 5,
+        "warmups": 1
+      },
+      "first_measured_heap_delta_bytes": 2313624,
+      "first_measured_rss_delta_bytes": 0,
+      "traversal": {
+        "complete_document": {
+          "median_ms": 0.125,
+          "min_ms": 0.124,
+          "max_ms": 0.265,
+          "p95_ms": 0.265
+        },
+        "element_only": {
+          "median_ms": 0.078,
+          "min_ms": 0.077,
+          "max_ms": 0.079,
+          "p95_ms": 0.079
+        },
+        "parent_access": {
+          "median_ms": 0.03,
+          "min_ms": 0.029,
+          "max_ms": 0.034,
+          "p95_ms": 0.034
+        },
+        "sibling_access": {
+          "median_ms": 0.033,
+          "min_ms": 0.032,
+          "max_ms": 0.062,
+          "p95_ms": 0.062
+        },
+        "repeated_document_traversal_3x": {
+          "median_ms": 0.383,
+          "min_ms": 0.36,
+          "max_ms": 0.475,
+          "p95_ms": 0.475
+        },
+        "text_node_enumeration": {
+          "median_ms": 0.138,
+          "min_ms": 0.137,
+          "max_ms": 0.166,
+          "p95_ms": 0.166
+        }
+      }
+    },
+    {
+      "profile": "attribute-heavy",
+      "requested_elements": 10000,
+      "shape": {
+        "elementCount": 10003,
+        "nodeCount": 15005,
+        "attributeCount": 64987,
+        "maxDepth": 5,
+        "bytes": 1228452,
+        "source_characters": 1228452,
+        "fixture_counter_elements": 10003
+      },
+      "parser_time": {
+        "median_ms": 131.67,
+        "min_ms": 121.795,
+        "max_ms": 137.242,
+        "p95_ms": 137.242,
+        "trials": 5,
+        "warmups": 1
+      },
+      "first_measured_heap_delta_bytes": -10091704,
+      "first_measured_rss_delta_bytes": 1179648,
+      "traversal": {
+        "complete_document": {
+          "median_ms": 2.128,
+          "min_ms": 1.867,
+          "max_ms": 2.175,
+          "p95_ms": 2.175
+        },
+        "element_only": {
+          "median_ms": 1.534,
+          "min_ms": 0.936,
+          "max_ms": 1.545,
+          "p95_ms": 1.545
+        },
+        "parent_access": {
+          "median_ms": 0.524,
+          "min_ms": 0.472,
+          "max_ms": 0.749,
+          "p95_ms": 0.749
+        },
+        "sibling_access": {
+          "median_ms": 0.523,
+          "min_ms": 0.427,
+          "max_ms": 0.687,
+          "p95_ms": 0.687
+        },
+        "repeated_document_traversal_3x": {
+          "median_ms": 7.731,
+          "min_ms": 7.049,
+          "max_ms": 8.263,
+          "p95_ms": 8.263
+        },
+        "text_node_enumeration": {
+          "median_ms": 2.656,
+          "min_ms": 2.625,
+          "max_ms": 3.044,
+          "p95_ms": 3.044
+        }
+      }
+    },
+    {
+      "profile": "attribute-heavy",
+      "requested_elements": 50000,
+      "shape": {
+        "elementCount": 50003,
+        "nodeCount": 75005,
+        "attributeCount": 324987,
+        "maxDepth": 5,
+        "bytes": 6162235,
+        "source_characters": 6162235,
+        "fixture_counter_elements": 50003
+      },
+      "parser_time": {
+        "median_ms": 717.313,
+        "min_ms": 686.962,
+        "max_ms": 750.661,
+        "p95_ms": 750.661,
+        "trials": 5,
+        "warmups": 1
+      },
+      "first_measured_heap_delta_bytes": 56696976,
+      "first_measured_rss_delta_bytes": 6815744,
+      "traversal": {
+        "complete_document": {
+          "median_ms": 15.486,
+          "min_ms": 15.311,
+          "max_ms": 15.911,
+          "p95_ms": 15.911
+        },
+        "element_only": {
+          "median_ms": 8.979,
+          "min_ms": 8.891,
+          "max_ms": 9.507,
+          "p95_ms": 9.507
+        },
+        "parent_access": {
+          "median_ms": 5.317,
+          "min_ms": 5.055,
+          "max_ms": 5.511,
+          "p95_ms": 5.511
+        },
+        "sibling_access": {
+          "median_ms": 5.714,
+          "min_ms": 5.434,
+          "max_ms": 6.352,
+          "p95_ms": 6.352
+        },
+        "repeated_document_traversal_3x": {
+          "median_ms": 45.937,
+          "min_ms": 45.496,
+          "max_ms": 54.072,
+          "p95_ms": 54.072
+        },
+        "text_node_enumeration": {
+          "median_ms": 16.898,
+          "min_ms": 16.146,
+          "max_ms": 17.49,
+          "p95_ms": 17.49
+        }
+      }
+    },
+    {
+      "profile": "text-raw",
+      "requested_elements": 100,
+      "shape": {
+        "elementCount": 201,
+        "nodeCount": 351,
+        "attributeCount": 196,
+        "maxDepth": 6,
+        "bytes": 39102,
+        "source_characters": 34202,
+        "fixture_counter_elements": 299
+      },
+      "parser_time": {
+        "median_ms": 1.518,
+        "min_ms": 1.48,
+        "max_ms": 1.751,
+        "p95_ms": 1.751,
+        "trials": 5,
+        "warmups": 1
+      },
+      "first_measured_heap_delta_bytes": 428712,
+      "first_measured_rss_delta_bytes": 0,
+      "traversal": {
+        "complete_document": {
+          "median_ms": 0.027,
+          "min_ms": 0.027,
+          "max_ms": 0.027,
+          "p95_ms": 0.027
+        },
+        "element_only": {
+          "median_ms": 0.016,
+          "min_ms": 0.016,
+          "max_ms": 0.016,
+          "p95_ms": 0.016
+        },
+        "parent_access": {
+          "median_ms": 0.007,
+          "min_ms": 0.007,
+          "max_ms": 0.007,
+          "p95_ms": 0.007
+        },
+        "sibling_access": {
+          "median_ms": 0.007,
+          "min_ms": 0.007,
+          "max_ms": 0.007,
+          "p95_ms": 0.007
+        },
+        "repeated_document_traversal_3x": {
+          "median_ms": 0.081,
+          "min_ms": 0.078,
+          "max_ms": 0.109,
+          "p95_ms": 0.109
+        },
+        "text_node_enumeration": {
+          "median_ms": 0.029,
+          "min_ms": 0.029,
+          "max_ms": 0.03,
+          "p95_ms": 0.03
+        }
+      }
+    },
+    {
+      "profile": "text-raw",
+      "requested_elements": 1000,
+      "shape": {
+        "elementCount": 2001,
+        "nodeCount": 3501,
+        "attributeCount": 1996,
+        "maxDepth": 6,
+        "bytes": 397803,
+        "source_characters": 347903,
+        "fixture_counter_elements": 2999
+      },
+      "parser_time": {
+        "median_ms": 16.54,
+        "min_ms": 15.608,
+        "max_ms": 25.799,
+        "p95_ms": 25.799,
+        "trials": 5,
+        "warmups": 1
+      },
+      "first_measured_heap_delta_bytes": 4421000,
+      "first_measured_rss_delta_bytes": 1048576,
+      "traversal": {
+        "complete_document": {
+          "median_ms": 0.289,
+          "min_ms": 0.284,
+          "max_ms": 0.304,
+          "p95_ms": 0.304
+        },
+        "element_only": {
+          "median_ms": 0.176,
+          "min_ms": 0.164,
+          "max_ms": 0.192,
+          "p95_ms": 0.192
+        },
+        "parent_access": {
+          "median_ms": 0.094,
+          "min_ms": 0.088,
+          "max_ms": 0.098,
+          "p95_ms": 0.098
+        },
+        "sibling_access": {
+          "median_ms": 0.107,
+          "min_ms": 0.102,
+          "max_ms": 0.161,
+          "p95_ms": 0.161
+        },
+        "repeated_document_traversal_3x": {
+          "median_ms": 0.878,
+          "min_ms": 0.87,
+          "max_ms": 0.995,
+          "p95_ms": 0.995
+        },
+        "text_node_enumeration": {
+          "median_ms": 0.363,
+          "min_ms": 0.306,
+          "max_ms": 0.62,
+          "p95_ms": 0.62
+        }
+      }
+    },
+    {
+      "profile": "text-raw",
+      "requested_elements": 10000,
+      "shape": {
+        "elementCount": 20001,
+        "nodeCount": 35001,
+        "attributeCount": 19996,
+        "maxDepth": 6,
+        "bytes": 3989367,
+        "source_characters": 3489467,
+        "fixture_counter_elements": 29999
+      },
+      "parser_time": {
+        "median_ms": 185.226,
+        "min_ms": 163.612,
+        "max_ms": 197.933,
+        "p95_ms": 197.933,
+        "trials": 5,
+        "warmups": 1
+      },
+      "first_measured_heap_delta_bytes": 9355160,
+      "first_measured_rss_delta_bytes": 6946816,
+      "traversal": {
+        "complete_document": {
+          "median_ms": 8.871,
+          "min_ms": 8.461,
+          "max_ms": 17.935,
+          "p95_ms": 17.935
+        },
+        "element_only": {
+          "median_ms": 5.469,
+          "min_ms": 5.34,
+          "max_ms": 5.563,
+          "p95_ms": 5.563
+        },
+        "parent_access": {
+          "median_ms": 4.201,
+          "min_ms": 4.039,
+          "max_ms": 4.282,
+          "p95_ms": 4.282
+        },
+        "sibling_access": {
+          "median_ms": 4.525,
+          "min_ms": 4.451,
+          "max_ms": 5.856,
+          "p95_ms": 5.856
+        },
+        "repeated_document_traversal_3x": {
+          "median_ms": 24.482,
+          "min_ms": 24.411,
+          "max_ms": 54.461,
+          "p95_ms": 54.461
+        },
+        "text_node_enumeration": {
+          "median_ms": 6.83,
+          "min_ms": 6.639,
+          "max_ms": 7.807,
+          "p95_ms": 7.807
+        }
+      }
+    },
+    {
+      "profile": "text-raw",
+      "requested_elements": 50000,
+      "shape": {
+        "elementCount": 100001,
+        "nodeCount": 175001,
+        "attributeCount": 99996,
+        "maxDepth": 6,
+        "bytes": 19969062,
+        "source_characters": 17469162,
+        "fixture_counter_elements": 149999
+      },
+      "parser_time": {
+        "median_ms": 1065.698,
+        "min_ms": 1033.142,
+        "max_ms": 1641.017,
+        "p95_ms": 1641.017,
+        "trials": 5,
+        "warmups": 1
+      },
+      "first_measured_heap_delta_bytes": -338946760,
+      "first_measured_rss_delta_bytes": -123658240,
+      "traversal": {
+        "complete_document": {
+          "median_ms": 47.431,
+          "min_ms": 40.146,
+          "max_ms": 49.183,
+          "p95_ms": 49.183
+        },
+        "element_only": {
+          "median_ms": 26.687,
+          "min_ms": 24.554,
+          "max_ms": 27.958,
+          "p95_ms": 27.958
+        },
+        "parent_access": {
+          "median_ms": 12.265,
+          "min_ms": 11.774,
+          "max_ms": 13.184,
+          "p95_ms": 13.184
+        },
+        "sibling_access": {
+          "median_ms": 11.461,
+          "min_ms": 11.008,
+          "max_ms": 13.543,
+          "p95_ms": 13.543
+        },
+        "repeated_document_traversal_3x": {
+          "median_ms": 125.163,
+          "min_ms": 94.17,
+          "max_ms": 140.542,
+          "p95_ms": 140.542
+        },
+        "text_node_enumeration": {
+          "median_ms": 38.775,
+          "min_ms": 32.371,
+          "max_ms": 44.734,
+          "p95_ms": 44.734
+        }
+      }
+    },
+    {
+      "profile": "comprehensive-fixture",
+      "requested_elements": null,
+      "shape": {
+        "elementCount": 83,
+        "nodeCount": 177,
+        "attributeCount": 105,
+        "maxDepth": 9,
+        "bytes": 3786,
+        "source_characters": 3778,
+        "fixture_counter_elements": 88
+      },
+      "parser_time": {
+        "median_ms": 2.241,
+        "min_ms": 1.458,
+        "max_ms": 2.624,
+        "p95_ms": 2.624,
+        "trials": 5,
+        "warmups": 1
+      },
+      "first_measured_heap_delta_bytes": 137856,
+      "first_measured_rss_delta_bytes": 0,
+      "traversal": {
+        "complete_document": {
+          "median_ms": 0.023,
+          "min_ms": 0.021,
+          "max_ms": 0.025,
+          "p95_ms": 0.025
+        },
+        "element_only": {
+          "median_ms": 0.012,
+          "min_ms": 0.011,
+          "max_ms": 0.012,
+          "p95_ms": 0.012
+        },
+        "parent_access": {
+          "median_ms": 0.006,
+          "min_ms": 0.005,
+          "max_ms": 0.007,
+          "p95_ms": 0.007
+        },
+        "sibling_access": {
+          "median_ms": 0.057,
+          "min_ms": 0.055,
+          "max_ms": 0.091,
+          "p95_ms": 0.091
+        },
+        "repeated_document_traversal_3x": {
+          "median_ms": 0.064,
+          "min_ms": 0.061,
+          "max_ms": 0.078,
+          "p95_ms": 0.078
+        },
+        "text_node_enumeration": {
+          "median_ms": 0.024,
+          "min_ms": 0.023,
+          "max_ms": 0.025,
+          "p95_ms": 0.025
+        }
+      }
+    }
+  ]
+}

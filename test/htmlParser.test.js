@@ -22,12 +22,22 @@ test("builds a document hierarchy with node types, document order, and stable no
   assert.ok(document instanceof HTMLNode);
   assert.equal(document.nodeType, NODE_TYPES.DOCUMENT);
   assert.equal(document.nodeName, "#document");
+  assert.equal(document.nodeValue, null);
+  assert.equal(document.ownerDocument, null);
+  assert.equal(document.isConnected, true);
+  assert.equal(document.getRootNode(), document);
   assert.equal(document.consumedLength, document.sourceLength);
   assert.deepEqual(document.childNodes.map(node => node.nodeType), [NODE_TYPES.TEXT, NODE_TYPES.DOCUMENT_TYPE, NODE_TYPES.ELEMENT, NODE_TYPES.TEXT]);
-  assert.equal(document.childNodes[1].doctypeName, "html");
+  assert.equal(document.childNodes[1].nodeType, NODE_TYPES.DOCUMENT_TYPE);
+  assert.equal(document.childNodes[1].nodeName, "html");
+  assert.equal(document.childNodes[1].name, "html");
   assert.equal(document.childNodes[1].publicId, "");
   const html = document.childNodes[2];
+  assert.equal(html.nodeType, NODE_TYPES.ELEMENT);
+  assert.equal(html.nodeName, "HTML");
   assert.equal(html.tagName, "HTML");
+  assert.equal(html.localName, "html");
+  assert.equal(html.nodeValue, null);
   assert.deepEqual(html.childNodes.map(node => node.tagName), ["HEAD", "BODY"]);
   const paragraphs = walk(document).filter(node => node.localName === "p");
   assert.deepEqual(paragraphs.map(node => node.childNodes[0].data), ["A", "B"]);
@@ -45,6 +55,11 @@ test("retains document type public and system identifiers", () => {
 test("every child points to its persistent parent and retains source order", () => {
   const document = parseHTML(fixture);
   for (const node of walk(document)) {
+    if (node !== document) {
+      assert.equal(node.ownerDocument, document);
+      assert.equal(node.isConnected, true);
+      assert.equal(node.getRootNode(), document);
+    }
     for (const child of node.childNodes) assert.equal(child.parentNode, node);
   }
   const ids = walk(document).filter(node => node.nodeType === NODE_TYPES.ELEMENT && node.attributes.has("id"))
@@ -52,6 +67,69 @@ test("every child points to its persistent parent and retains source order", () 
   assert.ok(ids.indexOf("top") < ids.indexOf("content"));
   assert.ok(ids.indexOf("content") < ids.indexOf("footer"));
   assert.equal(document.consumedLength, fixture.length);
+});
+
+test("document, parent, child, element-only, and sibling traversal use stable nodes", () => {
+  const document = parseHTML("<!doctype html><html><head><title>Title</title></head><body><main>before<!-- note --><p>A</p>between<br><p>B</p>after</main></body></html>");
+  assert.equal(document.documentElement.localName, "html");
+  assert.equal(document.head.localName, "head");
+  assert.equal(document.body.localName, "body");
+  const main = document.body.firstElementChild;
+  assert.equal(main.parentElement.localName, "body");
+  assert.equal(main.parentNode, document.body);
+  assert.equal(main.hasChildNodes(), true);
+  assert.equal(main.childElementCount, 3);
+  assert.deepEqual(main.children.map(node => node.localName), ["p", "br", "p"]);
+  assert.deepEqual(main.childNodes.map(node => node.nodeType), [NODE_TYPES.TEXT, NODE_TYPES.COMMENT, NODE_TYPES.ELEMENT, NODE_TYPES.TEXT, NODE_TYPES.ELEMENT, NODE_TYPES.ELEMENT, NODE_TYPES.TEXT]);
+  const [first, br, last] = main.children;
+  assert.equal(main.firstChild.data, "before");
+  assert.equal(main.lastChild.data, "after");
+  assert.equal(main.firstElementChild, first);
+  assert.equal(main.lastElementChild, last);
+  assert.equal(first.previousSibling.nodeType, NODE_TYPES.COMMENT);
+  assert.equal(first.nextSibling.data, "between");
+  assert.equal(first.previousElementSibling, null);
+  assert.equal(first.nextElementSibling, br);
+  assert.equal(last.previousElementSibling, br);
+  assert.equal(last.nextElementSibling, null);
+  assert.equal(br.previousSibling.data, "between");
+  assert.equal(br.nextSibling, last);
+  assert.equal(Object.isFrozen(main.childNodes), true);
+  assert.equal(Object.isFrozen(main.children), true);
+  assert.equal(parseHTML("<div></div>").firstElementChild.hasChildNodes(), false);
+});
+
+test("fragments expose only structure present in their input", () => {
+  const fragment = parseHTML("text<div><p>inside</p></div>tail");
+  assert.deepEqual(fragment.childNodes.map(node => node.nodeType), [NODE_TYPES.TEXT, NODE_TYPES.ELEMENT, NODE_TYPES.TEXT]);
+  assert.equal(fragment.documentElement.localName, "div");
+  assert.equal(fragment.head, null);
+  assert.equal(fragment.body, null);
+  assert.equal(fragment.documentElement.ownerDocument, fragment);
+  assert.equal(parseHTML("").documentElement, null);
+});
+
+test("text and comment data updates retain node identity and relationships", () => {
+  const document = parseHTML("<p>old &amp; value<!-- old note --></p>");
+  const paragraph = document.documentElement;
+  const text = paragraph.childNodes[0];
+  const comment = paragraph.childNodes[1];
+  assert.equal(text.nodeName, "#text");
+  assert.equal(text.nodeValue, "old &amp; value");
+  assert.equal(text.length, 15);
+  assert.equal(comment.nodeName, "#comment");
+  assert.equal(comment.nodeValue, " old note ");
+  assert.equal(comment.length, 10);
+  text.data = "λ🚀";
+  comment.nodeValue = "updated";
+  assert.equal(text.length, 3);
+  assert.equal(text.nodeValue, "λ🚀");
+  assert.equal(text.parentNode, paragraph);
+  assert.equal(comment.parentNode, paragraph);
+  assert.equal(paragraph.childNodes[0], text);
+  assert.equal(paragraph.childNodes[1], comment);
+  assert.equal(paragraph.nodeValue, null);
+  assert.equal(text.tagName, undefined);
 });
 
 test("extracts quoted, unquoted, boolean, empty, dotted, and CoCreate attributes", () => {
