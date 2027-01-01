@@ -1,162 +1,152 @@
+import os from "node:os";
 import { performance } from "node:perf_hooks";
-import { HTMLScanner } from "../src/server.js";
-import { serializeHTML } from "../src/modules/html/html-serializer.js";
+import { pathToFileURL } from "node:url";
 
-const trials = Number(process.env.BENCH_TRIALS || 3);
-const batches = [100, 1000, 10000];
-
-function median(values) {
-  values.sort((a, b) => a - b);
-  return Number(values[Math.floor(values.length / 2)].toFixed(3));
+const baselineRoot = process.argv[2];
+if (!baselineRoot) throw new Error("Usage: node --expose-gc bench/html-structural-mutation.js <DOM02.1-worktree>");
+const revisions = [];
+for (const revision of [{ name: "DOM02.1", root: baselineRoot }, { name: "DOM02.2", root: process.cwd() }]) {
+  const module = await import(pathToFileURL(`${revision.root}/src/modules/html/html-parser.js`));
+  revisions.push({ ...revision, createDocumentEnvironment: module.createDocumentEnvironment, parseHTML: module.parseHTML });
 }
 
-function measure(name, count, prepare, operation) {
-  const trialCount = count >= 10000 ? 1 : trials;
-  const timings = [];
-  let memory = null;
-  let resultBytes = null;
-  for (let trial = 0; trial < trialCount; trial++) {
-    const context = prepare(count);
-    globalThis.gc?.();
-    const before = process.memoryUsage();
-    const start = performance.now();
-    const result = operation(context, count);
-    timings.push(performance.now() - start);
-    const after = process.memoryUsage();
-    globalThis.gc?.();
-    const reclaimed = process.memoryUsage();
-    if (trial === trialCount - 1) memory = {
-      heap_delta_bytes: after.heapUsed - before.heapUsed,
-      rss_delta_bytes: after.rss - before.rss,
-      post_gc_heap_delta_bytes: reclaimed.heapUsed - before.heapUsed,
-      post_gc_rss_delta_bytes: reclaimed.rss - before.rss
-    };
-    if (typeof result === "string") resultBytes = Buffer.byteLength(result);
+const sizes = (process.env.DOM22_SIZES || "100,1000,5000,10000").split(",").map(Number);
+const records = [];
+const allOperations = ["insertBeginning", "insertMiddle", "insertEnd", "insertArbitrary", "removeBeginning",
+  "removeMiddle", "removeEnd", "sameParentRotate", "crossParentMove", "singleReplacement", "batchAppend",
+  "batchMove", "fragmentInsert", "fragmentReplace", "crossDocumentDeepMove"];
+const operations = process.env.DOM22_OPERATIONS ? process.env.DOM22_OPERATIONS.split(",") : allOperations;
+
+function trialsFor(count) {
+  if (process.env.DOM22_TRIALS) return Number(process.env.DOM22_TRIALS);
+  return count <= 1000 ? 10 : count === 5000 ? 3 : 1;
+}
+
+function makeNodes(document, count, mixed = false) {
+  return Array.from({ length: count }, (_, index) => {
+    if (mixed && index % 3 === 1) return document.createTextNode(`text-${index}`);
+    if (mixed && index % 3 === 2) return document.createComment(`comment-${index}`);
+    return document.createElement(`n${index}`);
+  });
+}
+
+function makeContext(revision, count, operation) {
+  const document = revision.createDocumentEnvironment().document;
+  const parent = document.createElement("main");
+  const initial = makeNodes(document, count, true);
+  const fresh = makeNodes(document, count, true);
+  const source = document.createElement("source");
+  const destination = document.createElement("destination");
+  const sourceNodes = makeNodes(document, count, true);
+  const destinationNodes = makeNodes(document, count, true);
+  const fragment = document.createDocumentFragment();
+  const fragmentNodes = makeNodes(document, count, true);
+  parent.append(...initial);
+  source.append(...sourceNodes);
+  destination.append(...destinationNodes);
+  fragment.append(...fragmentNodes);
+  const references = initial.filter(node => node.parentNode === parent);
+  const context = { document, parent, initial, fresh, source, destination, sourceNodes, destinationNodes, fragment, fragmentNodes, references };
+
+  if (operation === "crossDocumentDeepMove") {
+    const otherDocument = revision.createDocumentEnvironment().document;
+    const nesting = "<deep>".repeat(count) + "end" + "</deep>".repeat(count);
+    const sourceDocument = revision.parseHTML(nesting);
+    context.deepRoot = sourceDocument.documentElement;
+    context.deepParent = otherDocument.createElement("target");
+    context.deepDocument = otherDocument;
   }
-  const medianMs = median(timings);
-  return { name, count, trials: trialCount, median_ms: medianMs, us_per_node: Number((medianMs * 1000 / count).toFixed(3)), output_bytes: resultBytes, memory };
+  return context;
 }
 
-function document() { return new HTMLScanner("").document; }
-function makeNodes(doc, count, attributes = false) {
-  const nodes = [];
-  for (let index = 0; index < count; index++) {
-    const node = doc.createElement("section");
-    if (attributes) {
-      node.setAttribute("data-index", index);
-      node.setAttribute("class", "row item");
-      node.setAttribute("aria-label", `item ${index}`);
+function perform(context, operation, count) {
+  const { parent, fresh, initial, source, destination, sourceNodes, fragment } = context;
+  switch (operation) {
+    case "insertBeginning": for (const node of fresh) parent.insertBefore(node, parent.firstChild); break;
+    case "insertMiddle": {
+      const reference = initial[Math.floor(initial.length / 2)];
+      for (const node of fresh) parent.insertBefore(node, reference);
+      break;
     }
-    node.textContent = `row ${index} & value`;
-    nodes.push(node);
+    case "insertEnd": for (const node of fresh) parent.insertBefore(node, null); break;
+    case "insertArbitrary":
+      for (let index = 0; index < fresh.length; index++) parent.insertBefore(fresh[index], context.references[(index * 31) % context.references.length]);
+      break;
+    case "removeBeginning": for (let index = 0; index < count; index++) parent.removeChild(parent.firstChild); break;
+    case "removeMiddle": for (let index = 0; index < count; index++) parent.removeChild(parent.childNodes[Math.floor(parent.childNodes.length / 2)]); break;
+    case "removeEnd": for (let index = 0; index < count; index++) parent.removeChild(parent.lastChild); break;
+    case "sameParentRotate": for (let index = 0; index < count; index++) parent.appendChild(parent.firstChild); break;
+    case "crossParentMove": for (let index = 0; index < count; index++) destination.appendChild(source.firstChild); break;
+    case "singleReplacement": for (let index = 0; index < count; index++) parent.replaceChild(fresh[index], parent.firstChild); break;
+    case "batchAppend": parent.append(...fresh); break;
+    case "batchMove": destination.append(...sourceNodes); break;
+    case "fragmentInsert": parent.insertBefore(fragment, initial[Math.floor(initial.length / 2)]); break;
+    case "fragmentReplace": parent.replaceChild(fragment, initial[Math.floor(initial.length / 2)]); break;
+    case "crossDocumentDeepMove": context.deepParent.appendChild(context.deepRoot); break;
+    default: throw new Error(`Unknown operation: ${operation}`);
   }
-  return nodes;
-}
-function parentWithChildren(count, attributes = false) {
-  const doc = document();
-  const parent = doc.createElement("main");
-  parent.append(...makeNodes(doc, count, attributes));
-  return { doc, parent };
 }
 
-const results = [];
-results.push(measure("eager_parse", 1, () => "<main><p>text &amp; value</p></main>", source => new HTMLScanner(source).toString()));
-results.push(measure("single_node_insertion", 1, () => {
-  const doc = document();
-  return { parent: doc.createElement("main"), node: doc.createElement("p") };
-}, ({ parent, node }) => { parent.appendChild(node); return parent.childNodes.length; }));
+function verify(context, operation, count) {
+  const parent = context.parent;
+  const first = parent.firstChild;
+  const last = parent.lastChild;
+  if (operation === "insertBeginning" || operation === "insertMiddle" || operation === "insertEnd" || operation === "insertArbitrary") {
+    if (parent.childNodes.length !== count * 2) throw new Error(`${operation}: wrong child count`);
+    if (new Set(parent.childNodes).size !== count * 2) throw new Error(`${operation}: duplicate child identity`);
+  }
+  if (["removeBeginning", "removeMiddle", "removeEnd"].includes(operation) && parent.childNodes.length !== 0) throw new Error(`${operation}: children remain`);
+  if (operation === "sameParentRotate" && parent.childNodes.length !== count) throw new Error("sameParentRotate: child count changed");
+  if (operation === "crossParentMove" && (context.source.childNodes.length !== 0 || context.destination.childNodes.length !== count * 2)) throw new Error("crossParentMove: wrong child count");
+  if (operation === "singleReplacement" && parent.childNodes.length !== count) throw new Error("singleReplacement: wrong child count");
+  if (operation === "batchAppend" && parent.childNodes.length !== count * 2) throw new Error("batchAppend: wrong child count");
+  if (operation === "batchMove" && (context.source.childNodes.length !== 0 || context.destination.childNodes.length !== count * 2)) throw new Error("batchMove: wrong child count");
+  if (operation === "fragmentInsert" && (fragmentLength(context.fragment) !== 0 || parent.childNodes.length !== count * 2)) throw new Error("fragmentInsert: wrong child count");
+  if (operation === "fragmentReplace" && (fragmentLength(context.fragment) !== 0 || parent.childNodes.length !== count * 2 - 1)) throw new Error("fragmentReplace: wrong child count");
+  if (operation === "crossDocumentDeepMove" && (context.deepRoot.parentNode !== context.deepParent || context.deepRoot.ownerDocument !== context.deepDocument)) throw new Error("crossDocumentDeepMove: ownership mismatch");
+  if (operation !== "crossDocumentDeepMove") {
+    for (const node of [first, last]) if (node && node.parentNode !== parent) throw new Error(`${operation}: endpoint relationship mismatch`);
+    if (first?.previousSibling || last?.nextSibling) throw new Error(`${operation}: boundary sibling mismatch`);
+  }
+}
 
-for (const count of batches) {
-  results.push(measure("create_nodes_only", count, () => document(), (doc, size) => makeNodes(doc, size).length));
-  results.push(measure("repeated_individual_append", count, () => {
-    const doc = document();
-    return { parent: doc.createElement("main"), nodes: makeNodes(doc, count) };
-  }, ({ parent, nodes }) => { for (const node of nodes) parent.appendChild(node); return parent.childNodes.length; }));
-  results.push(measure("batched_append", count, () => {
-    const doc = document();
-    return { parent: doc.createElement("main"), nodes: makeNodes(doc, count) };
-  }, ({ parent, nodes }) => { parent.append(...nodes); return parent.childNodes.length; }));
-  results.push(measure("same_parent_move", count, () => parentWithChildren(count), ({ parent }) => {
-    const first = parent.firstChild;
-    parent.appendChild(first);
-    return parent.lastChild === first;
-  }));
-  results.push(measure("cross_parent_move_batch", count, () => {
-    const doc = document();
-    const source = doc.createElement("source");
-    const destination = doc.createElement("destination");
-    source.append(...makeNodes(doc, count, true));
-    return { source, destination };
-  }, ({ source, destination }) => {
-    const moving = source.childNodes;
-    destination.append(...moving);
-    return `${source.childNodes.length}:${destination.childNodes.length}`;
-  }));
-  results.push(measure("remove_all_batched", count, () => parentWithChildren(count), ({ parent }) => {
-    parent.replaceChildren();
-    return parent.childNodes.length;
-  }));
-  results.push(measure("replace_one", count, () => {
-    const { doc, parent } = parentWithChildren(count);
-    return { parent, replacement: doc.createElement("replacement") };
-  }, ({ parent, replacement }) => {
-    const old = parent.firstChild;
-    parent.replaceChild(replacement, old);
-    return old.parentNode === null;
-  }));
-  results.push(measure("shallow_clone_batch", count, () => {
-    const { parent } = parentWithChildren(1, true);
-    return parent.firstChild;
-  }, (source, size) => { let last; for (let i = 0; i < size; i++) last = source.cloneNode(); return last.attributes.length; }));
-  results.push(measure("deep_clone_attribute_heavy", count, () => parentWithChildren(count, true).parent, source => {
-    const clone = source.cloneNode(true);
-    return clone.childNodes.length;
-  }));
-  results.push(measure("cross_document_import_batch", count, () => {
-    const sourceDoc = document();
-    const targetDoc = document();
-    const source = sourceDoc.createElement("source");
-    source.append(...makeNodes(sourceDoc, count, true));
-    return { targetDoc, source };
-  }, ({ targetDoc, source }) => {
-    const imported = targetDoc.importNode(source, true);
-    return imported.childNodes.length;
-  }));
-  results.push(measure("cross_document_adopt_subtree", count, () => {
-    const sourceDoc = document();
-    const targetDoc = document();
-    const source = sourceDoc.createElement("source");
-    source.append(...makeNodes(sourceDoc, count, true));
-    sourceDoc.appendChild(source);
-    return { source, targetDoc };
-  }, ({ source, targetDoc }) => {
-    const adopted = targetDoc.adoptNode(source);
-    return adopted.childNodes.length;
-  }));
-  results.push(measure("final_serialization_attribute_heavy", count, () => parentWithChildren(count, true).parent, parent => serializeHTML(parent)));
-  results.push(measure("complete_programmatic_document_build", count, () => {
-    const doc = document();
-    const root = doc.createElement("main");
-    doc.appendChild(root);
-    const nodes = makeNodes(doc, count, true);
-    return { doc, root, nodes };
-  }, ({ root, nodes }) => { root.append(...nodes); return serializeHTML(root); }));
-  results.push(measure("render_like_detached_create_serialize", count, () => document(), (doc, size) => {
-    let bytes = 0;
-    for (let index = 0; index < size; index++) {
-      const element = doc.createElement("div");
-      element.setAttribute("class", "result");
-      element.textContent = `row ${index} & value`;
-      bytes += serializeHTML(element).length;
+function fragmentLength(fragment) { return fragment.childNodes.length; }
+function stats(samples) {
+  const sorted = [...samples].sort((a, b) => a - b);
+  const mean = samples.reduce((sum, item) => sum + item, 0) / samples.length;
+  const variance = samples.reduce((sum, item) => sum + (item - mean) ** 2, 0) / samples.length;
+  return { median_ms: sorted.length % 2 ? sorted[(sorted.length - 1) / 2] : (sorted[sorted.length / 2 - 1] + sorted[sorted.length / 2]) / 2,
+    min_ms: sorted[0], max_ms: sorted.at(-1), mean_ms: mean, stdev_ms: Math.sqrt(variance), samples_ms: samples };
+}
+
+for (const count of sizes) for (const operation of operations) {
+  const trials = trialsFor(count);
+  const warmups = count <= 1000 ? 2 : 1;
+  const samples = { DOM02_1: [], DOM02_2: [] };
+  for (let warmup = 0; warmup < warmups; warmup++) {
+    for (const revision of revisions) {
+      const context = makeContext(revision, Math.min(count, 100), operation);
+      perform(context, operation, Math.min(count, 100));
+      verify(context, operation, Math.min(count, 100));
     }
-    return bytes;
-  }));
+  }
+  for (let trial = 0; trial < trials; trial++) {
+    const order = trial % 2 === 0 ? revisions : [...revisions].reverse();
+    for (const revision of order) {
+      const context = makeContext(revision, count, operation);
+      if (global.gc) global.gc();
+      const start = performance.now();
+      perform(context, operation, count);
+      samples[revision.name.replace(".", "_")].push(performance.now() - start);
+      verify(context, operation, count);
+    }
+  }
+  records.push({ operation, count, trials, warmups, timings: { DOM02_1: stats(samples.DOM02_1), DOM02_2: stats(samples.DOM02_2) } });
+  console.error(`completed ${operation} at ${count} nodes (${trials} trials)`);
 }
 
-const deepDepth = Number(process.env.BENCH_DEEP_DEPTH || 3000);
-results.push(measure("deep_tree_clone_and_serialization", deepDepth, () => {
-  const source = new HTMLScanner(`${"<n>".repeat(deepDepth)}deep${"</n>".repeat(deepDepth)}`).document.documentElement;
-  return source;
-}, source => serializeHTML(source.cloneNode(true))));
-
-console.log(JSON.stringify({ node: process.version, trials, gc_available: Boolean(globalThis.gc), batches, results }, null, 2));
+console.log(JSON.stringify({ schema: "dom02.2-structural-mutation-v1", node: process.version,
+  platform: process.platform, arch: process.arch, kernel: os.release(), cpu: os.cpus()[0]?.model,
+  logical_cpus: os.cpus().length, total_memory_bytes: os.totalmem(), flags: process.execArgv,
+  revisions: { DOM02_1: "2cec17dbd8abff4d86e1bbc03ca6f885696ae976", DOM02_2: "working tree" },
+  explicit_gc: Boolean(global.gc), records }, null, 2));

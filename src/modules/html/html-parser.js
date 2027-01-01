@@ -23,6 +23,8 @@ const RAW_TEXT_ELEMENTS = new Set(["script", "style"]);
 const RCDATA_ELEMENTS = new Set(["textarea", "title"]);
 const HTML_SPACE = /[\t\n\f\r ]/;
 const ATTACH_CHILD = Symbol("attach child");
+const INSERT_CHILD = Symbol("insert child at index");
+const DETACH_CHILD = Symbol("detach child");
 const GET_CHILD_NODES = Symbol("get internal child nodes");
 const GET_CHILDREN = Symbol("get internal element children");
 const REPLACE_CHILDREN = Symbol("replace children");
@@ -265,7 +267,7 @@ export class HTMLNode {
   removeChild(node) {
     if (arguments.length === 0) throw new TypeError("removeChild requires a node");
     if (node?.parentNode !== this) throw domError("NotFoundError", "The node to be removed is not a child of this node");
-    replaceChildrenInternal(this, this.#childNodes.filter(child => child !== node));
+    this[DETACH_CHILD](node);
     return node;
   }
 
@@ -284,7 +286,7 @@ export class HTMLNode {
   before(...nodes) { insertRelative(this, nodes, "before"); }
   after(...nodes) { insertRelative(this, nodes, "after"); }
   remove() {
-    if (this.parentNode) replaceChildrenInternal(this.parentNode, internalChildNodes(this.parentNode).filter(child => child !== this));
+    if (this.parentNode) this.parentNode[DETACH_CHILD](this);
   }
 
   cloneNode(deep = false) {
@@ -294,22 +296,89 @@ export class HTMLNode {
 
   [ATTACH_CHILD](child) {
     const previous = this.#childNodes.at(-1) ?? null;
+    const previousElement = this.#children.at(-1) ?? null;
     child.#parentNode = this;
     child.#ownerDocument = this.nodeType === NODE_TYPES.DOCUMENT ? this : this.#ownerDocument;
     child.#previousSibling = previous;
     child.#nextSibling = null;
-    child.#previousElementSibling = null;
+    child.#previousElementSibling = previousElement;
     child.#nextElementSibling = null;
     if (previous) previous.#nextSibling = child;
     this.#childNodes.push(child);
     if (child.nodeType === NODE_TYPES.ELEMENT) {
-      const previousElement = this.#children.at(-1) ?? null;
-      child.#previousElementSibling = previousElement;
       if (previousElement) previousElement.#nextElementSibling = child;
+      for (let current = previous; current && current.nodeType !== NODE_TYPES.ELEMENT; current = current.#previousSibling) {
+        current.#nextElementSibling = child;
+      }
       this.#children.push(child);
     }
     this.#childNodesSnapshot = null;
     if (child.nodeType === NODE_TYPES.ELEMENT) this.#childrenSnapshot = null;
+  }
+
+  [INSERT_CHILD](child, index) {
+    const previous = this.#childNodes[index - 1] ?? null;
+    const next = this.#childNodes[index] ?? null;
+    child.#parentNode = this;
+    child.#previousSibling = previous;
+    child.#nextSibling = next;
+    child.#previousElementSibling = previous?.nodeType === NODE_TYPES.ELEMENT
+      ? previous : previous?.#previousElementSibling ?? null;
+    child.#nextElementSibling = next?.nodeType === NODE_TYPES.ELEMENT
+      ? next : next?.#nextElementSibling ?? null;
+    if (previous) previous.#nextSibling = child;
+    if (next) next.#previousSibling = child;
+    if (child.nodeType === NODE_TYPES.ELEMENT) {
+      for (let current = previous; current; current = current.#previousSibling) {
+        current.#nextElementSibling = child;
+        if (current.nodeType === NODE_TYPES.ELEMENT) break;
+      }
+      for (let current = next; current; current = current.#nextSibling) {
+        current.#previousElementSibling = child;
+        if (current.nodeType === NODE_TYPES.ELEMENT) break;
+      }
+      if (child.#previousElementSibling) child.#previousElementSibling.#nextElementSibling = child;
+      if (child.#nextElementSibling) child.#nextElementSibling.#previousElementSibling = child;
+      const elementIndex = child.#previousElementSibling
+        ? this.#children.indexOf(child.#previousElementSibling) + 1
+        : 0;
+      this.#children.splice(elementIndex, 0, child);
+      this.#childrenSnapshot = null;
+    }
+    this.#childNodes.splice(index, 0, child);
+    this.#childNodesSnapshot = null;
+  }
+
+  [DETACH_CHILD](child) {
+    const index = this.#childNodes.indexOf(child);
+    if (index < 0) return false;
+    const previous = this.#childNodes[index - 1] ?? null;
+    const next = this.#childNodes[index + 1] ?? null;
+    if (previous) previous.#nextSibling = next;
+    if (next) next.#previousSibling = previous;
+    if (child.nodeType === NODE_TYPES.ELEMENT) {
+      const elementIndex = this.#children.indexOf(child);
+      if (elementIndex !== -1) this.#children.splice(elementIndex, 1);
+      if (child.#previousElementSibling) child.#previousElementSibling.#nextElementSibling = child.#nextElementSibling;
+      if (child.#nextElementSibling) child.#nextElementSibling.#previousElementSibling = child.#previousElementSibling;
+      for (let current = previous; current; current = current.#previousSibling) {
+        current.#nextElementSibling = child.#nextElementSibling;
+        if (current.nodeType === NODE_TYPES.ELEMENT) break;
+      }
+      for (let current = next; current; current = current.#nextSibling) {
+        current.#previousElementSibling = child.#previousElementSibling;
+        if (current.nodeType === NODE_TYPES.ELEMENT) break;
+      }
+      this.#childrenSnapshot = null;
+    }
+    this.#childNodes.splice(index, 1);
+    child.#parentNode = null;
+    child.#previousSibling = null;
+    child.#nextSibling = null;
+    child.#previousElementSibling = null;
+    child.#nextElementSibling = null;
+    this.#childNodesSnapshot = null;
+    return true;
   }
 
   #invalidateChildSnapshots() {
@@ -343,7 +412,6 @@ export class HTMLNode {
       }
     }
 
-    const nextElements = [];
     const ownerDocument = this.nodeType === NODE_TYPES.DOCUMENT ? this : this.#ownerDocument;
     let previousElement = null;
     for (let index = 0; index < nextChildren.length; index++) {
@@ -351,13 +419,11 @@ export class HTMLNode {
       child.#parentNode = this;
       child.#previousSibling = nextChildren[index - 1] ?? null;
       child.#nextSibling = nextChildren[index + 1] ?? null;
-      child.#previousElementSibling = null;
+      child.#previousElementSibling = previousElement;
       child.#nextElementSibling = null;
+      if (previousElement) previousElement.#nextElementSibling = child;
       if (child.nodeType === NODE_TYPES.ELEMENT) {
-        child.#previousElementSibling = previousElement;
-        if (previousElement) previousElement.#nextElementSibling = child;
         previousElement = child;
-        nextElements.push(child);
       }
       if (child.#ownerDocument !== ownerDocument) {
         const pending = [[child, ownerDocument]];
@@ -373,7 +439,13 @@ export class HTMLNode {
       }
     }
     this.#childNodes = nextChildren;
-    this.#children = nextElements;
+    this.#children = nextChildren.filter(child => child.nodeType === NODE_TYPES.ELEMENT);
+    let nextElement = null;
+    for (let index = nextChildren.length - 1; index >= 0; index--) {
+      const child = nextChildren[index];
+      child.#nextElementSibling = nextElement;
+      if (child.nodeType === NODE_TYPES.ELEMENT) nextElement = child;
+    }
     this.#invalidateChildSnapshots();
   }
 }
@@ -626,6 +698,43 @@ function replaceChildrenInternal(parent, nextChildren) {
   return parent;
 }
 
+function isChildContainer(parent) {
+  return parent instanceof HTMLNode && (parent.nodeType === NODE_TYPES.ELEMENT ||
+    parent.nodeType === NODE_TYPES.DOCUMENT || parent.nodeType === NODE_TYPES.DOCUMENT_FRAGMENT);
+}
+
+function validateSingleInsertion(parent, node, referenceNode) {
+  if (!isChildContainer(parent)) throw hierarchyError("Only documents, elements, and fragments can contain children");
+  if (!(node instanceof HTMLNode) || !isInsertableNode(node)) throw hierarchyError("This node type cannot be inserted");
+  for (let ancestor = parent; ancestor; ancestor = ancestor.parentNode) {
+    if (ancestor === node) throw hierarchyError("A node cannot contain itself or an ancestor");
+  }
+  if (referenceNode !== null && referenceNode.parentNode !== parent) {
+    throw domError("NotFoundError", "The reference node is not a child of this node");
+  }
+  if (parent.nodeType === NODE_TYPES.DOCUMENT) {
+    const children = internalChildNodes(parent).slice();
+    if (node.parentNode === parent) children.splice(children.indexOf(node), 1);
+    const index = referenceNode === null ? children.length : children.indexOf(referenceNode);
+    children.splice(index, 0, node);
+    validateDocumentChildren(parent, children);
+  } else if (node.nodeType === NODE_TYPES.DOCUMENT_TYPE) {
+    throw hierarchyError("A document type can only be a child of a document");
+  }
+}
+
+function detachNode(node) {
+  const parent = node.parentNode;
+  if (parent) parent[DETACH_CHILD](node);
+  return parent;
+}
+
+function insertAt(parent, node, index) {
+  const ownerDocument = parent.nodeType === NODE_TYPES.DOCUMENT ? parent : parent.ownerDocument;
+  if (node.ownerDocument !== ownerDocument) setOwnerDocument(node, ownerDocument);
+  parent[INSERT_CHILD](node, index);
+}
+
 function isInsertableNode(node) {
   return node.nodeType === NODE_TYPES.ELEMENT || node.nodeType === NODE_TYPES.TEXT ||
     node.nodeType === NODE_TYPES.COMMENT || node.nodeType === NODE_TYPES.DOCUMENT_TYPE;
@@ -668,6 +777,7 @@ function validateDocumentChildren(parent, children) {
 }
 
 function insertNode(parent, node, referenceNode) {
+  if (!isChildContainer(parent)) throw hierarchyError("Only documents, elements, and fragments can contain children");
   if (node instanceof HTMLAttr) throw hierarchyError("Attributes cannot be inserted as children");
   if (!(node instanceof HTMLNode)) throw new TypeError("The inserted value must be a persistent node");
   if (node.nodeType !== NODE_TYPES.DOCUMENT_FRAGMENT && !isInsertableNode(node)) throw hierarchyError("This node type cannot be inserted");
@@ -684,11 +794,11 @@ function insertNode(parent, node, referenceNode) {
     replaceChildrenInternal(parent, next);
     return node;
   }
-  const next = internalChildNodes(parent).filter(child => child !== node);
-  const index = referenceNode === null ? next.length : next.indexOf(referenceNode);
-  if (index < 0) throw domError("NotFoundError", "The reference node is not a child of this node");
-  next.splice(index, 0, node);
-  replaceChildrenInternal(parent, next);
+  validateSingleInsertion(parent, node, referenceNode);
+  if (node.parentNode === parent && (node.nextSibling === referenceNode || (referenceNode === null && node === parent.lastChild))) return node;
+  detachNode(node);
+  const index = referenceNode === null ? internalChildNodes(parent).length : internalChildNodes(parent).indexOf(referenceNode);
+  insertAt(parent, node, index);
   return node;
 }
 
@@ -704,11 +814,24 @@ function replaceChildNode(parent, node, oldChild) {
     replaceChildrenInternal(parent, next);
     return oldChild;
   }
+  if (oldIndex < 0) throw domError("NotFoundError", "The node to be replaced is not a child of this node");
+  if (!isChildContainer(parent)) throw hierarchyError("Only documents, elements, and fragments can contain children");
+  if (!isInsertableNode(node)) throw hierarchyError("This node type cannot be inserted");
+  for (let ancestor = parent; ancestor; ancestor = ancestor.parentNode) {
+    if (ancestor === node) throw hierarchyError("A node cannot contain itself or an ancestor");
+  }
   const nodeIndex = node.parentNode === parent ? internalChildNodes(parent).indexOf(node) : -1;
-  const insertAt = oldIndex - (nodeIndex !== -1 && nodeIndex < oldIndex ? 1 : 0);
-  const next = internalChildNodes(parent).filter(child => child !== oldChild && child !== node);
-  next.splice(insertAt, 0, node);
-  replaceChildrenInternal(parent, next);
+  const insertIndex = oldIndex - (nodeIndex !== -1 && nodeIndex < oldIndex ? 1 : 0);
+  if (parent.nodeType === NODE_TYPES.DOCUMENT) {
+    const next = internalChildNodes(parent).filter(child => child !== oldChild && child !== node);
+    next.splice(insertIndex, 0, node);
+    validateDocumentChildren(parent, next);
+  } else if (node.nodeType === NODE_TYPES.DOCUMENT_TYPE) {
+    throw hierarchyError("A document type can only be a child of a document");
+  }
+  detachNode(node);
+  detachNode(oldChild);
+  insertAt(parent, node, Math.min(insertIndex, internalChildNodes(parent).length));
   return oldChild;
 }
 
@@ -755,6 +878,10 @@ function insertRelative(node, values, position) {
   if (!parent || values.length === 0) return;
   const nodes = expandFragmentChildren(convertNodeArguments(parent, values), parent).filter(candidate => candidate !== node);
   if (nodes.length === 0) return;
+  if (nodes.length === 1 && nodes[0].nodeType !== NODE_TYPES.DOCUMENT_FRAGMENT) {
+    insertNode(parent, nodes[0], position === "before" ? node : node.nextSibling);
+    return;
+  }
   const moving = new Set(nodes.filter(candidate => candidate.parentNode === parent));
   const next = internalChildNodes(parent).filter(child => !moving.has(child));
   const referenceIndex = next.indexOf(node);
@@ -769,9 +896,18 @@ export function replaceNode(node, replacements) {
   const replacementNodes = Array.from(replacements);
   const parent = node.parentNode;
   if (!parent) return [];
-  const nextChildren = [...internalChildNodes(parent)];
-  const index = nextChildren.indexOf(node);
+  const children = internalChildNodes(parent);
+  const index = children.indexOf(node);
   if (index === -1) return [];
+  if (replacementNodes.length === 0) {
+    detachNode(node);
+    return [];
+  }
+  if (replacementNodes.length === 1 && replacementNodes[0] instanceof HTMLNode && replacementNodes[0].nodeType !== NODE_TYPES.DOCUMENT_FRAGMENT) {
+    replaceChildNode(parent, replacementNodes[0], node);
+    return replacementNodes;
+  }
+  const nextChildren = children.slice();
   nextChildren.splice(index, 1, ...replacementNodes);
   replaceChildrenInternal(parent, nextChildren);
   return replacementNodes;
@@ -873,7 +1009,7 @@ class Document extends HTMLNode {
     if (node?.nodeType === NODE_TYPES.DOCUMENT) throw domError("NotSupportedError", "Documents cannot be adopted");
     if (node instanceof HTMLAttr) return node.adopt(this);
     if (!(node instanceof HTMLNode)) throw new TypeError("adoptNode expects a persistent node");
-    if (node.parentNode) replaceChildrenInternal(node.parentNode, internalChildNodes(node.parentNode).filter(child => child !== node));
+    if (node.parentNode) detachNode(node);
     setOwnerDocument(node, this);
     return node;
   }

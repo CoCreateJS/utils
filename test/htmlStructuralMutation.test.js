@@ -16,6 +16,26 @@ function relations(parent) {
   }));
 }
 
+function assertTreeInvariant(parent) {
+  const nodes = [...parent.childNodes];
+  const elements = nodes.filter(node => node.nodeType === NODE_TYPES.ELEMENT);
+  assert.equal(parent.firstChild, nodes[0] ?? null);
+  assert.equal(parent.lastChild, nodes.at(-1) ?? null);
+  assert.equal(parent.firstElementChild, elements[0] ?? null);
+  assert.equal(parent.lastElementChild, elements.at(-1) ?? null);
+  assert.equal(parent.childElementCount, elements.length);
+  for (let index = 0; index < nodes.length; index++) {
+    const node = nodes[index];
+    const previousElement = nodes.slice(0, index).reverse().find(item => item.nodeType === NODE_TYPES.ELEMENT) ?? null;
+    const nextElement = nodes.slice(index + 1).find(item => item.nodeType === NODE_TYPES.ELEMENT) ?? null;
+    assert.equal(node.parentNode, parent);
+    assert.equal(node.previousSibling, nodes[index - 1] ?? null);
+    assert.equal(node.nextSibling, nodes[index + 1] ?? null);
+    assert.equal(node.previousElementSibling, previousElement);
+    assert.equal(node.nextElementSibling, nextElement);
+  }
+}
+
 test("core child methods return native values and maintain sibling relationships", () => {
   const document = parseHTML("");
   const parent = document.createElement("main");
@@ -287,6 +307,178 @@ test("general structural mutations invalidate current snapshots without changing
   assert.deepEqual(parent.childNodes.map(node => node.localName), ["a", "b"]);
   assert.deepEqual(retainedElements.map(node => node.localName), ["a", "b"]);
   assert.equal(c.parentNode, null);
+});
+
+test("incremental arbitrary insertion and removal update only the local mixed-node relationships", () => {
+  const document = parseHTML("");
+  const parent = document.createElement("main");
+  const a = document.createElement("a");
+  const text = document.createTextNode("text");
+  const comment = document.createComment("comment");
+  const b = document.createElement("b");
+  const middle = document.createElement("middle");
+  parent.append(a, text, comment, b);
+  const retainedNodes = parent.childNodes;
+  const retainedElements = parent.children;
+
+  parent.insertBefore(middle, comment);
+  assert.deepEqual(parent.childNodes, [a, text, middle, comment, b]);
+  assert.notEqual(parent.childNodes, retainedNodes);
+  assert.notEqual(parent.children, retainedElements);
+  assert.equal(text.previousElementSibling, a);
+  assert.equal(text.nextElementSibling, middle);
+  assert.equal(comment.previousElementSibling, middle);
+  assert.equal(comment.nextElementSibling, b);
+  assertTreeInvariant(parent);
+
+  const retainedAfterInsert = parent.childNodes;
+  const retainedChildrenAfterInsert = parent.children;
+  assert.equal(parent.removeChild(middle), middle);
+  assert.equal(middle.parentNode, null);
+  assert.deepEqual([middle.previousSibling, middle.nextSibling, middle.previousElementSibling, middle.nextElementSibling], [null, null, null, null]);
+  assert.notEqual(parent.childNodes, retainedAfterInsert);
+  assert.notEqual(parent.children, retainedChildrenAfterInsert);
+  assert.equal(text.nextElementSibling, b);
+  assert.equal(comment.previousElementSibling, a);
+  assertTreeInvariant(parent);
+
+  const stableChildren = parent.children;
+  const stableElements = [...stableChildren];
+  parent.removeChild(comment);
+  assert.equal(parent.children, stableChildren);
+  assert.deepEqual(parent.children, stableElements);
+  assertTreeInvariant(parent);
+});
+
+test("same-parent moves handle beginning, middle, end, adjacency and no-op snapshots", () => {
+  const document = parseHTML("");
+  const parent = document.createElement("main");
+  const a = document.createElement("a");
+  const text = document.createTextNode("t");
+  const b = document.createElement("b");
+  const comment = document.createComment("c");
+  const c = document.createElement("c");
+  parent.append(a, text, b, comment, c);
+
+  parent.insertBefore(c, a);
+  assert.deepEqual(parent.childNodes, [c, a, text, b, comment]);
+  assertTreeInvariant(parent);
+  parent.insertBefore(text, comment);
+  assert.deepEqual(parent.childNodes, [c, a, b, text, comment]);
+  assertTreeInvariant(parent);
+  parent.appendChild(c);
+  assert.deepEqual(parent.childNodes, [a, b, text, comment, c]);
+  assertTreeInvariant(parent);
+
+  const nodesSnapshot = parent.childNodes;
+  const elementsSnapshot = parent.children;
+  assert.equal(parent.insertBefore(text, comment), text);
+  assert.equal(parent.appendChild(c), c);
+  assert.equal(parent.childNodes, nodesSnapshot);
+  assert.equal(parent.children, elementsSnapshot);
+  assert.equal(parent.insertBefore(b, b), b);
+  assert.equal(parent.childNodes, nodesSnapshot);
+  assertTreeInvariant(parent);
+});
+
+test("cross-parent movement and replacement preserve identities, snapshots and ownership", () => {
+  const sourceDocument = parseHTML("");
+  const targetDocument = parseHTML("");
+  const source = sourceDocument.createElement("source");
+  const destination = targetDocument.createElement("destination");
+  const before = sourceDocument.createElement("before");
+  const moving = sourceDocument.createElement("moving");
+  const after = sourceDocument.createElement("after");
+  const destinationText = targetDocument.createTextNode("target");
+  source.append(before, moving, after);
+  destination.append(destinationText);
+  const sourceSnapshot = source.childNodes;
+  const destinationSnapshot = destination.childNodes;
+
+  destination.insertBefore(moving, destinationText);
+  assert.deepEqual(source.childNodes, [before, after]);
+  assert.deepEqual(destination.childNodes, [moving, destinationText]);
+  assert.notEqual(source.childNodes, sourceSnapshot);
+  assert.notEqual(destination.childNodes, destinationSnapshot);
+  assert.equal(moving.ownerDocument, targetDocument);
+  assert.equal(before.nextSibling, after);
+  assertTreeInvariant(source);
+  assertTreeInvariant(destination);
+
+  const replacement = targetDocument.createElement("replacement");
+  const replaced = destination.replaceChild(replacement, moving);
+  assert.equal(replaced, moving);
+  assert.equal(moving.parentNode, null);
+  assert.deepEqual(destination.childNodes, [replacement, destinationText]);
+  assertTreeInvariant(destination);
+
+  const earlier = targetDocument.createElement("earlier");
+  const later = targetDocument.createElement("later");
+  destination.replaceChildren(earlier, replacement, later);
+  assert.equal(destination.replaceChild(later, earlier), earlier);
+  assert.deepEqual(destination.childNodes, [later, replacement]);
+  assert.equal(earlier.parentNode, null);
+  assertTreeInvariant(destination);
+});
+
+test("failed incremental edits leave source and destination trees intact", () => {
+  const document = parseHTML("<!doctype html><html><body></body></html>");
+  const root = document.documentElement;
+  const body = document.body;
+  body.appendChild(document.createElement("inside"));
+  const outsider = document.createElement("aside");
+  const rootSnapshot = document.childNodes;
+  const bodySnapshot = body.childNodes;
+
+  assert.throws(() => body.insertBefore(root, null), { name: "HierarchyRequestError" });
+  assert.throws(() => document.insertBefore(outsider, root), { name: "HierarchyRequestError" });
+  assert.throws(() => body.insertBefore(outsider, document.createElement("missing")), { name: "NotFoundError" });
+  assert.throws(() => body.replaceChild(root, body.firstChild), { name: "HierarchyRequestError" });
+  assert.equal(root.parentNode, document);
+  assert.equal(outsider.parentNode, null);
+  assert.equal(document.childNodes, rootSnapshot);
+  assert.equal(body.childNodes, bodySnapshot);
+  assertTreeInvariant(document);
+  assertTreeInvariant(body);
+});
+
+test("deterministic mixed mutation sequence preserves structural invariants after every operation", () => {
+  const document = parseHTML("");
+  const left = document.createElement("left");
+  const right = document.createElement("right");
+  const nodes = [document.createElement("a"), document.createTextNode("1"), document.createElement("b"),
+    document.createComment("x"), document.createElement("c"), document.createTextNode("2")];
+  left.append(...nodes);
+  const verify = () => { assertTreeInvariant(left); assertTreeInvariant(right); };
+  verify();
+  right.appendChild(nodes[2]); verify();
+  left.insertBefore(nodes[5], nodes[0]); verify();
+  left.insertBefore(nodes[1], nodes[4]); verify();
+  right.replaceChild(nodes[3], nodes[2]); verify();
+  nodes[4].remove(); verify();
+  left.appendChild(nodes[4]); verify();
+  const fragment = document.createDocumentFragment();
+  fragment.append(document.createElement("fragment-child"), document.createTextNode("f"));
+  left.insertBefore(fragment, nodes[4]); verify();
+  assert.equal(fragment.childNodes.length, 0);
+  assert.equal(serializeHTML(left), "<left>2<a></a>1<fragment-child></fragment-child>f<c></c></left>");
+});
+
+test("empty legacy outerHTML replacement detaches incrementally and retains the old node", () => {
+  const document = parseHTML("<main><before></before><remove></remove><after></after></main>");
+  const parent = document.documentElement;
+  const removed = parent.childNodes[1];
+  const previous = parent.firstChild;
+  const next = parent.lastChild;
+  const snapshot = parent.childNodes;
+  removed.outerHTML = "";
+  assert.deepEqual(parent.childNodes, [previous, next]);
+  assert.notEqual(parent.childNodes, snapshot);
+  assert.equal(removed.parentNode, null);
+  assert.deepEqual([removed.previousSibling, removed.nextSibling, removed.previousElementSibling, removed.nextElementSibling], [null, null, null, null]);
+  assert.equal(previous.nextSibling, next);
+  assert.equal(previous.nextElementSibling, next);
+  assertTreeInvariant(parent);
 });
 
 test("cloneNode copies supported nodes iteratively with independent identity and source metadata", () => {
