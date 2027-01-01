@@ -16,7 +16,7 @@ function structure(root) {
       nodeName: node.nodeName,
       tagName: node.tagName,
       localName: node.localName,
-      attributes: node.attributes ? [...node.attributes] : undefined,
+      attributes: node.attributes ? [...node.attributes].map(attribute => [attribute.name, attribute.value]) : undefined,
       data: node.data,
       name: node.name,
       publicId: node.publicId,
@@ -60,8 +60,8 @@ test("quotes and escapes attributes while preserving source entity spellings", (
   const document = parseHTML(`<div quoted='a "double" quote' entity="&amp; &lt;" angle='a < b' disabled empty="" data.expression="a > b" render-query=".card > [data-x]"></div>`);
   const element = document.documentElement;
   assert.equal(serializeHTML(element), `<div quoted='a "double" quote' entity="&amp; &lt;" angle="a < b" disabled="" empty="" data.expression="a > b" render-query=".card > [data-x]"></div>`);
-  element.attributes.set("data-new", `literal & < "quote"`);
-  element.attributes.set("entity", "logical &amp;");
+  element.setAttribute("data-new", `literal & < "quote"`);
+  element.setAttribute("entity", "logical &amp;");
   assert.equal(serializeHTML(element), `<div quoted='a "double" quote' entity="logical &amp;amp;" angle="a < b" disabled="" empty="" data.expression="a > b" render-query=".card > [data-x]" data-new='literal &amp; < "quote"'></div>`);
 });
 

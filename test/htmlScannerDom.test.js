@@ -15,7 +15,7 @@ test("scanner queries return stable persistent elements and match live attribute
   assert.equal(first.getAttribute("STATE-ID"), "gallery");
   assert.equal(first.hasAttribute("state-id"), true);
   assert.equal(first.getAttributes()["state-id"], "gallery");
-  assert.equal([...first.attributes.keys()].filter(name => name === "state-id").length, 1);
+  assert.equal([...first.attributes].filter(attribute => attribute.name === "state-id").length, 1);
   assert.equal(scanner.querySelectorAll({ attributes: ["data-x"] }).length, 0);
   assert.equal(scanner.querySelectorAll({ attributes: ["state-id"] })[0], first);
   second.setAttribute("lang", "fr-CA");

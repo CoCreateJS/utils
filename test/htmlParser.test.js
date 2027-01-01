@@ -62,8 +62,8 @@ test("every child points to its persistent parent and retains source order", () 
     }
     for (const child of node.childNodes) assert.equal(child.parentNode, node);
   }
-  const ids = walk(document).filter(node => node.nodeType === NODE_TYPES.ELEMENT && node.attributes.has("id"))
-    .map(node => node.attributes.get("id"));
+  const ids = walk(document).filter(node => node.nodeType === NODE_TYPES.ELEMENT && node.hasAttribute("id"))
+    .map(node => node.getAttribute("id"));
   assert.ok(ids.indexOf("top") < ids.indexOf("content"));
   assert.ok(ids.indexOf("content") < ids.indexOf("footer"));
   assert.equal(document.consumedLength, fixture.length);
@@ -135,7 +135,7 @@ test("text and comment data updates retain node identity and relationships", () 
 test("extracts quoted, unquoted, boolean, empty, dotted, and CoCreate attributes", () => {
   const document = parseHTML('<div disabled empty="" one=1 data.expression="left > right < edge" state-id="x" render-query="[data-x]" json="{\'a\': 1}"></div>');
   const element = walk(document).find(node => node.nodeType === NODE_TYPES.ELEMENT);
-  assert.deepEqual([...element.attributes], [
+  assert.deepEqual([...element.attributes].map(attribute => [attribute.name, attribute.value]), [
     ["disabled", ""], ["empty", ""], ["one", "1"], ["data.expression", "left > right < edge"],
     ["state-id", "x"], ["render-query", "[data-x]"], ["json", "{\'a\': 1}"]
   ]);

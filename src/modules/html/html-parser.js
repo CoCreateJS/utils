@@ -22,6 +22,9 @@ const FOREIGN_CONTENT = Symbol("foreign content");
 const SET_SOURCE_ATTRIBUTE = Symbol("set source attribute");
 const EMPTY_CHILDREN = Object.freeze([]);
 const SOURCE_ENCODED_CHARACTER_DATA = new WeakSet();
+const ATTRIBUTE_STORAGE = new WeakMap();
+const ATTRIBUTE_COLLECTIONS = new WeakMap();
+const ATTRIBUTE_COLLECTION_OWNERS = new WeakMap();
 
 /** One persistent object per parsed node, with no secondary public wrapper. */
 export class HTMLNode {
@@ -66,6 +69,15 @@ export class HTMLNode {
   get nextElementSibling() { return this.#nextElementSibling; }
   get childElementCount() { return this.#children.length; }
   get isConnected() { return this.getRootNode().nodeType === NODE_TYPES.DOCUMENT; }
+  get attributes() {
+    if (this.nodeType !== NODE_TYPES.ELEMENT) return undefined;
+    let collection = ATTRIBUTE_COLLECTIONS.get(this);
+    if (!collection) {
+      collection = new HTMLNamedNodeMap(this);
+      ATTRIBUTE_COLLECTIONS.set(this, collection);
+    }
+    return collection;
+  }
   get nodeValue() {
     return this.nodeType === NODE_TYPES.TEXT || this.nodeType === NODE_TYPES.COMMENT ? this.data : null;
   }
@@ -78,21 +90,25 @@ export class HTMLNode {
   getAttribute(name) {
     if (this.nodeType !== NODE_TYPES.ELEMENT || !name) return null;
     const wanted = String(name).toLowerCase();
-    for (const [attributeName, value] of this.attributes) {
+    for (const [attributeName, value] of ATTRIBUTE_STORAGE.get(this)) {
       if (attributeName.toLowerCase() === wanted) return value;
     }
     return null;
   }
 
+  async getAttributeAsync(name) {
+    return this.getAttribute(name);
+  }
+
   getAttributes() {
     if (this.nodeType !== NODE_TYPES.ELEMENT) return {};
-    return Object.fromEntries(this.attributes);
+    return Object.fromEntries(ATTRIBUTE_STORAGE.get(this));
   }
 
   hasAttribute(name) {
     if (this.nodeType !== NODE_TYPES.ELEMENT || !name) return false;
     const wanted = String(name).toLowerCase();
-    for (const attributeName of this.attributes.keys()) {
+    for (const attributeName of ATTRIBUTE_STORAGE.get(this).keys()) {
       if (attributeName.toLowerCase() === wanted) return true;
     }
     return false;
@@ -101,16 +117,18 @@ export class HTMLNode {
   setAttribute(name, value) {
     if (this.nodeType !== NODE_TYPES.ELEMENT || !name) return;
     const requestedName = String(name);
-    const match = [...this.attributes.keys()].find(attributeName => attributeName.toLowerCase() === requestedName.toLowerCase());
+    const attributes = ATTRIBUTE_STORAGE.get(this);
+    const match = [...attributes.keys()].find(attributeName => attributeName.toLowerCase() === requestedName.toLowerCase());
     const attributeName = match || (this[FOREIGN_CONTENT] ? requestedName : requestedName.toLowerCase());
-    this.attributes.set(attributeName, String(value));
+    attributes.set(attributeName, String(value));
   }
 
   removeAttribute(name) {
     if (this.nodeType !== NODE_TYPES.ELEMENT || !name) return;
     const wanted = String(name).toLowerCase();
-    for (const attributeName of this.attributes.keys()) {
-      if (attributeName.toLowerCase() === wanted) this.attributes.delete(attributeName);
+    const attributes = ATTRIBUTE_STORAGE.get(this);
+    for (const attributeName of attributes.keys()) {
+      if (attributeName.toLowerCase() === wanted) attributes.delete(attributeName);
     }
   }
 
@@ -213,8 +231,46 @@ class HTMLCharacterData extends HTMLNode {
   get length() { return this.#data.length; }
 }
 
+class HTMLAttr {
+  #ownerElement;
+  #ownerDocument;
+  #name;
+  #detachedValue;
+
+  constructor(ownerElement, name) {
+    this.#ownerElement = ownerElement;
+    this.#ownerDocument = ownerElement.ownerDocument;
+    this.#name = name;
+  }
+
+  get name() { return this.#name; }
+  get nodeName() { return this.#name; }
+  get value() {
+    return this.#ownerElement
+      ? ATTRIBUTE_STORAGE.get(this.#ownerElement).get(this.#name)
+      : this.#detachedValue;
+  }
+  set value(value) {
+    const stringValue = String(value);
+    if (this.#ownerElement) ATTRIBUTE_STORAGE.get(this.#ownerElement).set(this.#name, stringValue);
+    else this.#detachedValue = stringValue;
+  }
+  get nodeValue() { return this.value; }
+  set nodeValue(value) { this.value = value; }
+  get nodeType() { return 2; }
+  get ownerElement() { return this.#ownerElement; }
+  get ownerDocument() { return this.#ownerElement?.ownerDocument ?? this.#ownerDocument; }
+
+  detach(value) {
+    this.#ownerDocument = this.#ownerElement?.ownerDocument ?? this.#ownerDocument;
+    this.#detachedValue = value;
+    this.#ownerElement = null;
+  }
+}
+
 class HTMLAttributes extends Map {
   #sourceEncoded = new Set();
+  #attributeObjects = null;
 
   set(name, value) {
     this.#sourceEncoded.delete(name);
@@ -223,10 +279,21 @@ class HTMLAttributes extends Map {
 
   delete(name) {
     this.#sourceEncoded.delete(name);
+    if (!super.has(name)) return false;
+    const value = super.get(name);
+    const attribute = this.#attributeObjects?.get(name);
+    if (attribute) {
+      attribute.detach(value);
+      this.#attributeObjects.delete(name);
+    }
     return super.delete(name);
   }
 
   clear() {
+    if (this.#attributeObjects) {
+      for (const [name, attribute] of this.#attributeObjects) attribute.detach(super.get(name));
+      this.#attributeObjects.clear();
+    }
     this.#sourceEncoded.clear();
     super.clear();
   }
@@ -237,6 +304,69 @@ class HTMLAttributes extends Map {
   }
 
   isSourceEncoded(name) { return this.#sourceEncoded.has(name); }
+
+  getAttributeObject(ownerElement, name) {
+    if (!super.has(name)) return null;
+    this.#attributeObjects ??= new Map();
+    let attribute = this.#attributeObjects.get(name);
+    if (!attribute) {
+      attribute = new HTMLAttr(ownerElement, name);
+      this.#attributeObjects.set(name, attribute);
+    }
+    return attribute;
+  }
+}
+
+class HTMLNamedNodeMap {
+  constructor(ownerElement) {
+    ATTRIBUTE_COLLECTION_OWNERS.set(this, ownerElement);
+    return new Proxy(this, {
+      get(target, property) {
+        if (typeof property === "string" && /^(0|[1-9]\d*)$/.test(property)) {
+          return target.item(Number(property));
+        }
+        const value = Reflect.get(target, property, target);
+        return typeof value === "function" ? value.bind(target) : value;
+      }
+    });
+  }
+
+  get length() { return ATTRIBUTE_STORAGE.get(ATTRIBUTE_COLLECTION_OWNERS.get(this)).size; }
+
+  item(index) {
+    if (!Number.isInteger(index) || index < 0) return null;
+    const ownerElement = ATTRIBUTE_COLLECTION_OWNERS.get(this);
+    const attributes = ATTRIBUTE_STORAGE.get(ownerElement);
+    let current = 0;
+    for (const name of attributes.keys()) {
+      if (current++ === index) return attributes.getAttributeObject(ownerElement, name);
+    }
+    return null;
+  }
+
+  getNamedItem(name) {
+    name = String(name);
+    const ownerElement = ATTRIBUTE_COLLECTION_OWNERS.get(this);
+    return ATTRIBUTE_STORAGE.get(ownerElement).getAttributeObject(ownerElement, name);
+  }
+
+  *[Symbol.iterator]() {
+    const ownerElement = ATTRIBUTE_COLLECTION_OWNERS.get(this);
+    const attributes = ATTRIBUTE_STORAGE.get(ownerElement);
+    for (const name of attributes.keys()) {
+      yield attributes.getAttributeObject(ownerElement, name);
+    }
+  }
+
+  get [Symbol.toStringTag]() { return "NamedNodeMap"; }
+}
+
+export function getInternalAttributes(element) {
+  return ATTRIBUTE_STORAGE.get(element);
+}
+
+function setInternalAttributes(element, attributes) {
+  ATTRIBUTE_STORAGE.set(element, attributes);
 }
 
 export function isSourceEncodedCharacterData(node) {
@@ -528,7 +658,7 @@ export function parseHTML(input = "", options = {}) {
       const element = new HTMLNode(NODE_TYPES.ELEMENT, nodeName, cursor, opening.end);
       element.tagName = inForeignContent ? rawName : localName.toUpperCase();
       element.localName = inForeignContent ? rawName : localName;
-      element.attributes = opening.attributes;
+      setInternalAttributes(element, opening.attributes);
       Object.defineProperty(element, "tagName", { writable: false, configurable: false });
       Object.defineProperty(element, "localName", { writable: false, configurable: false });
       element[FOREIGN_CONTENT] = Boolean(inForeignContent || localName === "svg" || localName === "math");

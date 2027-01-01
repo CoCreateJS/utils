@@ -16,7 +16,7 @@ function structure(root) {
       nodeType: node.nodeType,
       nodeName: node.nodeName,
       tagName: node.tagName,
-      attributes: node.attributes ? [...node.attributes] : undefined,
+      attributes: node.attributes ? [...node.attributes].map(attribute => [attribute.name, attribute.value]) : undefined,
       data: node.data,
       childCount: node.childNodes.length
     });

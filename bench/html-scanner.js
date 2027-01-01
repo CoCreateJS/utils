@@ -54,6 +54,18 @@ function measure(operation, prepare = () => undefined, operationsPerRun = 1) {
 }
 
 function scannerFor(html) { return new HTMLScanner(html); }
+function attributeLength(node) {
+  return typeof node.attributes.length === "number" ? node.attributes.length : node.attributes.size;
+}
+function attributeEntries(node) {
+  return [...node.attributes].map(attribute => Array.isArray(attribute)
+    ? attribute
+    : [attribute.name, attribute.value]);
+}
+function makeAttributeFreeDocument(targetElements) {
+  const elements = Math.max(1, Math.floor(targetElements));
+  return `<!doctype html><html><head><title>Empty attributes</title></head><body><main>${"<div>item</div>".repeat(elements)}</main></body></html>`;
+}
 function verifyOutput(output, predicate = () => true) {
   return { ok: true, verify: () => predicate(output), output };
 }
@@ -65,7 +77,7 @@ function documentSignature(document) {
     records.push({
       type: node.nodeType,
       name: node.localName ?? node.name ?? node.nodeName,
-      attributes: node.attributes ? [...node.attributes] : null,
+      attributes: node.attributes ? attributeEntries(node) : null,
       data: node.data ?? null,
       children: node.childNodes.length
     });
@@ -81,7 +93,7 @@ function parsedShape(scanner) {
     nodes++;
     if (node.nodeType === 1) {
       elements++;
-      attributes += node.attributes.size;
+      attributes += typeof node.attributes.length === "number" ? node.attributes.length : node.attributes.size;
       maxDepth = Math.max(maxDepth, depth);
     }
     for (let index = node.childNodes.length - 1; index >= 0; index--) pending.push([node.childNodes[index], depth + 1]);
@@ -90,10 +102,10 @@ function parsedShape(scanner) {
 }
 
 const results = [];
-for (const profile of ["fixture", "realistic", "wide", "attribute-heavy", "text-raw", "deep"]) {
+for (const profile of ["fixture", "no-attributes", "realistic", "wide", "attribute-heavy", "text-raw", "deep"]) {
   const profileSizes = profile === "fixture" ? [100] : profile === "deep" ? sizes.filter(size => size <= 1000) : sizes;
   for (const requested of profileSizes) {
-    const html = profile === "fixture" ? fixture : makeDocument(profile, requested);
+    const html = profile === "fixture" ? fixture : profile === "no-attributes" ? makeAttributeFreeDocument(requested) : makeDocument(profile, requested);
     const inputShape = countDocument(html);
     const baseline = scannerFor(html);
     const parsed = parsedShape(baseline);
@@ -106,6 +118,7 @@ for (const profile of ["fixture", "realistic", "wide", "attribute-heavy", "text-
       attributes: [profile === "fixture" ? "class" : profile === "realistic" ? "class" : "data-a0"]
     };
     const combinedCount = baseline.querySelectorAll(combinedOptions).length;
+    const attributeLookupName = profile === "fixture" || profile === "realistic" ? "class" : "data-a0";
     const operations = {
       construction: () => {
         const scanner = scannerFor(html);
@@ -118,6 +131,36 @@ for (const profile of ["fixture", "realistic", "wide", "attribute-heavy", "text-
         let count = 0;
         for (let index = 0; index < 3; index++) count += scanner.querySelectorAll(tagOptions).length;
         return { ok: count === tagCount * 3 };
+      },
+      attribute_collection_access: ({ elements }) => {
+        let count = 0;
+        for (const element of elements) count += attributeLength(element);
+        return { ok: count === parsed.attributes };
+      },
+      attribute_enumeration: ({ elements }) => {
+        let checksum = 0;
+        for (const element of elements) {
+          for (const [name, value] of attributeEntries(element)) checksum += name.length + String(value).length;
+        }
+        return { ok: checksum >= 0 };
+      },
+      attribute_named_lookup: ({ lookupElements, attributeLookupName }) => {
+        let found = 0;
+        for (const element of lookupElements) {
+          const attribute = element.attributes.getNamedItem
+            ? element.attributes.getNamedItem(attributeLookupName)
+            : { name: attributeLookupName, value: element.attributes.get(attributeLookupName) };
+          if (attribute?.name === attributeLookupName && attribute.value === element.getAttribute(attributeLookupName)) found++;
+        }
+        return { ok: found === lookupElements.length };
+      },
+      attribute_mutation: ({ elements }) => {
+        for (const element of elements) {
+          element.setAttribute("data-bench", "one");
+          element.setAttribute("data-bench", "two");
+          element.removeAttribute("data-bench");
+        }
+        return { ok: elements.every(element => !element.hasAttribute("data-bench")) };
       },
       attribute_read_write_and_serialize: ({ scanner, element }) => {
         if (element) {
@@ -178,10 +221,12 @@ for (const profile of ["fixture", "realistic", "wide", "attribute-heavy", "text-
         return {
           scanner,
           element: scanner.querySelectorAll(tagOptions)[0],
-          signature: documentSignature(scanner.document),
-          elements: operationName === "nested_mutations_and_serialize"
+          signature: operationName === "serialize_unmodified" ? documentSignature(scanner.document) : null,
+          elements: ["nested_mutations_and_serialize", "attribute_collection_access", "attribute_enumeration", "attribute_mutation"].includes(operationName)
             ? scanner.querySelectorAll({})
-            : scanner.querySelectorAll(tagOptions)
+            : scanner.querySelectorAll(tagOptions),
+          lookupElements: scanner.querySelectorAll({ attributes: [attributeLookupName] }),
+          attributeLookupName
         };
       }, operationName === "repeated_selection_3x" ? 3 : 1);
       results.push({

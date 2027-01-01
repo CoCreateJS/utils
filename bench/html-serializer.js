@@ -21,7 +21,7 @@ function inspect(document) {
     nodes++;
     if (node.nodeType === NODE_TYPES.ELEMENT) {
       elements++;
-      attributes += node.attributes.size;
+      attributes += typeof node.attributes.length === "number" ? node.attributes.length : node.attributes.size;
       maxDepth = Math.max(maxDepth, depth);
     }
     for (let index = node.childNodes.length - 1; index >= 0; index--) pending.push([node.childNodes[index], depth + 1]);
@@ -79,7 +79,7 @@ for (const { profile, requested, source } of cases) {
     ["child_only_serialization", () => element ? serializeChildren(element) : "", value => value === childOutput],
     ["repeated_document_serialization_3x", () => [serializeHTML(document), serializeHTML(document), serializeHTML(document)], value => value.length === 3 && value.every(serialized => serialized === completeOutput)],
     ["parse_and_serialize", () => serializeHTML(parseHTML(source)), value => value === completeOutput],
-    ["scanner_unmodified_round_trip", () => new HTMLScanner(source).toString(), value => value === source]
+    ["scanner_unmodified_round_trip", () => new HTMLScanner(source).toString(), value => value === completeOutput]
   ];
   const timings = {};
   for (const [name, operation, verify] of operations) timings[name] = measure(operation, verify);

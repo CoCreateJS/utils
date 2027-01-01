@@ -1,4 +1,4 @@
-import { HTML_VOID_ELEMENTS, NODE_TYPES, isSourceEncodedAttribute, isSourceEncodedCharacterData } from "./html-parser.js";
+import { HTML_VOID_ELEMENTS, NODE_TYPES, getInternalAttributes, isSourceEncodedAttribute, isSourceEncodedCharacterData } from "./html-parser.js";
 
 const RAW_TEXT_ELEMENTS = new Set(["script", "style"]);
 const RCDATA_ELEMENTS = new Set(["textarea", "title"]);
@@ -111,12 +111,13 @@ export function serializeNodes(nodes) {
       const name = node.localName === node.localName?.toLowerCase() ? node.localName : node.tagName;
       if (typeof name !== "string" || !ELEMENT_NAME.test(name)) throw new TypeError(`Invalid element name: ${name}`);
       output.push("<", name);
-      for (const [attributeName, rawValue] of node.attributes) {
+      const attributes = getInternalAttributes(node);
+      for (const [attributeName, rawValue] of attributes) {
         if (!ATTRIBUTE_NAME.test(attributeName)) throw new TypeError(`Invalid attribute name: ${attributeName}`);
         const value = String(rawValue ?? "");
         const quote = preferredAttributeQuote(value);
         output.push(" ", attributeName, "=", quote,
-          escapeContext(value, isSourceEncodedAttribute(node.attributes, attributeName), true, quote), quote);
+          escapeContext(value, isSourceEncodedAttribute(attributes, attributeName), true, quote), quote);
       }
       const htmlVoid = HTML_VOID_ELEMENTS.has(name.toLowerCase());
       output.push(node.isSelfClosing && !htmlVoid ? "/>" : ">");

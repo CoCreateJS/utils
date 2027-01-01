@@ -19,7 +19,7 @@ function inspectTree(document) {
     nodeCount++;
     if (node.nodeType === NODE_TYPES.ELEMENT) {
       elementCount++;
-      attributeCount += node.attributes.size;
+      attributeCount += typeof node.attributes.length === "number" ? node.attributes.length : node.attributes.size;
       maxDepth = Math.max(maxDepth, depth);
     }
     for (let index = node.childNodes.length - 1; index >= 0; index--) pending.push([node.childNodes[index], depth + 1]);
@@ -60,6 +60,7 @@ cases.push({ profile: "comprehensive-fixture", requestedElements: null, source: 
 for (const { profile, requestedElements, source } of cases) {
   const timingSamples = [];
   for (let index = 0; index < warmups + trials; index++) {
+    if (globalThis.gc) globalThis.gc();
     const heapBefore = process.memoryUsage();
     const start = performance.now();
     const document = parseHTML(source);
