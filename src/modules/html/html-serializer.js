@@ -1,4 +1,4 @@
-import { HTML_VOID_ELEMENTS, NODE_TYPES, getInternalAttributes, getRawCharacterData, isSourceEncodedAttribute, isSourceEncodedCharacterData } from "./html-parser.js";
+import { HTML_VOID_ELEMENTS, NODE_TYPES, getInternalAttributes, getRawCharacterData, getTemplateContent, isSourceEncodedAttribute, isSourceEncodedCharacterData } from "./html-parser.js";
 import { isKnownHtmlReference } from "./entities.js";
 
 const RAW_TEXT_ELEMENTS = new Set(["script", "style"]);
@@ -106,6 +106,8 @@ export function serializeNodes(nodes) {
 
     if (node.nodeType === NODE_TYPES.DOCUMENT) {
       appendChildren(stack, node.childNodes);
+    } else if (node.nodeType === NODE_TYPES.DOCUMENT_FRAGMENT) {
+      appendChildren(stack, node.childNodes);
     } else if (node.nodeType === NODE_TYPES.DOCUMENT_TYPE) {
       output.push(serializeDoctype(node));
     } else if (node.nodeType === NODE_TYPES.ELEMENT) {
@@ -124,7 +126,8 @@ export function serializeNodes(nodes) {
       output.push(node.isSelfClosing && !htmlVoid ? "/>" : ">");
       if (!node.isSelfClosing && !htmlVoid) {
         stack.push(`${CLOSE_TAG_MARKER}</${name}>`);
-        appendChildren(stack, node.childNodes);
+        const templateContent = getTemplateContent(node);
+        appendChildren(stack, templateContent ? templateContent.childNodes : node.childNodes);
       }
     } else if (node.nodeType === NODE_TYPES.TEXT) {
       const parentName = node.parentNode?.localName?.toLowerCase() || "";
@@ -145,5 +148,6 @@ export function serializeNodes(nodes) {
 /** Serialize only an element's existing child nodes. */
 export function serializeChildren(element) {
   if (!element || element.nodeType !== NODE_TYPES.ELEMENT) throw new TypeError("serializeChildren expects an element node");
-  return serializeNodes(element.childNodes);
+  const templateContent = getTemplateContent(element);
+  return serializeNodes(templateContent ? templateContent.childNodes : element.childNodes);
 }

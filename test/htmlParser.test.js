@@ -179,8 +179,12 @@ test("void elements do not capture following siblings", () => {
 test("retains nested templates, SVG and MathML element structure", () => {
   const document = parseHTML('<template><div><template><span>x</span></template></div></template><svg viewBox="0 0 1 1"><svg><linearGradient id="g"></linearGradient><circle></circle></svg></svg><math><mi>x</mi></math>');
   const templates = walk(document).filter(node => node.localName === "template");
-  assert.equal(templates.length, 2);
-  assert.equal(templates[1].parentNode.localName, "div");
+  assert.equal(templates.length, 1);
+  assert.equal(templates[0].childNodes.length, 0);
+  const templateNodes = walk(templates[0].content);
+  const nestedTemplate = templateNodes.find(node => node.localName === "template");
+  assert.equal(nestedTemplate.parentNode.localName, "div");
+  assert.equal(nestedTemplate.content.firstElementChild.localName, "span");
   const gradient = walk(document).find(node => node.localName === "linearGradient");
   assert.equal(gradient.tagName, "linearGradient");
   assert.equal(gradient.parentNode.localName, "svg");

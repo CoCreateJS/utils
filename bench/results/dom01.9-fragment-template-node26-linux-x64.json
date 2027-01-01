@@ -1,0 +1,796 @@
+{
+  "node": "v26.15.0",
+  "trials": 3,
+  "gc_available": true,
+  "sizes": [
+    100,
+    1000,
+    10000
+  ],
+  "results": [
+    {
+      "name": "ordinary_eager_parse",
+      "count": 100,
+      "trials": 3,
+      "median_ms": 3.364,
+      "samples_ms": [
+        2.411957000000001,
+        3.3642049999999983,
+        5.68261900000001
+      ],
+      "us_per_node": 33.64,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 265328,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": -272,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "template_heavy_eager_parse",
+      "count": 100,
+      "trials": 3,
+      "median_ms": 7.587,
+      "samples_ms": [
+        6.300381000000016,
+        7.586736000000002,
+        9.58065400000001
+      ],
+      "us_per_node": 75.87,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 827704,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": -176,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "fragment_create",
+      "count": 100,
+      "trials": 3,
+      "median_ms": 0.232,
+      "samples_ms": [
+        0.18269300000000044,
+        0.23235400000001505,
+        0.35371699999998896
+      ],
+      "us_per_node": 2.32,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 31648,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": -1464,
+        "post_gc_rss_delta_bytes": 131072
+      }
+    },
+    {
+      "name": "node_create_only",
+      "count": 100,
+      "trials": 3,
+      "median_ms": 1.834,
+      "samples_ms": [
+        1.8290450000000078,
+        1.8343160000000012,
+        4.696510000000018
+      ],
+      "us_per_node": 18.34,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 396352,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": -1208,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "fragment_population_batch",
+      "count": 100,
+      "trials": 3,
+      "median_ms": 0.422,
+      "samples_ms": [
+        0.37989700000002813,
+        0.42155800000000454,
+        1.1108709999999746
+      ],
+      "us_per_node": 4.22,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 37632,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": -90792,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "individual_destination_insertion",
+      "count": 100,
+      "trials": 3,
+      "median_ms": 8.524,
+      "samples_ms": [
+        8.523224000000027,
+        8.524073999999985,
+        10.546733000000017
+      ],
+      "us_per_node": 85.24,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 578536,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": -91176,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "batched_destination_append",
+      "count": 100,
+      "trials": 3,
+      "median_ms": 0.394,
+      "samples_ms": [
+        0.391428000000019,
+        0.3941169999999943,
+        0.4803890000000024
+      ],
+      "us_per_node": 3.94,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 36512,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": -91944,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "fragment_destination_insertion",
+      "count": 100,
+      "trials": 3,
+      "median_ms": 0.434,
+      "samples_ms": [
+        0.4042970000000423,
+        0.4337679999999864,
+        0.5646700000000351
+      ],
+      "us_per_node": 4.34,
+      "output_bytes": 9,
+      "memory": {
+        "heap_delta_bytes": 41384,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": -93448,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "fragment_replacement",
+      "count": 100,
+      "trials": 3,
+      "median_ms": 0.417,
+      "samples_ms": [
+        0.39329799999995885,
+        0.41731799999990926,
+        0.6813930000000141
+      ],
+      "us_per_node": 4.17,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 41480,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": 1248,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "fragment_deep_clone",
+      "count": 100,
+      "trials": 3,
+      "median_ms": 3.04,
+      "samples_ms": [
+        2.5489989999999807,
+        3.0403390000000172,
+        3.8429439999999886
+      ],
+      "us_per_node": 30.4,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 397520,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": -92512,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "template_deep_clone",
+      "count": 100,
+      "trials": 3,
+      "median_ms": 10.086,
+      "samples_ms": [
+        9.09995600000002,
+        10.085504000000014,
+        10.230556999999976
+      ],
+      "us_per_node": 100.86,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 1930064,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": -290264,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "template_serialization",
+      "count": 100,
+      "trials": 3,
+      "median_ms": 1.557,
+      "samples_ms": [
+        1.2313440000000355,
+        1.556820000000016,
+        3.5829989999999725
+      ],
+      "us_per_node": 15.57,
+      "output_bytes": 5601,
+      "memory": {
+        "heap_delta_bytes": 185640,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": -291936,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "complete_document_serialization",
+      "count": 100,
+      "trials": 3,
+      "median_ms": 1.324,
+      "samples_ms": [
+        1.14086199999997,
+        1.3241449999999304,
+        1.5979110000000674
+      ],
+      "us_per_node": 13.24,
+      "output_bytes": 5593,
+      "memory": {
+        "heap_delta_bytes": 185536,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": -290760,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "repeated_independent_document_processing",
+      "count": 100,
+      "trials": 3,
+      "median_ms": 8.088,
+      "samples_ms": [
+        7.48907399999996,
+        8.088225999999963,
+        10.059133999999972
+      ],
+      "us_per_node": 80.88,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 1125080,
+        "rss_delta_bytes": 524288,
+        "post_gc_heap_delta_bytes": 53104,
+        "post_gc_rss_delta_bytes": 524288
+      }
+    },
+    {
+      "name": "ordinary_eager_parse",
+      "count": 1000,
+      "trials": 3,
+      "median_ms": 21.811,
+      "samples_ms": [
+        18.87930300000005,
+        21.811410000000024,
+        21.938652000000047
+      ],
+      "us_per_node": 21.811,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 2478920,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": -512,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "template_heavy_eager_parse",
+      "count": 1000,
+      "trials": 3,
+      "median_ms": 75.55,
+      "samples_ms": [
+        53.587872999999945,
+        75.54973499999983,
+        79.50767199999996
+      ],
+      "us_per_node": 75.55,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 8635792,
+        "rss_delta_bytes": 2883584,
+        "post_gc_heap_delta_bytes": -3598720,
+        "post_gc_rss_delta_bytes": 2748416
+      }
+    },
+    {
+      "name": "fragment_create",
+      "count": 1000,
+      "trials": 3,
+      "median_ms": 0.848,
+      "samples_ms": [
+        0.7524049999999534,
+        0.848165999999992,
+        0.8606270000000222
+      ],
+      "us_per_node": 0.848,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 276528,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": -216,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "node_create_only",
+      "count": 1000,
+      "trials": 3,
+      "median_ms": 46.918,
+      "samples_ms": [
+        44.14461000000006,
+        46.91765399999986,
+        68.34006599999998
+      ],
+      "us_per_node": 46.918,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 3889464,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": -568,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "fragment_population_batch",
+      "count": 1000,
+      "trials": 3,
+      "median_ms": 2.701,
+      "samples_ms": [
+        2.6967520000000604,
+        2.701182000000017,
+        3.8835449999999128
+      ],
+      "us_per_node": 2.701,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 309576,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": -863088,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "individual_destination_insertion",
+      "count": 1000,
+      "trials": 3,
+      "median_ms": 303.07,
+      "samples_ms": [
+        297.60603200000014,
+        303.0695860000001,
+        305.3059700000001
+      ],
+      "us_per_node": 303.07,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 13807744,
+        "rss_delta_bytes": 1048576,
+        "post_gc_heap_delta_bytes": -829112,
+        "post_gc_rss_delta_bytes": 1048576
+      }
+    },
+    {
+      "name": "batched_destination_append",
+      "count": 1000,
+      "trials": 3,
+      "median_ms": 2.845,
+      "samples_ms": [
+        2.023189000000002,
+        2.844514999999774,
+        2.995006999999987
+      ],
+      "us_per_node": 2.845,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 308584,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": -864208,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "fragment_destination_insertion",
+      "count": 1000,
+      "trials": 3,
+      "median_ms": 2.072,
+      "samples_ms": [
+        2.031318999999712,
+        2.072400000000016,
+        2.2671540000001187
+      ],
+      "us_per_node": 2.072,
+      "output_bytes": 11,
+      "memory": {
+        "heap_delta_bytes": 367432,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": -874488,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "fragment_replacement",
+      "count": 1000,
+      "trials": 3,
+      "median_ms": 2.024,
+      "samples_ms": [
+        1.9543469999998706,
+        2.024348999999802,
+        2.067130000000361
+      ],
+      "us_per_node": 2.024,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 367408,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": -876208,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "fragment_deep_clone",
+      "count": 1000,
+      "trials": 3,
+      "median_ms": 67.186,
+      "samples_ms": [
+        50.15576599999986,
+        67.18637400000034,
+        80.97681999999986
+      ],
+      "us_per_node": 67.186,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 3897304,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": -864320,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "template_deep_clone",
+      "count": 1000,
+      "trials": 3,
+      "median_ms": 125.503,
+      "samples_ms": [
+        88.16020800000024,
+        125.50294800000029,
+        145.39715999999953
+      ],
+      "us_per_node": 125.503,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 18909168,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": 52816,
+        "post_gc_rss_delta_bytes": 786432
+      }
+    },
+    {
+      "name": "template_serialization",
+      "count": 1000,
+      "trials": 3,
+      "median_ms": 25.662,
+      "samples_ms": [
+        13.293945999999778,
+        25.6616240000003,
+        27.036811999999372
+      ],
+      "us_per_node": 25.662,
+      "output_bytes": 57801,
+      "memory": {
+        "heap_delta_bytes": 1795704,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": -2902440,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "complete_document_serialization",
+      "count": 1000,
+      "trials": 3,
+      "median_ms": 17.971,
+      "samples_ms": [
+        12.287097000000358,
+        17.971096999999645,
+        20.413204000000405
+      ],
+      "us_per_node": 17.971,
+      "output_bytes": 57793,
+      "memory": {
+        "heap_delta_bytes": 1795752,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": -2907176,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "repeated_independent_document_processing",
+      "count": 1000,
+      "trials": 3,
+      "median_ms": 86.436,
+      "samples_ms": [
+        82.8930279999995,
+        86.43631699999969,
+        91.39485299999978
+      ],
+      "us_per_node": 86.436,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 8328744,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": 3336,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "ordinary_eager_parse",
+      "count": 10000,
+      "trials": 1,
+      "median_ms": 263.483,
+      "samples_ms": [
+        263.48261999999977
+      ],
+      "us_per_node": 26.348,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 24902288,
+        "rss_delta_bytes": 884736,
+        "post_gc_heap_delta_bytes": 299352,
+        "post_gc_rss_delta_bytes": -159744
+      }
+    },
+    {
+      "name": "template_heavy_eager_parse",
+      "count": 10000,
+      "trials": 1,
+      "median_ms": 1037.219,
+      "samples_ms": [
+        1037.2189069999995
+      ],
+      "us_per_node": 103.722,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 43724440,
+        "rss_delta_bytes": 56795136,
+        "post_gc_heap_delta_bytes": 1789352,
+        "post_gc_rss_delta_bytes": 54812672
+      }
+    },
+    {
+      "name": "fragment_create",
+      "count": 10000,
+      "trials": 1,
+      "median_ms": 6.326,
+      "samples_ms": [
+        6.325821999999789
+      ],
+      "us_per_node": 0.633,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 2436784,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": 10864,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "node_create_only",
+      "count": 10000,
+      "trials": 7,
+      "median_ms": 1381.085,
+      "samples_ms": [
+        1283.5529860000006,
+        1290.7163239999973,
+        1305.6577530000013,
+        1381.0845169999993,
+        1381.4162429999997,
+        1707.958439,
+        2002.3084740000004
+      ],
+      "us_per_node": 138.108,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 12357672,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": 56480,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "fragment_population_batch",
+      "count": 10000,
+      "trials": 1,
+      "median_ms": 23.783,
+      "samples_ms": [
+        23.782547999999224
+      ],
+      "us_per_node": 2.378,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 4020984,
+        "rss_delta_bytes": 1835008,
+        "post_gc_heap_delta_bytes": -8595400,
+        "post_gc_rss_delta_bytes": 1835008
+      }
+    },
+    {
+      "name": "individual_destination_insertion",
+      "count": 10000,
+      "trials": 1,
+      "median_ms": 24409.951,
+      "samples_ms": [
+        24409.951123000003
+      ],
+      "us_per_node": 2440.995,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 14305904,
+        "rss_delta_bytes": 26370048,
+        "post_gc_heap_delta_bytes": -8574944,
+        "post_gc_rss_delta_bytes": 26632192
+      }
+    },
+    {
+      "name": "batched_destination_append",
+      "count": 10000,
+      "trials": 1,
+      "median_ms": 22.098,
+      "samples_ms": [
+        22.09759800000029
+      ],
+      "us_per_node": 2.21,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 4019096,
+        "rss_delta_bytes": 393216,
+        "post_gc_heap_delta_bytes": -8595288,
+        "post_gc_rss_delta_bytes": 393216
+      }
+    },
+    {
+      "name": "fragment_destination_insertion",
+      "count": 10000,
+      "trials": 1,
+      "median_ms": 17.355,
+      "samples_ms": [
+        17.35465600000316
+      ],
+      "us_per_node": 1.736,
+      "output_bytes": 13,
+      "memory": {
+        "heap_delta_bytes": 4404936,
+        "rss_delta_bytes": 131072,
+        "post_gc_heap_delta_bytes": -8609992,
+        "post_gc_rss_delta_bytes": 131072
+      }
+    },
+    {
+      "name": "fragment_replacement",
+      "count": 10000,
+      "trials": 1,
+      "median_ms": 17.45,
+      "samples_ms": [
+        17.45008699999744
+      ],
+      "us_per_node": 1.745,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 4393744,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": -8626832,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "fragment_deep_clone",
+      "count": 10000,
+      "trials": 1,
+      "median_ms": 1235.939,
+      "samples_ms": [
+        1235.9385479999983
+      ],
+      "us_per_node": 123.594,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 10212824,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": -9179776,
+        "post_gc_rss_delta_bytes": 3145728
+      }
+    },
+    {
+      "name": "template_deep_clone",
+      "count": 10000,
+      "trials": 1,
+      "median_ms": 733.973,
+      "samples_ms": [
+        733.9732330000043
+      ],
+      "us_per_node": 73.397,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 67285616,
+        "rss_delta_bytes": 38928384,
+        "post_gc_heap_delta_bytes": -26349352,
+        "post_gc_rss_delta_bytes": 31895552
+      }
+    },
+    {
+      "name": "template_serialization",
+      "count": 10000,
+      "trials": 1,
+      "median_ms": 106.926,
+      "samples_ms": [
+        106.92627899999934
+      ],
+      "us_per_node": 10.693,
+      "output_bytes": 597801,
+      "memory": {
+        "heap_delta_bytes": 19224760,
+        "rss_delta_bytes": 6291456,
+        "post_gc_heap_delta_bytes": -29046944,
+        "post_gc_rss_delta_bytes": 11350016
+      }
+    },
+    {
+      "name": "complete_document_serialization",
+      "count": 10000,
+      "trials": 1,
+      "median_ms": 115.109,
+      "samples_ms": [
+        115.10944699999527
+      ],
+      "us_per_node": 11.511,
+      "output_bytes": 597793,
+      "memory": {
+        "heap_delta_bytes": 19549336,
+        "rss_delta_bytes": 131072,
+        "post_gc_heap_delta_bytes": 103992,
+        "post_gc_rss_delta_bytes": 729088
+      }
+    },
+    {
+      "name": "repeated_independent_document_processing",
+      "count": 10000,
+      "trials": 1,
+      "median_ms": 331.302,
+      "samples_ms": [
+        331.3016579999967
+      ],
+      "us_per_node": 33.13,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 13465096,
+        "rss_delta_bytes": 2359296,
+        "post_gc_heap_delta_bytes": -29047032,
+        "post_gc_rss_delta_bytes": 2359296
+      }
+    }
+  ],
+  "notes": {
+    "ordinary_eager_parse": "parses one document with count element children",
+    "template_heavy_eager_parse": "parses one document with count template elements and eager template content",
+    "fragment_population_batch": "node creation occurs in setup; operation populates the fragment once",
+    "individual_destination_insertion": "nodes are created before timing and appended one at a time",
+    "fragment_destination_insertion": "fragment and children are created/populated before timing; operation inserts the fragment once",
+    "memory": "heap and RSS deltas are runtime snapshots, not retained-memory estimates"
+  }
+}

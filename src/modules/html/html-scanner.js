@@ -39,7 +39,8 @@ export class HTMLScanner {
           (!requiredAttributes.length || requiredAttributes.some(attribute => node.hasAttribute(attribute)))) {
         result.push(node);
       }
-      for (let index = node.childNodes.length - 1; index >= 0; index--) pending.push(node.childNodes[index]);
+      const children = [...node.childNodes, ...(node.content?.childNodes ?? [])];
+      for (let index = children.length - 1; index >= 0; index--) pending.push(children[index]);
     }
     return result;
   }
