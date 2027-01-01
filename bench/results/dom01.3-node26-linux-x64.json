@@ -1,0 +1,1820 @@
+{
+  "environment": {
+    "node": "v26.15.0",
+    "platform": "linux",
+    "arch": "x64",
+    "cpu_model": "AMD EPYC 7571",
+    "logical_cpus": 2,
+    "warmups": 1,
+    "trials": 5,
+    "explicit_gc": true
+  },
+  "results": [
+    {
+      "profile": "realistic",
+      "requested_elements": 100,
+      "shape": {
+        "elements": 103,
+        "nodes": 155,
+        "attributes": 245,
+        "maxDepth": 5,
+        "input_bytes": 6186,
+        "output_bytes": 6186,
+        "element_output_bytes": 6171,
+        "child_output_bytes": 6158
+      },
+      "timings": {
+        "parse": {
+          "median_ms": 2.372,
+          "min_ms": 2.072,
+          "max_ms": 4.19,
+          "p95_ms": 4.19,
+          "first_measured_memory_delta": {
+            "heap_bytes": 197208,
+            "rss_bytes": 262144
+          }
+        },
+        "document_serialization": {
+          "median_ms": 0.547,
+          "min_ms": 0.458,
+          "max_ms": 0.889,
+          "p95_ms": 0.889,
+          "first_measured_memory_delta": {
+            "heap_bytes": 165800,
+            "rss_bytes": 0
+          }
+        },
+        "element_serialization": {
+          "median_ms": 0.473,
+          "min_ms": 0.445,
+          "max_ms": 1.066,
+          "p95_ms": 1.066,
+          "first_measured_memory_delta": {
+            "heap_bytes": 165928,
+            "rss_bytes": 0
+          }
+        },
+        "child_only_serialization": {
+          "median_ms": 0.48,
+          "min_ms": 0.465,
+          "max_ms": 0.51,
+          "p95_ms": 0.51,
+          "first_measured_memory_delta": {
+            "heap_bytes": 162976,
+            "rss_bytes": 0
+          }
+        },
+        "repeated_document_serialization_3x": {
+          "median_ms": 1.204,
+          "min_ms": 1.15,
+          "max_ms": 1.237,
+          "p95_ms": 1.237,
+          "first_measured_memory_delta": {
+            "heap_bytes": 487280,
+            "rss_bytes": 0
+          }
+        },
+        "parse_and_serialize": {
+          "median_ms": 2.819,
+          "min_ms": 2.466,
+          "max_ms": 3.121,
+          "p95_ms": 3.121,
+          "first_measured_memory_delta": {
+            "heap_bytes": 356264,
+            "rss_bytes": 0
+          }
+        },
+        "scanner_unmodified_round_trip": {
+          "median_ms": 0.051,
+          "min_ms": 0.048,
+          "max_ms": 0.061,
+          "p95_ms": 0.061,
+          "first_measured_memory_delta": {
+            "heap_bytes": 1624,
+            "rss_bytes": 0
+          }
+        }
+      }
+    },
+    {
+      "profile": "realistic",
+      "requested_elements": 1000,
+      "shape": {
+        "elements": 1003,
+        "nodes": 1505,
+        "attributes": 2495,
+        "maxDepth": 5,
+        "input_bytes": 62577,
+        "output_bytes": 62577,
+        "element_output_bytes": 62562,
+        "child_output_bytes": 62549
+      },
+      "timings": {
+        "parse": {
+          "median_ms": 15.956,
+          "min_ms": 14.229,
+          "max_ms": 18.743,
+          "p95_ms": 18.743,
+          "first_measured_memory_delta": {
+            "heap_bytes": 1872896,
+            "rss_bytes": -2674688
+          }
+        },
+        "document_serialization": {
+          "median_ms": 4.543,
+          "min_ms": 4.138,
+          "max_ms": 6.318,
+          "p95_ms": 6.318,
+          "first_measured_memory_delta": {
+            "heap_bytes": 1953544,
+            "rss_bytes": 524288
+          }
+        },
+        "element_serialization": {
+          "median_ms": 4.257,
+          "min_ms": 4.048,
+          "max_ms": 7.365,
+          "p95_ms": 7.365,
+          "first_measured_memory_delta": {
+            "heap_bytes": 2139496,
+            "rss_bytes": -5406720
+          }
+        },
+        "child_only_serialization": {
+          "median_ms": 3.741,
+          "min_ms": 3.212,
+          "max_ms": 6.868,
+          "p95_ms": 6.868,
+          "first_measured_memory_delta": {
+            "heap_bytes": 1578832,
+            "rss_bytes": 0
+          }
+        },
+        "repeated_document_serialization_3x": {
+          "median_ms": 8.816,
+          "min_ms": 7.997,
+          "max_ms": 11.249,
+          "p95_ms": 11.249,
+          "first_measured_memory_delta": {
+            "heap_bytes": 4424056,
+            "rss_bytes": 0
+          }
+        },
+        "parse_and_serialize": {
+          "median_ms": 17.95,
+          "min_ms": 13.976,
+          "max_ms": 22.335,
+          "p95_ms": 22.335,
+          "first_measured_memory_delta": {
+            "heap_bytes": 3305280,
+            "rss_bytes": 786432
+          }
+        },
+        "scanner_unmodified_round_trip": {
+          "median_ms": 0.064,
+          "min_ms": 0.05,
+          "max_ms": 0.079,
+          "p95_ms": 0.079,
+          "first_measured_memory_delta": {
+            "heap_bytes": 1576,
+            "rss_bytes": 0
+          }
+        }
+      }
+    },
+    {
+      "profile": "realistic",
+      "requested_elements": 10000,
+      "shape": {
+        "elements": 10003,
+        "nodes": 15005,
+        "attributes": 24995,
+        "maxDepth": 5,
+        "input_bytes": 631041,
+        "output_bytes": 631041,
+        "element_output_bytes": 631026,
+        "child_output_bytes": 631013
+      },
+      "timings": {
+        "parse": {
+          "median_ms": 98.351,
+          "min_ms": 88.038,
+          "max_ms": 126.012,
+          "p95_ms": 126.012,
+          "first_measured_memory_delta": {
+            "heap_bytes": 18134472,
+            "rss_bytes": 0
+          }
+        },
+        "document_serialization": {
+          "median_ms": 31.112,
+          "min_ms": 30.686,
+          "max_ms": 39.188,
+          "p95_ms": 39.188,
+          "first_measured_memory_delta": {
+            "heap_bytes": 14640776,
+            "rss_bytes": 0
+          }
+        },
+        "element_serialization": {
+          "median_ms": 30.31,
+          "min_ms": 29.117,
+          "max_ms": 32.373,
+          "p95_ms": 32.373,
+          "first_measured_memory_delta": {
+            "heap_bytes": 14898992,
+            "rss_bytes": 655360
+          }
+        },
+        "child_only_serialization": {
+          "median_ms": 29.655,
+          "min_ms": 28.753,
+          "max_ms": 32.615,
+          "p95_ms": 32.615,
+          "first_measured_memory_delta": {
+            "heap_bytes": 15000200,
+            "rss_bytes": 655360
+          }
+        },
+        "repeated_document_serialization_3x": {
+          "median_ms": 96.335,
+          "min_ms": 93.397,
+          "max_ms": 99.071,
+          "p95_ms": 99.071,
+          "first_measured_memory_delta": {
+            "heap_bytes": 43659368,
+            "rss_bytes": 4063232
+          }
+        },
+        "parse_and_serialize": {
+          "median_ms": 124.359,
+          "min_ms": 119.871,
+          "max_ms": 125.767,
+          "p95_ms": 125.767,
+          "first_measured_memory_delta": {
+            "heap_bytes": 31786440,
+            "rss_bytes": 0
+          }
+        },
+        "scanner_unmodified_round_trip": {
+          "median_ms": 0.069,
+          "min_ms": 0.053,
+          "max_ms": 0.087,
+          "p95_ms": 0.087,
+          "first_measured_memory_delta": {
+            "heap_bytes": 1624,
+            "rss_bytes": 0
+          }
+        }
+      }
+    },
+    {
+      "profile": "realistic",
+      "requested_elements": 50000,
+      "shape": {
+        "elements": 50003,
+        "nodes": 75005,
+        "attributes": 124995,
+        "maxDepth": 5,
+        "input_bytes": 3174736,
+        "output_bytes": 3174736,
+        "element_output_bytes": 3174721,
+        "child_output_bytes": 3174708
+      },
+      "timings": {
+        "parse": {
+          "median_ms": 574.348,
+          "min_ms": 532.054,
+          "max_ms": 834.003,
+          "p95_ms": 834.003,
+          "first_measured_memory_delta": {
+            "heap_bytes": 57895304,
+            "rss_bytes": 44957696
+          }
+        },
+        "document_serialization": {
+          "median_ms": 173.376,
+          "min_ms": 167.082,
+          "max_ms": 176.741,
+          "p95_ms": 176.741,
+          "first_measured_memory_delta": {
+            "heap_bytes": 29817456,
+            "rss_bytes": 17956864
+          }
+        },
+        "element_serialization": {
+          "median_ms": 175.305,
+          "min_ms": 174.243,
+          "max_ms": 179.181,
+          "p95_ms": 179.181,
+          "first_measured_memory_delta": {
+            "heap_bytes": 30512744,
+            "rss_bytes": 16584704
+          }
+        },
+        "child_only_serialization": {
+          "median_ms": 162.479,
+          "min_ms": 159.822,
+          "max_ms": 172.323,
+          "p95_ms": 172.323,
+          "first_measured_memory_delta": {
+            "heap_bytes": 39782224,
+            "rss_bytes": 7774208
+          }
+        },
+        "repeated_document_serialization_3x": {
+          "median_ms": 534.421,
+          "min_ms": 507.054,
+          "max_ms": 563.982,
+          "p95_ms": 563.982,
+          "first_measured_memory_delta": {
+            "heap_bytes": 77983232,
+            "rss_bytes": 46686208
+          }
+        },
+        "parse_and_serialize": {
+          "median_ms": 1177.092,
+          "min_ms": 786.824,
+          "max_ms": 1768.274,
+          "p95_ms": 1768.274,
+          "first_measured_memory_delta": {
+            "heap_bytes": 87637808,
+            "rss_bytes": 32636928
+          }
+        },
+        "scanner_unmodified_round_trip": {
+          "median_ms": 0.101,
+          "min_ms": 0.054,
+          "max_ms": 0.134,
+          "p95_ms": 0.134,
+          "first_measured_memory_delta": {
+            "heap_bytes": 1624,
+            "rss_bytes": 0
+          }
+        }
+      }
+    },
+    {
+      "profile": "wide",
+      "requested_elements": 100,
+      "shape": {
+        "elements": 103,
+        "nodes": 155,
+        "attributes": 196,
+        "maxDepth": 5,
+        "input_bytes": 5043,
+        "output_bytes": 5043,
+        "element_output_bytes": 5028,
+        "child_output_bytes": 5015
+      },
+      "timings": {
+        "parse": {
+          "median_ms": 3.685,
+          "min_ms": 1.336,
+          "max_ms": 5.927,
+          "p95_ms": 5.927,
+          "first_measured_memory_delta": {
+            "heap_bytes": 173784,
+            "rss_bytes": 0
+          }
+        },
+        "document_serialization": {
+          "median_ms": 0.306,
+          "min_ms": 0.295,
+          "max_ms": 0.313,
+          "p95_ms": 0.313,
+          "first_measured_memory_delta": {
+            "heap_bytes": 109568,
+            "rss_bytes": 0
+          }
+        },
+        "element_serialization": {
+          "median_ms": 0.302,
+          "min_ms": 0.285,
+          "max_ms": 0.355,
+          "p95_ms": 0.355,
+          "first_measured_memory_delta": {
+            "heap_bytes": 109192,
+            "rss_bytes": 0
+          }
+        },
+        "child_only_serialization": {
+          "median_ms": 0.302,
+          "min_ms": 0.285,
+          "max_ms": 0.315,
+          "p95_ms": 0.315,
+          "first_measured_memory_delta": {
+            "heap_bytes": 111664,
+            "rss_bytes": 0
+          }
+        },
+        "repeated_document_serialization_3x": {
+          "median_ms": 0.848,
+          "min_ms": 0.838,
+          "max_ms": 0.92,
+          "p95_ms": 0.92,
+          "first_measured_memory_delta": {
+            "heap_bytes": 327336,
+            "rss_bytes": 0
+          }
+        },
+        "parse_and_serialize": {
+          "median_ms": 3.056,
+          "min_ms": 2.944,
+          "max_ms": 4.491,
+          "p95_ms": 4.491,
+          "first_measured_memory_delta": {
+            "heap_bytes": 282616,
+            "rss_bytes": 0
+          }
+        },
+        "scanner_unmodified_round_trip": {
+          "median_ms": 0.081,
+          "min_ms": 0.045,
+          "max_ms": 0.095,
+          "p95_ms": 0.095,
+          "first_measured_memory_delta": {
+            "heap_bytes": 1624,
+            "rss_bytes": 0
+          }
+        }
+      }
+    },
+    {
+      "profile": "wide",
+      "requested_elements": 1000,
+      "shape": {
+        "elements": 1003,
+        "nodes": 1505,
+        "attributes": 1996,
+        "maxDepth": 5,
+        "input_bytes": 50994,
+        "output_bytes": 50994,
+        "element_output_bytes": 50979,
+        "child_output_bytes": 50966
+      },
+      "timings": {
+        "parse": {
+          "median_ms": 22.042,
+          "min_ms": 11.071,
+          "max_ms": 30.477,
+          "p95_ms": 30.477,
+          "first_measured_memory_delta": {
+            "heap_bytes": 1666144,
+            "rss_bytes": 0
+          }
+        },
+        "document_serialization": {
+          "median_ms": 6.313,
+          "min_ms": 3.341,
+          "max_ms": 7.525,
+          "p95_ms": 7.525,
+          "first_measured_memory_delta": {
+            "heap_bytes": 1366184,
+            "rss_bytes": 0
+          }
+        },
+        "element_serialization": {
+          "median_ms": 11.558,
+          "min_ms": 9.382,
+          "max_ms": 13.229,
+          "p95_ms": 13.229,
+          "first_measured_memory_delta": {
+            "heap_bytes": 1365448,
+            "rss_bytes": 0
+          }
+        },
+        "child_only_serialization": {
+          "median_ms": 3.314,
+          "min_ms": 3.306,
+          "max_ms": 8.435,
+          "p95_ms": 8.435,
+          "first_measured_memory_delta": {
+            "heap_bytes": 1372512,
+            "rss_bytes": 0
+          }
+        },
+        "repeated_document_serialization_3x": {
+          "median_ms": 25.479,
+          "min_ms": 23.266,
+          "max_ms": 33.595,
+          "p95_ms": 33.595,
+          "first_measured_memory_delta": {
+            "heap_bytes": 3733560,
+            "rss_bytes": 0
+          }
+        },
+        "parse_and_serialize": {
+          "median_ms": 38.963,
+          "min_ms": 36.845,
+          "max_ms": 58.381,
+          "p95_ms": 58.381,
+          "first_measured_memory_delta": {
+            "heap_bytes": 2939488,
+            "rss_bytes": 0
+          }
+        },
+        "scanner_unmodified_round_trip": {
+          "median_ms": 0.056,
+          "min_ms": 0.052,
+          "max_ms": 0.101,
+          "p95_ms": 0.101,
+          "first_measured_memory_delta": {
+            "heap_bytes": 1624,
+            "rss_bytes": 0
+          }
+        }
+      }
+    },
+    {
+      "profile": "wide",
+      "requested_elements": 10000,
+      "shape": {
+        "elements": 10003,
+        "nodes": 15005,
+        "attributes": 19996,
+        "maxDepth": 5,
+        "input_bytes": 515058,
+        "output_bytes": 515058,
+        "element_output_bytes": 515043,
+        "child_output_bytes": 515030
+      },
+      "timings": {
+        "parse": {
+          "median_ms": 153.707,
+          "min_ms": 116.994,
+          "max_ms": 261.698,
+          "p95_ms": 261.698,
+          "first_measured_memory_delta": {
+            "heap_bytes": 16688808,
+            "rss_bytes": 0
+          }
+        },
+        "document_serialization": {
+          "median_ms": 32.017,
+          "min_ms": 31.543,
+          "max_ms": 34.245,
+          "p95_ms": 34.245,
+          "first_measured_memory_delta": {
+            "heap_bytes": 12079520,
+            "rss_bytes": 0
+          }
+        },
+        "element_serialization": {
+          "median_ms": 33.27,
+          "min_ms": 32.048,
+          "max_ms": 48.66,
+          "p95_ms": 48.66,
+          "first_measured_memory_delta": {
+            "heap_bytes": 12058552,
+            "rss_bytes": 524288
+          }
+        },
+        "child_only_serialization": {
+          "median_ms": 37.223,
+          "min_ms": 27.512,
+          "max_ms": 42.392,
+          "p95_ms": 42.392,
+          "first_measured_memory_delta": {
+            "heap_bytes": 12284912,
+            "rss_bytes": 393216
+          }
+        },
+        "repeated_document_serialization_3x": {
+          "median_ms": 85.761,
+          "min_ms": 78.036,
+          "max_ms": 112.359,
+          "p95_ms": 112.359,
+          "first_measured_memory_delta": {
+            "heap_bytes": 35975600,
+            "rss_bytes": 3014656
+          }
+        },
+        "parse_and_serialize": {
+          "median_ms": 128.537,
+          "min_ms": 112.714,
+          "max_ms": 132.079,
+          "p95_ms": 132.079,
+          "first_measured_memory_delta": {
+            "heap_bytes": 28847072,
+            "rss_bytes": 0
+          }
+        },
+        "scanner_unmodified_round_trip": {
+          "median_ms": 0.055,
+          "min_ms": 0.052,
+          "max_ms": 0.076,
+          "p95_ms": 0.076,
+          "first_measured_memory_delta": {
+            "heap_bytes": 1624,
+            "rss_bytes": 0
+          }
+        }
+      }
+    },
+    {
+      "profile": "wide",
+      "requested_elements": 50000,
+      "shape": {
+        "elements": 50003,
+        "nodes": 75005,
+        "attributes": 99996,
+        "maxDepth": 5,
+        "input_bytes": 2594753,
+        "output_bytes": 2594753,
+        "element_output_bytes": 2594738,
+        "child_output_bytes": 2594725
+      },
+      "timings": {
+        "parse": {
+          "median_ms": 578.389,
+          "min_ms": 546.223,
+          "max_ms": 697.483,
+          "p95_ms": 697.483,
+          "first_measured_memory_delta": {
+            "heap_bytes": 55669288,
+            "rss_bytes": 44040192
+          }
+        },
+        "document_serialization": {
+          "median_ms": 148.615,
+          "min_ms": 145.488,
+          "max_ms": 163.864,
+          "p95_ms": 163.864,
+          "first_measured_memory_delta": {
+            "heap_bytes": 23642816,
+            "rss_bytes": 12976128
+          }
+        },
+        "element_serialization": {
+          "median_ms": 152.89,
+          "min_ms": 146.605,
+          "max_ms": 154.484,
+          "p95_ms": 154.484,
+          "first_measured_memory_delta": {
+            "heap_bytes": 23605384,
+            "rss_bytes": 12976128
+          }
+        },
+        "child_only_serialization": {
+          "median_ms": 153.869,
+          "min_ms": 147.883,
+          "max_ms": 218.084,
+          "p95_ms": 218.084,
+          "first_measured_memory_delta": {
+            "heap_bytes": 24011632,
+            "rss_bytes": 13631488
+          }
+        },
+        "repeated_document_serialization_3x": {
+          "median_ms": 439.599,
+          "min_ms": 434.179,
+          "max_ms": 510.935,
+          "p95_ms": 510.935,
+          "first_measured_memory_delta": {
+            "heap_bytes": 48432800,
+            "rss_bytes": 42467328
+          }
+        },
+        "parse_and_serialize": {
+          "median_ms": 686.875,
+          "min_ms": 679.681,
+          "max_ms": 781.846,
+          "p95_ms": 781.846,
+          "first_measured_memory_delta": {
+            "heap_bytes": 96457200,
+            "rss_bytes": 21102592
+          }
+        },
+        "scanner_unmodified_round_trip": {
+          "median_ms": 0.066,
+          "min_ms": 0.059,
+          "max_ms": 0.088,
+          "p95_ms": 0.088,
+          "first_measured_memory_delta": {
+            "heap_bytes": 1528,
+            "rss_bytes": 0
+          }
+        }
+      }
+    },
+    {
+      "profile": "deep",
+      "requested_elements": 100,
+      "shape": {
+        "elements": 100,
+        "nodes": 102,
+        "attributes": 99,
+        "maxDepth": 100,
+        "input_bytes": 3581,
+        "output_bytes": 3581,
+        "element_output_bytes": 3581,
+        "child_output_bytes": 3568
+      },
+      "timings": {
+        "parse": {
+          "median_ms": 1.793,
+          "min_ms": 1.282,
+          "max_ms": 3.194,
+          "p95_ms": 3.194,
+          "first_measured_memory_delta": {
+            "heap_bytes": 164568,
+            "rss_bytes": 0
+          }
+        },
+        "document_serialization": {
+          "median_ms": 0.434,
+          "min_ms": 0.415,
+          "max_ms": 0.483,
+          "p95_ms": 0.483,
+          "first_measured_memory_delta": {
+            "heap_bytes": 94368,
+            "rss_bytes": 0
+          }
+        },
+        "element_serialization": {
+          "median_ms": 0.425,
+          "min_ms": 0.411,
+          "max_ms": 0.537,
+          "p95_ms": 0.537,
+          "first_measured_memory_delta": {
+            "heap_bytes": 94216,
+            "rss_bytes": 0
+          }
+        },
+        "child_only_serialization": {
+          "median_ms": 0.425,
+          "min_ms": 0.326,
+          "max_ms": 0.432,
+          "p95_ms": 0.432,
+          "first_measured_memory_delta": {
+            "heap_bytes": 93000,
+            "rss_bytes": 0
+          }
+        },
+        "repeated_document_serialization_3x": {
+          "median_ms": 1.305,
+          "min_ms": 1.285,
+          "max_ms": 2.417,
+          "p95_ms": 2.417,
+          "first_measured_memory_delta": {
+            "heap_bytes": 287336,
+            "rss_bytes": 0
+          }
+        },
+        "parse_and_serialize": {
+          "median_ms": 3.287,
+          "min_ms": 3.169,
+          "max_ms": 3.354,
+          "p95_ms": 3.354,
+          "first_measured_memory_delta": {
+            "heap_bytes": 259632,
+            "rss_bytes": 0
+          }
+        },
+        "scanner_unmodified_round_trip": {
+          "median_ms": 0.056,
+          "min_ms": 0.055,
+          "max_ms": 0.075,
+          "p95_ms": 0.075,
+          "first_measured_memory_delta": {
+            "heap_bytes": 1528,
+            "rss_bytes": 0
+          }
+        }
+      }
+    },
+    {
+      "profile": "deep",
+      "requested_elements": 1000,
+      "shape": {
+        "elements": 1000,
+        "nodes": 1002,
+        "attributes": 999,
+        "maxDepth": 1000,
+        "input_bytes": 35981,
+        "output_bytes": 35981,
+        "element_output_bytes": 35981,
+        "child_output_bytes": 35968
+      },
+      "timings": {
+        "parse": {
+          "median_ms": 12.346,
+          "min_ms": 9.192,
+          "max_ms": 13.831,
+          "p95_ms": 13.831,
+          "first_measured_memory_delta": {
+            "heap_bytes": 1624832,
+            "rss_bytes": 393216
+          }
+        },
+        "document_serialization": {
+          "median_ms": 2.341,
+          "min_ms": 1.536,
+          "max_ms": 6.777,
+          "p95_ms": 6.777,
+          "first_measured_memory_delta": {
+            "heap_bytes": 1126664,
+            "rss_bytes": 1048576
+          }
+        },
+        "element_serialization": {
+          "median_ms": 2.279,
+          "min_ms": 2.043,
+          "max_ms": 2.68,
+          "p95_ms": 2.68,
+          "first_measured_memory_delta": {
+            "heap_bytes": 902776,
+            "rss_bytes": 0
+          }
+        },
+        "child_only_serialization": {
+          "median_ms": 2.085,
+          "min_ms": 1.885,
+          "max_ms": 2.154,
+          "p95_ms": 2.154,
+          "first_measured_memory_delta": {
+            "heap_bytes": 902728,
+            "rss_bytes": 131072
+          }
+        },
+        "repeated_document_serialization_3x": {
+          "median_ms": 5.541,
+          "min_ms": 3.467,
+          "max_ms": 7.093,
+          "p95_ms": 7.093,
+          "first_measured_memory_delta": {
+            "heap_bytes": 2999800,
+            "rss_bytes": 131072
+          }
+        },
+        "parse_and_serialize": {
+          "median_ms": 11.04,
+          "min_ms": 10.21,
+          "max_ms": 12.71,
+          "p95_ms": 12.71,
+          "first_measured_memory_delta": {
+            "heap_bytes": 2239512,
+            "rss_bytes": 0
+          }
+        },
+        "scanner_unmodified_round_trip": {
+          "median_ms": 0.062,
+          "min_ms": 0.059,
+          "max_ms": 0.066,
+          "p95_ms": 0.066,
+          "first_measured_memory_delta": {
+            "heap_bytes": 1528,
+            "rss_bytes": 0
+          }
+        }
+      }
+    },
+    {
+      "profile": "deep",
+      "requested_elements": 10000,
+      "shape": {
+        "elements": 10000,
+        "nodes": 10002,
+        "attributes": 9999,
+        "maxDepth": 10000,
+        "input_bytes": 359981,
+        "output_bytes": 359981,
+        "element_output_bytes": 359981,
+        "child_output_bytes": 359968
+      },
+      "timings": {
+        "parse": {
+          "median_ms": 74.842,
+          "min_ms": 73.935,
+          "max_ms": 75.769,
+          "p95_ms": 75.769,
+          "first_measured_memory_delta": {
+            "heap_bytes": 15551848,
+            "rss_bytes": 0
+          }
+        },
+        "document_serialization": {
+          "median_ms": 19.01,
+          "min_ms": 17.231,
+          "max_ms": 30.903,
+          "p95_ms": 30.903,
+          "first_measured_memory_delta": {
+            "heap_bytes": 7714528,
+            "rss_bytes": 0
+          }
+        },
+        "element_serialization": {
+          "median_ms": 17.493,
+          "min_ms": 16.69,
+          "max_ms": 18.692,
+          "p95_ms": 18.692,
+          "first_measured_memory_delta": {
+            "heap_bytes": 7714528,
+            "rss_bytes": 393216
+          }
+        },
+        "child_only_serialization": {
+          "median_ms": 18.239,
+          "min_ms": 17.325,
+          "max_ms": 20.206,
+          "p95_ms": 20.206,
+          "first_measured_memory_delta": {
+            "heap_bytes": 7507240,
+            "rss_bytes": 262144
+          }
+        },
+        "repeated_document_serialization_3x": {
+          "median_ms": 53.018,
+          "min_ms": 48.137,
+          "max_ms": 64.263,
+          "p95_ms": 64.263,
+          "first_measured_memory_delta": {
+            "heap_bytes": 22880624,
+            "rss_bytes": 9437184
+          }
+        },
+        "parse_and_serialize": {
+          "median_ms": 88.396,
+          "min_ms": 84.235,
+          "max_ms": 107.352,
+          "p95_ms": 107.352,
+          "first_measured_memory_delta": {
+            "heap_bytes": 23180616,
+            "rss_bytes": 1310720
+          }
+        },
+        "scanner_unmodified_round_trip": {
+          "median_ms": 0.058,
+          "min_ms": 0.055,
+          "max_ms": 0.141,
+          "p95_ms": 0.141,
+          "first_measured_memory_delta": {
+            "heap_bytes": 1528,
+            "rss_bytes": 0
+          }
+        }
+      }
+    },
+    {
+      "profile": "deep",
+      "requested_elements": 50000,
+      "shape": {
+        "elements": 50000,
+        "nodes": 50002,
+        "attributes": 49999,
+        "maxDepth": 50000,
+        "input_bytes": 1799981,
+        "output_bytes": 1799981,
+        "element_output_bytes": 1799981,
+        "child_output_bytes": 1799968
+      },
+      "timings": {
+        "parse": {
+          "median_ms": 467.012,
+          "min_ms": 458.056,
+          "max_ms": 506.999,
+          "p95_ms": 506.999,
+          "first_measured_memory_delta": {
+            "heap_bytes": 55050248,
+            "rss_bytes": 46923776
+          }
+        },
+        "document_serialization": {
+          "median_ms": 69.457,
+          "min_ms": 67.775,
+          "max_ms": 74.32,
+          "p95_ms": 74.32,
+          "first_measured_memory_delta": {
+            "heap_bytes": 38070520,
+            "rss_bytes": 1703936
+          }
+        },
+        "element_serialization": {
+          "median_ms": 66.722,
+          "min_ms": 64.35,
+          "max_ms": 71.053,
+          "p95_ms": 71.053,
+          "first_measured_memory_delta": {
+            "heap_bytes": 38070520,
+            "rss_bytes": 1703936
+          }
+        },
+        "child_only_serialization": {
+          "median_ms": 71.559,
+          "min_ms": 61.113,
+          "max_ms": 79.395,
+          "p95_ms": 79.395,
+          "first_measured_memory_delta": {
+            "heap_bytes": 37514536,
+            "rss_bytes": 1703936
+          }
+        },
+        "repeated_document_serialization_3x": {
+          "median_ms": 239.318,
+          "min_ms": 197.145,
+          "max_ms": 276.444,
+          "p95_ms": 276.444,
+          "first_measured_memory_delta": {
+            "heap_bytes": 55966744,
+            "rss_bytes": 14049280
+          }
+        },
+        "parse_and_serialize": {
+          "median_ms": 577.336,
+          "min_ms": 559.47,
+          "max_ms": 616.184,
+          "p95_ms": 616.184,
+          "first_measured_memory_delta": {
+            "heap_bytes": 66896456,
+            "rss_bytes": 9306112
+          }
+        },
+        "scanner_unmodified_round_trip": {
+          "median_ms": 0.062,
+          "min_ms": 0.058,
+          "max_ms": 0.175,
+          "p95_ms": 0.175,
+          "first_measured_memory_delta": {
+            "heap_bytes": 1528,
+            "rss_bytes": 0
+          }
+        }
+      }
+    },
+    {
+      "profile": "attribute-heavy",
+      "requested_elements": 100,
+      "shape": {
+        "elements": 103,
+        "nodes": 155,
+        "attributes": 637,
+        "maxDepth": 5,
+        "input_bytes": 12036,
+        "output_bytes": 12036,
+        "element_output_bytes": 12021,
+        "child_output_bytes": 12008
+      },
+      "timings": {
+        "parse": {
+          "median_ms": 3.146,
+          "min_ms": 2.683,
+          "max_ms": 4.622,
+          "p95_ms": 4.622,
+          "first_measured_memory_delta": {
+            "heap_bytes": 331824,
+            "rss_bytes": -626688
+          }
+        },
+        "document_serialization": {
+          "median_ms": 0.812,
+          "min_ms": 0.675,
+          "max_ms": 0.827,
+          "p95_ms": 0.827,
+          "first_measured_memory_delta": {
+            "heap_bytes": 338920,
+            "rss_bytes": 0
+          }
+        },
+        "element_serialization": {
+          "median_ms": 0.871,
+          "min_ms": 0.81,
+          "max_ms": 0.893,
+          "p95_ms": 0.893,
+          "first_measured_memory_delta": {
+            "heap_bytes": 342968,
+            "rss_bytes": 0
+          }
+        },
+        "child_only_serialization": {
+          "median_ms": 0.86,
+          "min_ms": 0.58,
+          "max_ms": 0.878,
+          "p95_ms": 0.878,
+          "first_measured_memory_delta": {
+            "heap_bytes": 347024,
+            "rss_bytes": 0
+          }
+        },
+        "repeated_document_serialization_3x": {
+          "median_ms": 2.363,
+          "min_ms": 2.304,
+          "max_ms": 2.387,
+          "p95_ms": 2.387,
+          "first_measured_memory_delta": {
+            "heap_bytes": 1015640,
+            "rss_bytes": 0
+          }
+        },
+        "parse_and_serialize": {
+          "median_ms": 4.547,
+          "min_ms": 4.221,
+          "max_ms": 4.838,
+          "p95_ms": 4.838,
+          "first_measured_memory_delta": {
+            "heap_bytes": 657776,
+            "rss_bytes": 0
+          }
+        },
+        "scanner_unmodified_round_trip": {
+          "median_ms": 0.056,
+          "min_ms": 0.055,
+          "max_ms": 0.071,
+          "p95_ms": 0.071,
+          "first_measured_memory_delta": {
+            "heap_bytes": 1528,
+            "rss_bytes": 0
+          }
+        }
+      }
+    },
+    {
+      "profile": "attribute-heavy",
+      "requested_elements": 1000,
+      "shape": {
+        "elements": 1003,
+        "nodes": 1505,
+        "attributes": 6487,
+        "maxDepth": 5,
+        "input_bytes": 122193,
+        "output_bytes": 122193,
+        "element_output_bytes": 122178,
+        "child_output_bytes": 122165
+      },
+      "timings": {
+        "parse": {
+          "median_ms": 22.839,
+          "min_ms": 17.288,
+          "max_ms": 27.439,
+          "p95_ms": 27.439,
+          "first_measured_memory_delta": {
+            "heap_bytes": 2830328,
+            "rss_bytes": -2867200
+          }
+        },
+        "document_serialization": {
+          "median_ms": 6.907,
+          "min_ms": 5.777,
+          "max_ms": 7.728,
+          "p95_ms": 7.728,
+          "first_measured_memory_delta": {
+            "heap_bytes": 2742944,
+            "rss_bytes": 0
+          }
+        },
+        "element_serialization": {
+          "median_ms": 6.87,
+          "min_ms": 5.701,
+          "max_ms": 13.196,
+          "p95_ms": 13.196,
+          "first_measured_memory_delta": {
+            "heap_bytes": 2907728,
+            "rss_bytes": 0
+          }
+        },
+        "child_only_serialization": {
+          "median_ms": 6.345,
+          "min_ms": 4.949,
+          "max_ms": 6.775,
+          "p95_ms": 6.775,
+          "first_measured_memory_delta": {
+            "heap_bytes": 2949608,
+            "rss_bytes": 0
+          }
+        },
+        "repeated_document_serialization_3x": {
+          "median_ms": 17.777,
+          "min_ms": 15.803,
+          "max_ms": 39.034,
+          "p95_ms": 39.034,
+          "first_measured_memory_delta": {
+            "heap_bytes": 8245696,
+            "rss_bytes": 0
+          }
+        },
+        "parse_and_serialize": {
+          "median_ms": 118.736,
+          "min_ms": 48.588,
+          "max_ms": 136.952,
+          "p95_ms": 136.952,
+          "first_measured_memory_delta": {
+            "heap_bytes": 5661248,
+            "rss_bytes": 1179648
+          }
+        },
+        "scanner_unmodified_round_trip": {
+          "median_ms": 0.056,
+          "min_ms": 0.047,
+          "max_ms": 0.132,
+          "p95_ms": 0.132,
+          "first_measured_memory_delta": {
+            "heap_bytes": 1528,
+            "rss_bytes": 0
+          }
+        }
+      }
+    },
+    {
+      "profile": "attribute-heavy",
+      "requested_elements": 10000,
+      "shape": {
+        "elements": 10003,
+        "nodes": 15005,
+        "attributes": 64987,
+        "maxDepth": 5,
+        "input_bytes": 1228452,
+        "output_bytes": 1228452,
+        "element_output_bytes": 1228437,
+        "child_output_bytes": 1228424
+      },
+      "timings": {
+        "parse": {
+          "median_ms": 159.956,
+          "min_ms": 138.996,
+          "max_ms": 179.918,
+          "p95_ms": 179.918,
+          "first_measured_memory_delta": {
+            "heap_bytes": 27611600,
+            "rss_bytes": 0
+          }
+        },
+        "document_serialization": {
+          "median_ms": 56.626,
+          "min_ms": 53.341,
+          "max_ms": 61.323,
+          "p95_ms": 61.323,
+          "first_measured_memory_delta": {
+            "heap_bytes": 29975352,
+            "rss_bytes": 1310720
+          }
+        },
+        "element_serialization": {
+          "median_ms": 58.54,
+          "min_ms": 53.327,
+          "max_ms": 63.257,
+          "p95_ms": 63.257,
+          "first_measured_memory_delta": {
+            "heap_bytes": 30611744,
+            "rss_bytes": 1179648
+          }
+        },
+        "child_only_serialization": {
+          "median_ms": 60.02,
+          "min_ms": 54.404,
+          "max_ms": 68.307,
+          "p95_ms": 68.307,
+          "first_measured_memory_delta": {
+            "heap_bytes": 25876328,
+            "rss_bytes": 1179648
+          }
+        },
+        "repeated_document_serialization_3x": {
+          "median_ms": 166.559,
+          "min_ms": 159.689,
+          "max_ms": 172.188,
+          "p95_ms": 172.188,
+          "first_measured_memory_delta": {
+            "heap_bytes": 28505136,
+            "rss_bytes": 5509120
+          }
+        },
+        "parse_and_serialize": {
+          "median_ms": 232.525,
+          "min_ms": 223.187,
+          "max_ms": 302.211,
+          "p95_ms": 302.211,
+          "first_measured_memory_delta": {
+            "heap_bytes": 27280256,
+            "rss_bytes": 4849664
+          }
+        },
+        "scanner_unmodified_round_trip": {
+          "median_ms": 0.095,
+          "min_ms": 0.054,
+          "max_ms": 0.135,
+          "p95_ms": 0.135,
+          "first_measured_memory_delta": {
+            "heap_bytes": 1528,
+            "rss_bytes": 0
+          }
+        }
+      }
+    },
+    {
+      "profile": "attribute-heavy",
+      "requested_elements": 50000,
+      "shape": {
+        "elements": 50003,
+        "nodes": 75005,
+        "attributes": 324987,
+        "maxDepth": 5,
+        "input_bytes": 6162235,
+        "output_bytes": 6162235,
+        "element_output_bytes": 6162220,
+        "child_output_bytes": 6162207
+      },
+      "timings": {
+        "parse": {
+          "median_ms": 888.517,
+          "min_ms": 820.513,
+          "max_ms": 945.926,
+          "p95_ms": 945.926,
+          "first_measured_memory_delta": {
+            "heap_bytes": 81432040,
+            "rss_bytes": 15638528
+          }
+        },
+        "document_serialization": {
+          "median_ms": 366.016,
+          "min_ms": 341.455,
+          "max_ms": 952.965,
+          "p95_ms": 952.965,
+          "first_measured_memory_delta": {
+            "heap_bytes": 79408912,
+            "rss_bytes": 65142784
+          }
+        },
+        "element_serialization": {
+          "median_ms": 356.775,
+          "min_ms": 349.511,
+          "max_ms": 392.405,
+          "p95_ms": 392.405,
+          "first_measured_memory_delta": {
+            "heap_bytes": 80595344,
+            "rss_bytes": 63250432
+          }
+        },
+        "child_only_serialization": {
+          "median_ms": 333.241,
+          "min_ms": 328.006,
+          "max_ms": 344.439,
+          "p95_ms": 344.439,
+          "first_measured_memory_delta": {
+            "heap_bytes": 61094952,
+            "rss_bytes": 34467840
+          }
+        },
+        "repeated_document_serialization_3x": {
+          "median_ms": 1033.223,
+          "min_ms": 1022.611,
+          "max_ms": 1098.956,
+          "p95_ms": 1098.956,
+          "first_measured_memory_delta": {
+            "heap_bytes": 228048712,
+            "rss_bytes": 181600256
+          }
+        },
+        "parse_and_serialize": {
+          "median_ms": 1214.439,
+          "min_ms": 1170.012,
+          "max_ms": 1324.468,
+          "p95_ms": 1324.468,
+          "first_measured_memory_delta": {
+            "heap_bytes": 160027864,
+            "rss_bytes": 86704128
+          }
+        },
+        "scanner_unmodified_round_trip": {
+          "median_ms": 0.061,
+          "min_ms": 0.052,
+          "max_ms": 0.063,
+          "p95_ms": 0.063,
+          "first_measured_memory_delta": {
+            "heap_bytes": 1528,
+            "rss_bytes": 0
+          }
+        }
+      }
+    },
+    {
+      "profile": "text-raw",
+      "requested_elements": 100,
+      "shape": {
+        "elements": 201,
+        "nodes": 351,
+        "attributes": 196,
+        "maxDepth": 6,
+        "input_bytes": 39102,
+        "output_bytes": 39102,
+        "element_output_bytes": 39087,
+        "child_output_bytes": 39074
+      },
+      "timings": {
+        "parse": {
+          "median_ms": 2.57,
+          "min_ms": 2.461,
+          "max_ms": 4.776,
+          "p95_ms": 4.776,
+          "first_measured_memory_delta": {
+            "heap_bytes": 462376,
+            "rss_bytes": -462848
+          }
+        },
+        "document_serialization": {
+          "median_ms": 1.164,
+          "min_ms": 1.159,
+          "max_ms": 1.197,
+          "p95_ms": 1.197,
+          "first_measured_memory_delta": {
+            "heap_bytes": 446736,
+            "rss_bytes": 0
+          }
+        },
+        "element_serialization": {
+          "median_ms": 1.162,
+          "min_ms": 1.126,
+          "max_ms": 1.231,
+          "p95_ms": 1.231,
+          "first_measured_memory_delta": {
+            "heap_bytes": 446360,
+            "rss_bytes": 0
+          }
+        },
+        "child_only_serialization": {
+          "median_ms": 1.197,
+          "min_ms": 1.154,
+          "max_ms": 1.22,
+          "p95_ms": 1.22,
+          "first_measured_memory_delta": {
+            "heap_bytes": 459696,
+            "rss_bytes": 0
+          }
+        },
+        "repeated_document_serialization_3x": {
+          "median_ms": 3.124,
+          "min_ms": 3.056,
+          "max_ms": 3.416,
+          "p95_ms": 3.416,
+          "first_measured_memory_delta": {
+            "heap_bytes": 1379472,
+            "rss_bytes": 0
+          }
+        },
+        "parse_and_serialize": {
+          "median_ms": 5.893,
+          "min_ms": 4.986,
+          "max_ms": 6.785,
+          "p95_ms": 6.785,
+          "first_measured_memory_delta": {
+            "heap_bytes": 899016,
+            "rss_bytes": 262144
+          }
+        },
+        "scanner_unmodified_round_trip": {
+          "median_ms": 0.057,
+          "min_ms": 0.057,
+          "max_ms": 0.076,
+          "p95_ms": 0.076,
+          "first_measured_memory_delta": {
+            "heap_bytes": 1528,
+            "rss_bytes": 0
+          }
+        }
+      }
+    },
+    {
+      "profile": "text-raw",
+      "requested_elements": 1000,
+      "shape": {
+        "elements": 2001,
+        "nodes": 3501,
+        "attributes": 1996,
+        "maxDepth": 6,
+        "input_bytes": 397803,
+        "output_bytes": 397803,
+        "element_output_bytes": 397788,
+        "child_output_bytes": 397775
+      },
+      "timings": {
+        "parse": {
+          "median_ms": 22.951,
+          "min_ms": 18.034,
+          "max_ms": 25.876,
+          "p95_ms": 25.876,
+          "first_measured_memory_delta": {
+            "heap_bytes": 4700392,
+            "rss_bytes": 0
+          }
+        },
+        "document_serialization": {
+          "median_ms": 8.37,
+          "min_ms": 7.333,
+          "max_ms": 9.123,
+          "p95_ms": 9.123,
+          "first_measured_memory_delta": {
+            "heap_bytes": 4568456,
+            "rss_bytes": 0
+          }
+        },
+        "element_serialization": {
+          "median_ms": 9.265,
+          "min_ms": 8.579,
+          "max_ms": 10.444,
+          "p95_ms": 10.444,
+          "first_measured_memory_delta": {
+            "heap_bytes": 4567224,
+            "rss_bytes": 0
+          }
+        },
+        "child_only_serialization": {
+          "median_ms": 8.943,
+          "min_ms": 8.464,
+          "max_ms": 12.588,
+          "p95_ms": 12.588,
+          "first_measured_memory_delta": {
+            "heap_bytes": 4324472,
+            "rss_bytes": 0
+          }
+        },
+        "repeated_document_serialization_3x": {
+          "median_ms": 27.321,
+          "min_ms": 22.502,
+          "max_ms": 36.037,
+          "p95_ms": 36.037,
+          "first_measured_memory_delta": {
+            "heap_bytes": 13442408,
+            "rss_bytes": 0
+          }
+        },
+        "parse_and_serialize": {
+          "median_ms": 29.843,
+          "min_ms": 28.201,
+          "max_ms": 35.215,
+          "p95_ms": 35.215,
+          "first_measured_memory_delta": {
+            "heap_bytes": 9226264,
+            "rss_bytes": 0
+          }
+        },
+        "scanner_unmodified_round_trip": {
+          "median_ms": 0.057,
+          "min_ms": 0.05,
+          "max_ms": 0.07,
+          "p95_ms": 0.07,
+          "first_measured_memory_delta": {
+            "heap_bytes": 1528,
+            "rss_bytes": 0
+          }
+        }
+      }
+    },
+    {
+      "profile": "text-raw",
+      "requested_elements": 10000,
+      "shape": {
+        "elements": 20001,
+        "nodes": 35001,
+        "attributes": 19996,
+        "maxDepth": 6,
+        "input_bytes": 3989367,
+        "output_bytes": 3989367,
+        "element_output_bytes": 3989352,
+        "child_output_bytes": 3989339
+      },
+      "timings": {
+        "parse": {
+          "median_ms": 196.066,
+          "min_ms": 191.537,
+          "max_ms": 255.776,
+          "p95_ms": 255.776,
+          "first_measured_memory_delta": {
+            "heap_bytes": 50962184,
+            "rss_bytes": 0
+          }
+        },
+        "document_serialization": {
+          "median_ms": 91.97,
+          "min_ms": 89.821,
+          "max_ms": 96.607,
+          "p95_ms": 96.607,
+          "first_measured_memory_delta": {
+            "heap_bytes": 44622024,
+            "rss_bytes": 0
+          }
+        },
+        "element_serialization": {
+          "median_ms": 89.887,
+          "min_ms": 86.257,
+          "max_ms": 96.082,
+          "p95_ms": 96.082,
+          "first_measured_memory_delta": {
+            "heap_bytes": 44598472,
+            "rss_bytes": 0
+          }
+        },
+        "child_only_serialization": {
+          "median_ms": 98.871,
+          "min_ms": 88.312,
+          "max_ms": 101.448,
+          "p95_ms": 101.448,
+          "first_measured_memory_delta": {
+            "heap_bytes": 44982176,
+            "rss_bytes": 0
+          }
+        },
+        "repeated_document_serialization_3x": {
+          "median_ms": 258.522,
+          "min_ms": 249.548,
+          "max_ms": 294.661,
+          "p95_ms": 294.661,
+          "first_measured_memory_delta": {
+            "heap_bytes": 49742928,
+            "rss_bytes": 15073280
+          }
+        },
+        "parse_and_serialize": {
+          "median_ms": 343.179,
+          "min_ms": 316.133,
+          "max_ms": 353.18,
+          "p95_ms": 353.18,
+          "first_measured_memory_delta": {
+            "heap_bytes": 49744824,
+            "rss_bytes": 6946816
+          }
+        },
+        "scanner_unmodified_round_trip": {
+          "median_ms": 0.062,
+          "min_ms": 0.06,
+          "max_ms": 0.097,
+          "p95_ms": 0.097,
+          "first_measured_memory_delta": {
+            "heap_bytes": 1528,
+            "rss_bytes": 0
+          }
+        }
+      }
+    },
+    {
+      "profile": "text-raw",
+      "requested_elements": 50000,
+      "shape": {
+        "elements": 100001,
+        "nodes": 175001,
+        "attributes": 99996,
+        "maxDepth": 6,
+        "input_bytes": 19969062,
+        "output_bytes": 19969062,
+        "element_output_bytes": 19969047,
+        "child_output_bytes": 19969034
+      },
+      "timings": {
+        "parse": {
+          "median_ms": 1287.816,
+          "min_ms": 1239.478,
+          "max_ms": 1614.816,
+          "p95_ms": 1614.816,
+          "first_measured_memory_delta": {
+            "heap_bytes": 179701808,
+            "rss_bytes": 81264640
+          }
+        },
+        "document_serialization": {
+          "median_ms": 463.791,
+          "min_ms": 451.494,
+          "max_ms": 487.472,
+          "p95_ms": 487.472,
+          "first_measured_memory_delta": {
+            "heap_bytes": 85417528,
+            "rss_bytes": 61603840
+          }
+        },
+        "element_serialization": {
+          "median_ms": 471.186,
+          "min_ms": 462.604,
+          "max_ms": 487.005,
+          "p95_ms": 487.005,
+          "first_measured_memory_delta": {
+            "heap_bytes": 85322272,
+            "rss_bytes": 62914560
+          }
+        },
+        "child_only_serialization": {
+          "median_ms": 498.926,
+          "min_ms": 460.625,
+          "max_ms": 599.113,
+          "p95_ms": 599.113,
+          "first_measured_memory_delta": {
+            "heap_bytes": 86878656,
+            "rss_bytes": 62914560
+          }
+        },
+        "repeated_document_serialization_3x": {
+          "median_ms": 1483.72,
+          "min_ms": 1416.582,
+          "max_ms": 1518.832,
+          "p95_ms": 1518.832,
+          "first_measured_memory_delta": {
+            "heap_bytes": 214411072,
+            "rss_bytes": 5804032
+          }
+        },
+        "parse_and_serialize": {
+          "median_ms": 1796.846,
+          "min_ms": 1731.509,
+          "max_ms": 2920.308,
+          "p95_ms": 2920.308,
+          "first_measured_memory_delta": {
+            "heap_bytes": 259547560,
+            "rss_bytes": 146276352
+          }
+        },
+        "scanner_unmodified_round_trip": {
+          "median_ms": 0.061,
+          "min_ms": 0.057,
+          "max_ms": 0.065,
+          "p95_ms": 0.065,
+          "first_measured_memory_delta": {
+            "heap_bytes": 1528,
+            "rss_bytes": 0
+          }
+        }
+      }
+    },
+    {
+      "profile": "comprehensive-fixture",
+      "requested_elements": null,
+      "shape": {
+        "elements": 83,
+        "nodes": 177,
+        "attributes": 105,
+        "maxDepth": 9,
+        "input_bytes": 3786,
+        "output_bytes": 3809,
+        "element_output_bytes": 3792,
+        "child_output_bytes": 3753
+      },
+      "timings": {
+        "parse": {
+          "median_ms": 2.249,
+          "min_ms": 1.223,
+          "max_ms": 6.499,
+          "p95_ms": 6.499,
+          "first_measured_memory_delta": {
+            "heap_bytes": 251648,
+            "rss_bytes": 0
+          }
+        },
+        "document_serialization": {
+          "median_ms": 0.583,
+          "min_ms": 0.32,
+          "max_ms": 0.634,
+          "p95_ms": 0.634,
+          "first_measured_memory_delta": {
+            "heap_bytes": 95888,
+            "rss_bytes": 0
+          }
+        },
+        "element_serialization": {
+          "median_ms": 0.341,
+          "min_ms": 0.32,
+          "max_ms": 0.348,
+          "p95_ms": 0.348,
+          "first_measured_memory_delta": {
+            "heap_bytes": 94920,
+            "rss_bytes": 0
+          }
+        },
+        "child_only_serialization": {
+          "median_ms": 0.348,
+          "min_ms": 0.286,
+          "max_ms": 0.452,
+          "p95_ms": 0.452,
+          "first_measured_memory_delta": {
+            "heap_bytes": 95304,
+            "rss_bytes": 0
+          }
+        },
+        "repeated_document_serialization_3x": {
+          "median_ms": 0.836,
+          "min_ms": 0.75,
+          "max_ms": 2.19,
+          "p95_ms": 2.19,
+          "first_measured_memory_delta": {
+            "heap_bytes": 278544,
+            "rss_bytes": 0
+          }
+        },
+        "parse_and_serialize": {
+          "median_ms": 4.731,
+          "min_ms": 4.675,
+          "max_ms": 5.046,
+          "p95_ms": 5.046,
+          "first_measured_memory_delta": {
+            "heap_bytes": 245368,
+            "rss_bytes": 0
+          }
+        },
+        "scanner_unmodified_round_trip": {
+          "median_ms": 0.057,
+          "min_ms": 0.051,
+          "max_ms": 0.066,
+          "p95_ms": 0.066,
+          "first_measured_memory_delta": {
+            "heap_bytes": 1528,
+            "rss_bytes": 0
+          }
+        }
+      }
+    }
+  ]
+}

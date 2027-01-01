@@ -18,7 +18,9 @@ const HTML_SPACE = /[\t\n\f\r ]/;
 const ATTACH_CHILD = Symbol("attach child");
 const SEAL_NODE = Symbol("seal node");
 const FOREIGN_CONTENT = Symbol("foreign content");
+const SET_SOURCE_ATTRIBUTE = Symbol("set source attribute");
 const EMPTY_CHILDREN = Object.freeze([]);
+const SOURCE_ENCODED_CHARACTER_DATA = new WeakSet();
 
 /** One persistent object per parsed node, with no secondary public wrapper. */
 export class HTMLNode {
@@ -106,11 +108,49 @@ class HTMLCharacterData extends HTMLNode {
   constructor(nodeType, nodeName, sourceStart, sourceEnd, data) {
     super(nodeType, nodeName, sourceStart, sourceEnd);
     this.#data = String(data);
+    SOURCE_ENCODED_CHARACTER_DATA.add(this);
   }
 
   get data() { return this.#data; }
-  set data(value) { this.#data = value == null ? "" : String(value); }
+  set data(value) {
+    this.#data = value == null ? "" : String(value);
+    SOURCE_ENCODED_CHARACTER_DATA.delete(this);
+  }
   get length() { return this.#data.length; }
+}
+
+class HTMLAttributes extends Map {
+  #sourceEncoded = new Set();
+
+  set(name, value) {
+    this.#sourceEncoded.delete(name);
+    return super.set(name, value);
+  }
+
+  delete(name) {
+    this.#sourceEncoded.delete(name);
+    return super.delete(name);
+  }
+
+  clear() {
+    this.#sourceEncoded.clear();
+    super.clear();
+  }
+
+  [SET_SOURCE_ATTRIBUTE](name, value) {
+    super.set(name, value);
+    this.#sourceEncoded.add(name);
+  }
+
+  isSourceEncoded(name) { return this.#sourceEncoded.has(name); }
+}
+
+export function isSourceEncodedCharacterData(node) {
+  return SOURCE_ENCODED_CHARACTER_DATA.has(node);
+}
+
+export function isSourceEncodedAttribute(attributes, name) {
+  return attributes instanceof HTMLAttributes && attributes.isSourceEncoded(name);
 }
 
 class HTMLDocumentType extends HTMLNode {
@@ -177,7 +217,7 @@ function parseOpenTag(source, start) {
   while (cursor < source.length && !HTML_SPACE.test(source[cursor]) && source[cursor] !== "/" && source[cursor] !== ">") cursor++;
   if (cursor === nameStart) return null;
   const sourceName = source.slice(nameStart, cursor);
-  const attributes = new Map();
+  const attributes = new HTMLAttributes();
   let selfClosing = false;
 
   while (cursor < source.length) {
@@ -219,7 +259,7 @@ function parseOpenTag(source, start) {
     }
     // HTML keeps the first duplicate attribute. Map insertion order retains
     // source order for the unique attributes this parser exposes.
-    if (!attributes.has(name)) attributes.set(name, value);
+    if (!attributes.has(name)) attributes[SET_SOURCE_ATTRIBUTE](name, value);
   }
   return null;
 }
