@@ -2,6 +2,36 @@ import { getContentType, isTextContentType } from "./contentType.js";
 
 const textEncoder = new TextEncoder();
 const textDecoder = new TextDecoder("utf-8", { ignoreBOM: true });
+const typedArrayTypeNames = new Set([
+    "Uint8Array", "Uint8ClampedArray", "Int8Array", "Uint16Array", "Int16Array",
+    "Uint32Array", "Int32Array", "Float16Array", "Float32Array", "Float64Array",
+    "BigInt64Array", "BigUint64Array"
+]);
+
+/**
+ * Check whether a standard native typed-array constructor is available.
+ * @public
+ */
+export function isSupportedTypedArray(type) {
+    if (typeof type !== "string" || !typedArrayTypeNames.has(type)) return false;
+    const Constructor = globalThis[type];
+    return typeof Constructor === "function" && Number.isSafeInteger(Constructor.BYTES_PER_ELEMENT);
+}
+
+function typedArray(bytes, type) {
+    if (!isSupportedTypedArray(type)) throw new TypeError(`Unsupported typed-array constructor: ${type}`);
+    const Constructor = globalThis[type];
+    const elementSize = Constructor.BYTES_PER_ELEMENT;
+    if (bytes.byteLength % elementSize)
+        throw new TypeError(`Byte length is incompatible with ${type}.`);
+    if (!bytes.byteLength) {
+        return bytes.byteOffset % elementSize
+            ? new Constructor(0)
+            : new Constructor(bytes.buffer, bytes.byteOffset, 0);
+    }
+    const aligned = bytes.byteOffset % elementSize ? Uint8Array.from(bytes) : bytes;
+    return new Constructor(aligned.buffer, aligned.byteOffset, aligned.byteLength / elementSize);
+}
 
 function decodeBase64(value) {
     const normalized = value.replace(/\s+/g, "").replace(/-/g, "+").replace(/_/g, "/");
@@ -22,6 +52,21 @@ function binaryString(bytes) {
     const chunks = [];
     for (let index = 0; index < bytes.length; index += 32768) {
         chunks.push(String.fromCharCode(...bytes.subarray(index, index + 32768)));
+    }
+    return chunks.join("");
+}
+
+function hexadecimal(bytes) {
+    const digits = "0123456789abcdef";
+    const chunks = [];
+    for (let start = 0; start < bytes.length; start += 4096) {
+        const end = Math.min(start + 4096, bytes.length);
+        let chunk = "";
+        for (let index = start; index < end; index++) {
+            const byte = bytes[index];
+            chunk += digits[byte >>> 4] + digits[byte & 15];
+        }
+        chunks.push(chunk);
     }
     return chunks.join("");
 }
@@ -143,7 +188,7 @@ function convert(options, transform) {
 /**
  * Prepare content for JSON socket envelopes or text-based storage.
  * Auto format preserves UTF-8 text and encodes binary as a Base64 data URL.
- * Explicit formats: text, binary, base64, data-url. Blob/File input returns a Promise.
+ * Explicit formats: text, binary, base64, hex, data-url. Blob/File input returns a Promise.
  * `encoding` describes the input string, while `format` selects the output.
  */
 export function encodeContent({ format = "auto", charset = "utf-8", fatal = false, ...options } = {}) {
@@ -153,6 +198,7 @@ export function encodeContent({ format = "auto", charset = "utf-8", fatal = fals
         }
         if (format === "binary") return binaryString(bytes);
         if (format === "base64") return encodeBase64(bytes);
+        if (format === "hex") return hexadecimal(bytes);
         if (format === "auto" || format === "data-url") {
             return `data:${mediaType};base64,${encodeBase64(bytes)}`;
         }
@@ -163,9 +209,9 @@ export function encodeContent({ format = "auto", charset = "utf-8", fatal = fals
 /**
  * Restore content for HTTP responses, filesystem writes, or binary storage.
  * Auto format returns UTF-8 text for textual MIME types and Uint8Array otherwise.
- * Explicit formats: text, binary, bytes, arraybuffer. Blob/File input returns a Promise.
+ * Explicit formats: text, binary, bytes, arraybuffer, typedarray. Blob/File input returns a Promise.
  */
-export function decodeContent({ format = "auto", charset = "utf-8", fatal = false, ...options } = {}) {
+export function decodeContent({ format = "auto", charset = "utf-8", fatal = false, type, ...options } = {}) {
     return convert(options, (bytes, contentType, mediaType) => {
         if (format === "text" || (format === "auto" && isTextContentType(contentType))) {
             return textContent(bytes, charset, fatal, mediaType);
@@ -175,6 +221,7 @@ export function decodeContent({ format = "auto", charset = "utf-8", fatal = fals
         if (format === "arraybuffer") {
             return bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
         }
+        if (format === "typedarray") return typedArray(bytes, type);
         throw new TypeError(`Unsupported decoded content format: ${format}`);
     });
 }

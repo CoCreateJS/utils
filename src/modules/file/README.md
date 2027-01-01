@@ -88,10 +88,19 @@ behavior, including ignored characters and incomplete trailing groups, in both
 browser and server implementations.
 
 `encodeContent` output formats: `auto` (text or Base64 data URL according to MIME
-type), `text`, `binary` (a Latin-1 binary string), `base64`, and `data-url`.
+type), `text`, `binary` (a Latin-1 binary string), `base64`, `hex` (lowercase
+hexadecimal), and `data-url`.
 
 `decodeContent` output formats: `auto` (text or Uint8Array according to MIME type),
-`text`, `binary`, `bytes`, and `arraybuffer`. Text conversion defaults to UTF-8 and
+`text`, `binary`, `bytes`, `arraybuffer`, and `typedarray`. Typed-array conversion
+uses `type` to select one of the supported native typed-array constructors and
+reinterprets the exact input bytes. It rejects byte lengths that do not contain
+whole elements. Supported constructor names are `Uint8Array`, `Uint8ClampedArray`,
+`Int8Array`, `Uint16Array`, `Int16Array`, `Uint32Array`, `Int32Array`,
+`Float16Array`, `Float32Array`, `Float64Array`, `BigInt64Array`, and
+`BigUint64Array`; constructors not available in the current runtime are rejected.
+`isSupportedTypedArray(type)` checks that shared allowlist and runtime availability.
+Text conversion defaults to UTF-8 and
 preserves a BOM, matching Node Buffer's text output. `charset: "auto"` honors MIME
 charset parameters and detects/removes UTF-8/UTF-16 BOMs according to the
 [FileReader encoding rules](https://www.w3.org/TR/file-upload/#encoding-determination).

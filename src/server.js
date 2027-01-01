@@ -360,12 +360,12 @@ export { getValueAttribute, getValueAttributeAsync, transformValue, transformVal
  */
 
 /**
- * Restores text, Uint8Array bytes, or an ArrayBuffer for HTTP responses, file writes, and binary storage; Blob/File inputs return a Promise.
+ * Restores text, bytes, an ArrayBuffer, or a native typed array for HTTP responses, file writes, and binary storage; Blob/File inputs return a Promise.
  *
  * @name decodeContent
  * @kind member
  * @public
- * @signature decodeContent({ value, contentType?, pathname?, encoding?, format?, charset?, fatal? })
+ * @signature decodeContent({ value, contentType?, pathname?, encoding?, format?, charset?, fatal?, type? })
  * @environment server
  */
 

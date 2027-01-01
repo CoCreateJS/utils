@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { encodeContent, decodeContent, getContentType } from "../src/modules/file/index.js";
+import { encodeContent, decodeContent, getContentType, isSupportedTypedArray } from "../src/modules/file/index.js";
+import { isSupportedTypedArray as isSupportedServerTypedArray } from "../src/server.js";
+import { isSupportedTypedArray as isSupportedBrowserTypedArray } from "../src/browser.js";
 
 const bytes = Uint8Array.from({ length: 200000 }, (_, index) => index % 256);
 
@@ -55,7 +57,122 @@ test("views encode only their visible bytes; ArrayBuffer output excludes adjacen
         const result = decodeContent({ value, format: "arraybuffer" });
         assert.equal(result.byteLength, 2);
         assert.deepEqual(new Uint8Array(result), Uint8Array.of(0, 255));
+        assert.notEqual(result, storage.buffer);
     }
+    const result = decodeContent({ value: storage, format: "arraybuffer" });
+    assert.notEqual(result, storage.buffer);
+    new Uint8Array(result)[1] = 77;
+    assert.equal(storage[1], 0);
+});
+
+test("typed-array conversion reinterprets exact bytes and shares aligned backing buffers", () => {
+    const types = ["Uint8Array", "Uint8ClampedArray", "Int8Array", "Uint16Array", "Int16Array",
+        "Uint32Array", "Int32Array", "Float16Array", "Float32Array", "Float64Array", "BigInt64Array", "BigUint64Array"];
+    const buffer = new ArrayBuffer(24);
+    const bytes = new Uint8Array(buffer, 8, 8);
+    bytes.set([1, 2, 3, 4, 5, 6, 7, 8]);
+
+    for (const type of types) {
+        const Constructor = globalThis[type];
+        if (typeof Constructor !== "function") {
+            assert.equal(isSupportedTypedArray(type), false);
+            assert.throws(() => decodeContent({ value: bytes, format: "typedarray", type }), TypeError);
+            continue;
+        }
+        assert.equal(isSupportedTypedArray(type), true);
+        const result = decodeContent({ value: bytes, format: "typedarray", type });
+        assert.equal(result.constructor, Constructor);
+        assert.equal(result.buffer, buffer);
+        assert.equal(result.byteOffset, bytes.byteOffset);
+        assert.equal(result.byteLength, bytes.byteLength);
+        assert.deepEqual(new Uint8Array(result.buffer, result.byteOffset, result.byteLength), bytes);
+        for (const offset of [8, 1]) {
+            const aligned = offset % Constructor.BYTES_PER_ELEMENT === 0;
+            const emptySource = new Uint8Array(new ArrayBuffer(16), offset, 0);
+            const empty = decodeContent({ value: emptySource, format: "typedarray", type });
+            assert.equal(empty.constructor, Constructor);
+            assert.equal(empty.byteLength, 0);
+            assert.equal(empty.buffer === emptySource.buffer, aligned);
+            if (aligned) assert.equal(empty.byteOffset, offset);
+        }
+    }
+    assert.equal(isSupportedTypedArray("DataView"), false);
+    assert.equal(isSupportedTypedArray("Function"), false);
+    assert.throws(() => decodeContent({ value: bytes, format: "typedarray", type: "Function" }), /Unsupported typed-array constructor/);
+});
+
+test("typed-array conversion preserves floating-point and BigInt interpretations", () => {
+    const cases = [
+        ["Float16Array", [1.5, -2]],
+        ["Float32Array", [1.5, -2.25]],
+        ["Float64Array", [Math.PI, -2.25]],
+        ["BigInt64Array", [123n, -456n]],
+        ["BigUint64Array", [123n, 9223372036854775809n]]
+    ];
+    for (const [type, values] of cases) {
+        const Constructor = globalThis[type];
+        if (typeof Constructor !== "function") continue;
+        const original = new Constructor(values);
+        const result = decodeContent({ value: new Uint8Array(original.buffer), format: "typedarray", type });
+        assert.deepEqual([...result], [...original]);
+    }
+});
+
+test("typed-array validation is exported by file, Node, and browser entries", () => {
+    for (const check of [isSupportedTypedArray, isSupportedServerTypedArray, isSupportedBrowserTypedArray]) {
+        assert.equal(check("Uint16Array"), true);
+        assert.equal(check("NotATypedArray"), false);
+    }
+});
+
+test("typed-array conversion copies only unaligned selected bytes and rejects incompatible lengths", () => {
+    const storage = Uint8Array.of(0xee, 1, 2, 3, 4, 0xdd);
+    const selected = storage.subarray(1, 5);
+    const result = decodeContent({ value: selected, format: "typedarray", type: "Uint16Array" });
+    assert.equal(result.constructor, Uint16Array);
+    assert.notEqual(result.buffer, storage.buffer);
+    assert.equal(result.byteOffset, 0);
+    assert.deepEqual(new Uint8Array(result.buffer), Uint8Array.of(1, 2, 3, 4));
+    assert.deepEqual([...result], [...new Uint16Array(Uint8Array.of(1, 2, 3, 4).buffer)]);
+    assert.throws(() => decodeContent({ value: Uint8Array.of(1, 2, 3), format: "typedarray", type: "Uint16Array" }),
+        /Byte length is incompatible/);
+
+    const empty = decodeContent({ value: new Uint8Array(new ArrayBuffer(8), 1, 0),
+        format: "typedarray", type: "Uint16Array" });
+    assert.equal(empty.constructor, Uint16Array);
+    assert.equal(empty.byteLength, 0);
+});
+
+test("typed-array conversion preserves exact Buffer, DataView, and ArrayBuffer input boundaries", () => {
+    const bytes = Uint8Array.of(0xaa, 1, 2, 3, 4, 0xbb);
+    const views = [bytes.buffer.slice(1, 5), new DataView(bytes.buffer, 1, 4), Buffer.from(bytes).subarray(1, 5)];
+    for (const value of views) {
+        const result = decodeContent({ value, format: "typedarray", type: "Uint32Array" });
+        assert.equal(result.constructor, Uint32Array);
+        assert.equal(result.byteLength, 4);
+        assert.deepEqual(new Uint8Array(result.buffer, result.byteOffset, result.byteLength), Uint8Array.of(1, 2, 3, 4));
+    }
+    const full = decodeContent({ value: bytes.buffer, format: "typedarray", type: "Uint16Array" });
+    assert.equal(full.buffer, bytes.buffer);
+});
+
+test("Float16Array validation follows native constructor availability", () => {
+    const descriptor = Object.getOwnPropertyDescriptor(globalThis, "Float16Array");
+    if (!descriptor?.writable) return;
+    const Float16ArrayConstructor = globalThis.Float16Array;
+    try {
+        globalThis.Float16Array = undefined;
+        assert.equal(isSupportedTypedArray("Float16Array"), false);
+        assert.throws(() => decodeContent({ value: Uint8Array.of(1, 2), format: "typedarray", type: "Float16Array" }),
+            /Unsupported typed-array constructor/);
+    } finally { globalThis.Float16Array = Float16ArrayConstructor; }
+});
+
+test("hex encoding preserves selected byte bounds and supports empty input", () => {
+    const bytes = Uint8Array.of(0xee, 0, 15, 16, 255, 0xdd);
+    assert.equal(encodeContent({ value: bytes.subarray(1, 5), format: "hex" }), "000f10ff");
+    assert.equal(encodeContent({ value: new DataView(bytes.buffer, 1, 4), format: "hex" }), "000f10ff");
+    assert.equal(encodeContent({ value: new Uint8Array(0), format: "hex" }), "");
 });
 
 test("HTTP font sources accept bare Base64, URL-safe Base64, and whitespace", () => {
@@ -82,6 +199,10 @@ test("shared browser conversion works without Node Buffer", () => {
         const src = encodeContent({ value: bytes, format: "base64" });
         assert.equal(src, original.from(bytes).toString("base64"));
         assert.deepEqual(decodeContent({ value: src, encoding: "base64", format: "bytes" }), bytes);
+        assert.equal(encodeContent({ value: Uint8Array.of(0, 15, 255), format: "hex" }), "000fff");
+        const typed = decodeContent({ value: Uint8Array.of(1, 2, 3, 4), format: "typedarray", type: "Uint16Array" });
+        assert.equal(typed.constructor, Uint16Array);
+        assert.deepEqual(new Uint8Array(typed.buffer), Uint8Array.of(1, 2, 3, 4));
     } finally {
         globalThis.Buffer = original;
     }
