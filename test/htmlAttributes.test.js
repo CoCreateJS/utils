@@ -3,7 +3,7 @@ import test from "node:test";
 import { getAttributes } from "../src/modules/dom/attributes.js";
 import { getData } from "../src/modules/dom/getData.js";
 import { queryElements } from "../src/modules/dom/queryElements.js";
-import { parseHTML } from "../src/modules/html/html-parser.js";
+import { getInternalAttributes, parseHTML } from "../src/modules/html/html-parser.js";
 import { serializeHTML } from "../src/modules/html/html-serializer.js";
 import { getValueAttribute, transformValue, transformValueAsync } from "../src/modules/valueHandler.js";
 
@@ -78,6 +78,20 @@ test("empty and live collections preserve attribute order and HTML/foreign casin
   svg.setAttribute("dataFoo", "kept");
   assert.equal(svg.attributes.item(2).name, "dataFoo");
   assert.equal(serializeHTML(svg), '<svg viewBox="0 0 1 1" preserveAspectRatio="xMidYMid" dataFoo="kept"></svg>');
+});
+
+test("attribute-free elements retain isolated internal maps when the helper is requested", () => {
+  const document = parseHTML("<div></div><span></span>");
+  const [div, span] = document.childNodes;
+  assert.equal(getInternalAttributes(document), undefined);
+  const attributes = getInternalAttributes(div);
+  assert.ok(attributes instanceof Map);
+  assert.equal(getInternalAttributes(div), attributes);
+  attributes.set("data-internal", "one");
+  assert.equal(div.getAttribute("data-internal"), "one");
+  assert.equal(span.getAttribute("data-internal"), null);
+  assert.equal(getInternalAttributes(span).size, 0);
+  assert.equal(serializeHTML(div), '<div data-internal="one"></div>');
 });
 
 test("exposes decoded logical Attr values while serialization preserves source spelling", () => {

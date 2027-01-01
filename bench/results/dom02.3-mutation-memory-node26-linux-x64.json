@@ -1,0 +1,502 @@
+{
+  "schema": "dom02.2-mutation-memory-v1",
+  "node": "v26.15.0",
+  "platform": "linux",
+  "arch": "x64",
+  "kernel": "7.0.0-1021-aws",
+  "cpu": "AMD EPYC 7571",
+  "logical_cpus": 2,
+  "flags": [
+    "--expose-gc"
+  ],
+  "revisions": {
+    "DOM02_1": "2cec17dbd8abff4d86e1bbc03ca6f885696ae976",
+    "DOM02_2": "working tree"
+  },
+  "records": [
+    {
+      "operation": "crossParentMove",
+      "count": 1000,
+      "trials": 5,
+      "measurements": {
+        "DOM02_1": [
+          {
+            "heap_before_bytes": 7171600,
+            "heap_transient_bytes": 8500096,
+            "heap_post_gc_bytes": 7259128,
+            "heap_transient_growth_bytes": 1328496,
+            "heap_post_gc_delta_bytes": 87528,
+            "rss_before_bytes": 64212992,
+            "rss_transient_bytes": 70049792,
+            "rss_post_gc_bytes": 70250496,
+            "retained_snapshot_count": 0
+          },
+          {
+            "heap_before_bytes": 7408168,
+            "heap_transient_bytes": 7735224,
+            "heap_post_gc_bytes": 7420096,
+            "heap_transient_growth_bytes": 327056,
+            "heap_post_gc_delta_bytes": 11928,
+            "rss_before_bytes": 75100160,
+            "rss_transient_bytes": 75100160,
+            "rss_post_gc_bytes": 75100160,
+            "retained_snapshot_count": 0
+          },
+          {
+            "heap_before_bytes": 7415616,
+            "heap_transient_bytes": 7727760,
+            "heap_post_gc_bytes": 7430208,
+            "heap_transient_growth_bytes": 312144,
+            "heap_post_gc_delta_bytes": 14592,
+            "rss_before_bytes": 77328384,
+            "rss_transient_bytes": 77328384,
+            "rss_post_gc_bytes": 77459456,
+            "retained_snapshot_count": 0
+          },
+          {
+            "heap_before_bytes": 7425664,
+            "heap_transient_bytes": 7727544,
+            "heap_post_gc_bytes": 7431096,
+            "heap_transient_growth_bytes": 301880,
+            "heap_post_gc_delta_bytes": 5432,
+            "rss_before_bytes": 77590528,
+            "rss_transient_bytes": 77590528,
+            "rss_post_gc_bytes": 77590528,
+            "retained_snapshot_count": 0
+          },
+          {
+            "heap_before_bytes": 7426080,
+            "heap_transient_bytes": 7728072,
+            "heap_post_gc_bytes": 7431320,
+            "heap_transient_growth_bytes": 301992,
+            "heap_post_gc_delta_bytes": 5240,
+            "rss_before_bytes": 77590528,
+            "rss_transient_bytes": 77590528,
+            "rss_post_gc_bytes": 77590528,
+            "retained_snapshot_count": 0
+          }
+        ],
+        "DOM02_2": [
+          {
+            "heap_before_bytes": 6457472,
+            "heap_transient_bytes": 7572864,
+            "heap_post_gc_bytes": 6453816,
+            "heap_transient_growth_bytes": 1115392,
+            "heap_post_gc_delta_bytes": -3656,
+            "rss_before_bytes": 77983744,
+            "rss_transient_bytes": 78376960,
+            "rss_post_gc_bytes": 78376960,
+            "retained_snapshot_count": 0
+          },
+          {
+            "heap_before_bytes": 6472272,
+            "heap_transient_bytes": 6787096,
+            "heap_post_gc_bytes": 6473416,
+            "heap_transient_growth_bytes": 314824,
+            "heap_post_gc_delta_bytes": 1144,
+            "rss_before_bytes": 78508032,
+            "rss_transient_bytes": 78508032,
+            "rss_post_gc_bytes": 78508032,
+            "retained_snapshot_count": 0
+          },
+          {
+            "heap_before_bytes": 6469048,
+            "heap_transient_bytes": 6780960,
+            "heap_post_gc_bytes": 6483440,
+            "heap_transient_growth_bytes": 311912,
+            "heap_post_gc_delta_bytes": 14392,
+            "rss_before_bytes": 78508032,
+            "rss_transient_bytes": 78508032,
+            "rss_post_gc_bytes": 78508032,
+            "retained_snapshot_count": 0
+          },
+          {
+            "heap_before_bytes": 6479552,
+            "heap_transient_bytes": 6787696,
+            "heap_post_gc_bytes": 6490944,
+            "heap_transient_growth_bytes": 308144,
+            "heap_post_gc_delta_bytes": 11392,
+            "rss_before_bytes": 78508032,
+            "rss_transient_bytes": 78508032,
+            "rss_post_gc_bytes": 78508032,
+            "retained_snapshot_count": 0
+          },
+          {
+            "heap_before_bytes": 6486056,
+            "heap_transient_bytes": 6788048,
+            "heap_post_gc_bytes": 6491296,
+            "heap_transient_growth_bytes": 301992,
+            "heap_post_gc_delta_bytes": 5240,
+            "rss_before_bytes": 78508032,
+            "rss_transient_bytes": 78508032,
+            "rss_post_gc_bytes": 78508032,
+            "retained_snapshot_count": 0
+          }
+        ]
+      }
+    },
+    {
+      "operation": "removeAndReinsert",
+      "count": 1000,
+      "trials": 5,
+      "measurements": {
+        "DOM02_1": [
+          {
+            "heap_before_bytes": 7556072,
+            "heap_transient_bytes": 7795392,
+            "heap_post_gc_bytes": 7465352,
+            "heap_transient_growth_bytes": 239320,
+            "heap_post_gc_delta_bytes": -90720,
+            "rss_before_bytes": 78639104,
+            "rss_transient_bytes": 78639104,
+            "rss_post_gc_bytes": 78639104,
+            "retained_snapshot_count": 0
+          },
+          {
+            "heap_before_bytes": 7475392,
+            "heap_transient_bytes": 7699656,
+            "heap_post_gc_bytes": 7475392,
+            "heap_transient_growth_bytes": 224264,
+            "heap_post_gc_delta_bytes": 0,
+            "rss_before_bytes": 78639104,
+            "rss_transient_bytes": 78639104,
+            "rss_post_gc_bytes": 78639104,
+            "retained_snapshot_count": 0
+          },
+          {
+            "heap_before_bytes": 7477200,
+            "heap_transient_bytes": 7701464,
+            "heap_post_gc_bytes": 7477200,
+            "heap_transient_growth_bytes": 224264,
+            "heap_post_gc_delta_bytes": 0,
+            "rss_before_bytes": 79032320,
+            "rss_transient_bytes": 79032320,
+            "rss_post_gc_bytes": 79032320,
+            "retained_snapshot_count": 0
+          },
+          {
+            "heap_before_bytes": 7497456,
+            "heap_transient_bytes": 7723032,
+            "heap_post_gc_bytes": 7498768,
+            "heap_transient_growth_bytes": 225576,
+            "heap_post_gc_delta_bytes": 1312,
+            "rss_before_bytes": 79032320,
+            "rss_transient_bytes": 79032320,
+            "rss_post_gc_bytes": 79032320,
+            "retained_snapshot_count": 0
+          },
+          {
+            "heap_before_bytes": 7507904,
+            "heap_transient_bytes": 7732168,
+            "heap_post_gc_bytes": 7507904,
+            "heap_transient_growth_bytes": 224264,
+            "heap_post_gc_delta_bytes": 0,
+            "rss_before_bytes": 79032320,
+            "rss_transient_bytes": 79032320,
+            "rss_post_gc_bytes": 79032320,
+            "retained_snapshot_count": 0
+          }
+        ],
+        "DOM02_2": [
+          {
+            "heap_before_bytes": 6461816,
+            "heap_transient_bytes": 6702616,
+            "heap_post_gc_bytes": 6439680,
+            "heap_transient_growth_bytes": 240800,
+            "heap_post_gc_delta_bytes": -22136,
+            "rss_before_bytes": 79294464,
+            "rss_transient_bytes": 79294464,
+            "rss_post_gc_bytes": 79294464,
+            "retained_snapshot_count": 0
+          },
+          {
+            "heap_before_bytes": 6449864,
+            "heap_transient_bytes": 6674128,
+            "heap_post_gc_bytes": 6449752,
+            "heap_transient_growth_bytes": 224264,
+            "heap_post_gc_delta_bytes": -112,
+            "rss_before_bytes": 79294464,
+            "rss_transient_bytes": 79294464,
+            "rss_post_gc_bytes": 79294464,
+            "retained_snapshot_count": 0
+          },
+          {
+            "heap_before_bytes": 6451488,
+            "heap_transient_bytes": 6675752,
+            "heap_post_gc_bytes": 6451488,
+            "heap_transient_growth_bytes": 224264,
+            "heap_post_gc_delta_bytes": 0,
+            "rss_before_bytes": 79294464,
+            "rss_transient_bytes": 79294464,
+            "rss_post_gc_bytes": 79294464,
+            "retained_snapshot_count": 0
+          },
+          {
+            "heap_before_bytes": 6472024,
+            "heap_transient_bytes": 6697600,
+            "heap_post_gc_bytes": 6473224,
+            "heap_transient_growth_bytes": 225576,
+            "heap_post_gc_delta_bytes": 1200,
+            "rss_before_bytes": 79294464,
+            "rss_transient_bytes": 79294464,
+            "rss_post_gc_bytes": 79294464,
+            "retained_snapshot_count": 0
+          },
+          {
+            "heap_before_bytes": 6482288,
+            "heap_transient_bytes": 6706552,
+            "heap_post_gc_bytes": 6482288,
+            "heap_transient_growth_bytes": 224264,
+            "heap_post_gc_delta_bytes": 0,
+            "rss_before_bytes": 79294464,
+            "rss_transient_bytes": 79294464,
+            "rss_post_gc_bytes": 79294464,
+            "retained_snapshot_count": 0
+          }
+        ]
+      }
+    },
+    {
+      "operation": "crossDocumentOwnership",
+      "count": 1000,
+      "trials": 5,
+      "measurements": {
+        "DOM02_1": [
+          {
+            "heap_before_bytes": 8569872,
+            "heap_transient_bytes": 15115160,
+            "heap_post_gc_bytes": 8549672,
+            "heap_transient_growth_bytes": 6545288,
+            "heap_post_gc_delta_bytes": -20200,
+            "rss_before_bytes": 81866752,
+            "rss_transient_bytes": 84320256,
+            "rss_post_gc_bytes": 84320256,
+            "retained_snapshot_count": 0
+          },
+          {
+            "heap_before_bytes": 8563616,
+            "heap_transient_bytes": 15016296,
+            "heap_post_gc_bytes": 8563616,
+            "heap_transient_growth_bytes": 6452680,
+            "heap_post_gc_delta_bytes": 0,
+            "rss_before_bytes": 85495808,
+            "rss_transient_bytes": 85495808,
+            "rss_post_gc_bytes": 85495808,
+            "retained_snapshot_count": 0
+          },
+          {
+            "heap_before_bytes": 8599216,
+            "heap_transient_bytes": 12461952,
+            "heap_post_gc_bytes": 8599216,
+            "heap_transient_growth_bytes": 3862736,
+            "heap_post_gc_delta_bytes": 0,
+            "rss_before_bytes": 85680128,
+            "rss_transient_bytes": 85680128,
+            "rss_post_gc_bytes": 85680128,
+            "retained_snapshot_count": 0
+          },
+          {
+            "heap_before_bytes": 8599520,
+            "heap_transient_bytes": 12462256,
+            "heap_post_gc_bytes": 8599520,
+            "heap_transient_growth_bytes": 3862736,
+            "heap_post_gc_delta_bytes": 0,
+            "rss_before_bytes": 85680128,
+            "rss_transient_bytes": 85680128,
+            "rss_post_gc_bytes": 85680128,
+            "retained_snapshot_count": 0
+          },
+          {
+            "heap_before_bytes": 8599744,
+            "heap_transient_bytes": 12462480,
+            "heap_post_gc_bytes": 8599744,
+            "heap_transient_growth_bytes": 3862736,
+            "heap_post_gc_delta_bytes": 0,
+            "rss_before_bytes": 85680128,
+            "rss_transient_bytes": 85680128,
+            "rss_post_gc_bytes": 85680128,
+            "retained_snapshot_count": 0
+          }
+        ],
+        "DOM02_2": [
+          {
+            "heap_before_bytes": 7202752,
+            "heap_transient_bytes": 13735368,
+            "heap_post_gc_bytes": 7163160,
+            "heap_transient_growth_bytes": 6532616,
+            "heap_post_gc_delta_bytes": -39592,
+            "rss_before_bytes": 85680128,
+            "rss_transient_bytes": 85680128,
+            "rss_post_gc_bytes": 85680128,
+            "retained_snapshot_count": 0
+          },
+          {
+            "heap_before_bytes": 7175760,
+            "heap_transient_bytes": 11038496,
+            "heap_post_gc_bytes": 7175760,
+            "heap_transient_growth_bytes": 3862736,
+            "heap_post_gc_delta_bytes": 0,
+            "rss_before_bytes": 85942272,
+            "rss_transient_bytes": 85942272,
+            "rss_post_gc_bytes": 85942272,
+            "retained_snapshot_count": 0
+          },
+          {
+            "heap_before_bytes": 7215432,
+            "heap_transient_bytes": 11078168,
+            "heap_post_gc_bytes": 7215432,
+            "heap_transient_growth_bytes": 3862736,
+            "heap_post_gc_delta_bytes": 0,
+            "rss_before_bytes": 86466560,
+            "rss_transient_bytes": 86466560,
+            "rss_post_gc_bytes": 86466560,
+            "retained_snapshot_count": 0
+          },
+          {
+            "heap_before_bytes": 7223808,
+            "heap_transient_bytes": 11086544,
+            "heap_post_gc_bytes": 7223808,
+            "heap_transient_growth_bytes": 3862736,
+            "heap_post_gc_delta_bytes": 0,
+            "rss_before_bytes": 86466560,
+            "rss_transient_bytes": 86466560,
+            "rss_post_gc_bytes": 86466560,
+            "retained_snapshot_count": 0
+          },
+          {
+            "heap_before_bytes": 7224032,
+            "heap_transient_bytes": 11086768,
+            "heap_post_gc_bytes": 7224032,
+            "heap_transient_growth_bytes": 3862736,
+            "heap_post_gc_delta_bytes": 0,
+            "rss_before_bytes": 86466560,
+            "rss_transient_bytes": 86466560,
+            "rss_post_gc_bytes": 86466560,
+            "retained_snapshot_count": 0
+          }
+        ]
+      }
+    },
+    {
+      "operation": "retainedSnapshots",
+      "count": 1000,
+      "trials": 5,
+      "measurements": {
+        "DOM02_1": [
+          {
+            "heap_before_bytes": 7682040,
+            "heap_transient_bytes": 12125848,
+            "heap_post_gc_bytes": 11674848,
+            "heap_transient_growth_bytes": 4443808,
+            "heap_post_gc_delta_bytes": 3992808,
+            "rss_before_bytes": 86466560,
+            "rss_transient_bytes": 86466560,
+            "rss_post_gc_bytes": 86466560,
+            "retained_snapshot_count": 1000
+          },
+          {
+            "heap_before_bytes": 7615224,
+            "heap_transient_bytes": 12055256,
+            "heap_post_gc_bytes": 11680008,
+            "heap_transient_growth_bytes": 4440032,
+            "heap_post_gc_delta_bytes": 4064784,
+            "rss_before_bytes": 86466560,
+            "rss_transient_bytes": 86466560,
+            "rss_post_gc_bytes": 86466560,
+            "retained_snapshot_count": 1000
+          },
+          {
+            "heap_before_bytes": 7625976,
+            "heap_transient_bytes": 12066008,
+            "heap_post_gc_bytes": 11690752,
+            "heap_transient_growth_bytes": 4440032,
+            "heap_post_gc_delta_bytes": 4064776,
+            "rss_before_bytes": 86466560,
+            "rss_transient_bytes": 86466560,
+            "rss_post_gc_bytes": 86466560,
+            "retained_snapshot_count": 1000
+          },
+          {
+            "heap_before_bytes": 7626272,
+            "heap_transient_bytes": 12068616,
+            "heap_post_gc_bytes": 11693360,
+            "heap_transient_growth_bytes": 4442344,
+            "heap_post_gc_delta_bytes": 4067088,
+            "rss_before_bytes": 86466560,
+            "rss_transient_bytes": 86466560,
+            "rss_post_gc_bytes": 86466560,
+            "retained_snapshot_count": 1000
+          },
+          {
+            "heap_before_bytes": 7630472,
+            "heap_transient_bytes": 12071816,
+            "heap_post_gc_bytes": 11696632,
+            "heap_transient_growth_bytes": 4441344,
+            "heap_post_gc_delta_bytes": 4066160,
+            "rss_before_bytes": 86466560,
+            "rss_transient_bytes": 86466560,
+            "rss_post_gc_bytes": 86466560,
+            "retained_snapshot_count": 1000
+          }
+        ],
+        "DOM02_2": [
+          {
+            "heap_before_bytes": 6585016,
+            "heap_transient_bytes": 11028648,
+            "heap_post_gc_bytes": 10616832,
+            "heap_transient_growth_bytes": 4443632,
+            "heap_post_gc_delta_bytes": 4031816,
+            "rss_before_bytes": 86597632,
+            "rss_transient_bytes": 86597632,
+            "rss_post_gc_bytes": 86597632,
+            "retained_snapshot_count": 1000
+          },
+          {
+            "heap_before_bytes": 6557288,
+            "heap_transient_bytes": 10999600,
+            "heap_post_gc_bytes": 10624368,
+            "heap_transient_growth_bytes": 4442312,
+            "heap_post_gc_delta_bytes": 4067080,
+            "rss_before_bytes": 86597632,
+            "rss_transient_bytes": 86597632,
+            "rss_post_gc_bytes": 86597632,
+            "retained_snapshot_count": 1000
+          },
+          {
+            "heap_before_bytes": 6568472,
+            "heap_transient_bytes": 11008504,
+            "heap_post_gc_bytes": 10633224,
+            "heap_transient_growth_bytes": 4440032,
+            "heap_post_gc_delta_bytes": 4064752,
+            "rss_before_bytes": 86597632,
+            "rss_transient_bytes": 86597632,
+            "rss_post_gc_bytes": 86597632,
+            "retained_snapshot_count": 1000
+          },
+          {
+            "heap_before_bytes": 6568808,
+            "heap_transient_bytes": 11010144,
+            "heap_post_gc_bytes": 10633528,
+            "heap_transient_growth_bytes": 4441336,
+            "heap_post_gc_delta_bytes": 4064720,
+            "rss_before_bytes": 86597632,
+            "rss_transient_bytes": 86597632,
+            "rss_post_gc_bytes": 86597632,
+            "retained_snapshot_count": 1000
+          },
+          {
+            "heap_before_bytes": 6570352,
+            "heap_transient_bytes": 11012696,
+            "heap_post_gc_bytes": 10637416,
+            "heap_transient_growth_bytes": 4442344,
+            "heap_post_gc_delta_bytes": 4067064,
+            "rss_before_bytes": 86597632,
+            "rss_transient_bytes": 86597632,
+            "rss_post_gc_bytes": 86597632,
+            "retained_snapshot_count": 1000
+          }
+        ]
+      }
+    }
+  ]
+}

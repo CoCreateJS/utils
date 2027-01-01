@@ -121,7 +121,7 @@ function serializeStack(stack) {
       const name = node.localName === node.localName?.toLowerCase() ? node.localName : node.tagName;
       if (typeof name !== "string" || !ELEMENT_NAME.test(name)) throw new TypeError(`Invalid element name: ${name}`);
       output.push("<", name);
-      const attributes = getInternalAttributes(node);
+      const attributes = getInternalAttributes(node, false);
       for (const [attributeName, rawValue] of attributes) {
         if (!ATTRIBUTE_NAME.test(attributeName)) throw new TypeError(`Invalid attribute name: ${attributeName}`);
         const value = String(rawValue ?? "");

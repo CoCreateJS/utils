@@ -177,8 +177,9 @@ export class HTMLNode {
   getAttribute(name) {
     if (this.nodeType !== NODE_TYPES.ELEMENT || !name) return null;
     const wanted = String(name).toLowerCase();
-    for (const [attributeName, value] of ATTRIBUTE_STORAGE.get(this)) {
-      if (attributeName.toLowerCase() === wanted) return isSourceEncodedAttribute(ATTRIBUTE_STORAGE.get(this), attributeName) ? decodeHtmlReferences(value) : value;
+    const attributes = getElementAttributes(this);
+    for (const [attributeName, value] of attributes) {
+      if (attributeName.toLowerCase() === wanted) return isSourceEncodedAttribute(attributes, attributeName) ? decodeHtmlReferences(value) : value;
     }
     return null;
   }
@@ -189,14 +190,15 @@ export class HTMLNode {
 
   getAttributes() {
     if (this.nodeType !== NODE_TYPES.ELEMENT) return {};
-    return Object.fromEntries(Array.from(ATTRIBUTE_STORAGE.get(this), ([name, value]) => [name,
-      isSourceEncodedAttribute(ATTRIBUTE_STORAGE.get(this), name) ? decodeHtmlReferences(value) : value]));
+    const attributes = getElementAttributes(this);
+    return Object.fromEntries(Array.from(attributes, ([name, value]) => [name,
+      isSourceEncodedAttribute(attributes, name) ? decodeHtmlReferences(value) : value]));
   }
 
   hasAttribute(name) {
     if (this.nodeType !== NODE_TYPES.ELEMENT || !name) return false;
     const wanted = String(name).toLowerCase();
-    for (const attributeName of ATTRIBUTE_STORAGE.get(this).keys()) {
+    for (const attributeName of getElementAttributes(this).keys()) {
       if (attributeName.toLowerCase() === wanted) return true;
     }
     return false;
@@ -205,7 +207,7 @@ export class HTMLNode {
   setAttribute(name, value) {
     if (this.nodeType !== NODE_TYPES.ELEMENT || !name) return;
     const requestedName = String(name);
-    const attributes = ATTRIBUTE_STORAGE.get(this);
+    const attributes = ensureElementAttributes(this);
     const match = [...attributes.keys()].find(attributeName => attributeName.toLowerCase() === requestedName.toLowerCase());
     const attributeName = match || (this[FOREIGN_CONTENT] ? requestedName : requestedName.toLowerCase());
     attributes.set(attributeName, String(value));
@@ -215,6 +217,7 @@ export class HTMLNode {
     if (this.nodeType !== NODE_TYPES.ELEMENT || !name) return;
     const wanted = String(name).toLowerCase();
     const attributes = ATTRIBUTE_STORAGE.get(this);
+    if (!attributes) return;
     for (const attributeName of attributes.keys()) {
       if (attributeName.toLowerCase() === wanted) attributes.delete(attributeName);
     }
@@ -573,6 +576,26 @@ class HTMLAttributes extends Map {
   }
 }
 
+const EMPTY_ATTRIBUTES = Object.freeze({
+  size: 0,
+  *keys() {},
+  *[Symbol.iterator]() {},
+  getAttributeObject() { return null; }
+});
+
+function getElementAttributes(element) {
+  return ATTRIBUTE_STORAGE.get(element) ?? EMPTY_ATTRIBUTES;
+}
+
+function ensureElementAttributes(element) {
+  let attributes = ATTRIBUTE_STORAGE.get(element);
+  if (!attributes) {
+    attributes = new HTMLAttributes();
+    ATTRIBUTE_STORAGE.set(element, attributes);
+  }
+  return attributes;
+}
+
 class HTMLNamedNodeMap {
   constructor(ownerElement) {
     ATTRIBUTE_COLLECTION_OWNERS.set(this, ownerElement);
@@ -587,12 +610,12 @@ class HTMLNamedNodeMap {
     });
   }
 
-  get length() { return ATTRIBUTE_STORAGE.get(ATTRIBUTE_COLLECTION_OWNERS.get(this)).size; }
+  get length() { return getElementAttributes(ATTRIBUTE_COLLECTION_OWNERS.get(this)).size; }
 
   item(index) {
     if (!Number.isInteger(index) || index < 0) return null;
     const ownerElement = ATTRIBUTE_COLLECTION_OWNERS.get(this);
-    const attributes = ATTRIBUTE_STORAGE.get(ownerElement);
+    const attributes = getElementAttributes(ownerElement);
     let current = 0;
     for (const name of attributes.keys()) {
       if (current++ === index) return attributes.getAttributeObject(ownerElement, name);
@@ -603,12 +626,12 @@ class HTMLNamedNodeMap {
   getNamedItem(name) {
     name = String(name);
     const ownerElement = ATTRIBUTE_COLLECTION_OWNERS.get(this);
-    return ATTRIBUTE_STORAGE.get(ownerElement).getAttributeObject(ownerElement, name);
+    return getElementAttributes(ownerElement).getAttributeObject(ownerElement, name);
   }
 
   *[Symbol.iterator]() {
     const ownerElement = ATTRIBUTE_COLLECTION_OWNERS.get(this);
-    const attributes = ATTRIBUTE_STORAGE.get(ownerElement);
+    const attributes = getElementAttributes(ownerElement);
     for (const name of attributes.keys()) {
       yield attributes.getAttributeObject(ownerElement, name);
     }
@@ -617,12 +640,19 @@ class HTMLNamedNodeMap {
   get [Symbol.toStringTag]() { return "NamedNodeMap"; }
 }
 
-export function getInternalAttributes(element) {
-  return ATTRIBUTE_STORAGE.get(element);
+export function getInternalAttributes(element, createIfMissing = true) {
+  if (!(element instanceof HTMLNode) || element.nodeType !== NODE_TYPES.ELEMENT) return ATTRIBUTE_STORAGE.get(element);
+  let attributes = ATTRIBUTE_STORAGE.get(element);
+  if (!attributes && createIfMissing) {
+    attributes = new HTMLAttributes();
+    ATTRIBUTE_STORAGE.set(element, attributes);
+  }
+  return attributes ?? EMPTY_ATTRIBUTES;
 }
 
 function setInternalAttributes(element, attributes) {
-  ATTRIBUTE_STORAGE.set(element, attributes);
+  if (attributes?.size) ATTRIBUTE_STORAGE.set(element, attributes);
+  else ATTRIBUTE_STORAGE.delete(element);
 }
 
 export function isSourceEncodedCharacterData(node) {
@@ -1127,11 +1157,14 @@ function cloneAttribute(attribute, ownerDocument) {
 }
 
 function cloneElement(element, ownerDocument) {
-  const attributes = new HTMLAttributes();
-  const originalAttributes = ATTRIBUTE_STORAGE.get(element);
-  for (const [name, value] of originalAttributes) {
-    if (originalAttributes.isSourceEncoded(name)) attributes[SET_SOURCE_ATTRIBUTE](name, value);
-    else attributes.set(name, value);
+  const originalAttributes = getElementAttributes(element);
+  let attributes = null;
+  if (originalAttributes.size) {
+    attributes = new HTMLAttributes();
+    for (const [name, value] of originalAttributes) {
+      if (originalAttributes.isSourceEncoded(name)) attributes[SET_SOURCE_ATTRIBUTE](name, value);
+      else attributes.set(name, value);
+    }
   }
   const clone = createElementNode({
     nodeName: element.nodeName,
@@ -1261,7 +1294,7 @@ function createElementNode({ nodeName, tagName, localName, namespaceURI, prefix 
   });
   element[FOREIGN_CONTENT] = namespaceURI !== HTML_NAMESPACE;
   element.isSelfClosing = isHTML && HTML_VOID_ELEMENTS.has(String(localName).toLowerCase());
-  setInternalAttributes(element, attributes ?? new HTMLAttributes());
+  setInternalAttributes(element, attributes);
   if (isHTML && localName === "template") initializeTemplateContent(element, ownerDocument);
   return element;
 }
@@ -1340,7 +1373,7 @@ function parseOpenTag(source, start, preserveAttributeCase = false) {
   if (cursor === nameStart) return null;
   const sourceName = source.slice(nameStart, cursor);
   preserveAttributeCase ||= sourceName.toLowerCase() === "svg" || sourceName.toLowerCase() === "math";
-  const attributes = new HTMLAttributes();
+  let attributes = null;
   let selfClosing = false;
 
   while (cursor < source.length) {
@@ -1383,7 +1416,10 @@ function parseOpenTag(source, start, preserveAttributeCase = false) {
     }
     // HTML keeps the first duplicate attribute. Map insertion order retains
     // source order for the unique attributes this parser exposes.
-    if (!attributes.has(name)) attributes[SET_SOURCE_ATTRIBUTE](name, value);
+    if (!attributes?.has(name)) {
+      attributes ??= new HTMLAttributes();
+      attributes[SET_SOURCE_ATTRIBUTE](name, value);
+    }
   }
   return null;
 }
