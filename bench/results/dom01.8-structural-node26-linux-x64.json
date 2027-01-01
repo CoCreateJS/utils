@@ -1,0 +1,642 @@
+{
+  "node": "v26.15.0",
+  "trials": 3,
+  "gc_available": true,
+  "batches": [
+    100,
+    1000,
+    10000
+  ],
+  "results": [
+    {
+      "name": "eager_parse",
+      "count": 1,
+      "trials": 3,
+      "median_ms": 1.051,
+      "us_per_node": 1051,
+      "output_bytes": 36,
+      "memory": {
+        "heap_delta_bytes": 45992,
+        "rss_delta_bytes": 131072,
+        "post_gc_heap_delta_bytes": 17904,
+        "post_gc_rss_delta_bytes": 131072
+      }
+    },
+    {
+      "name": "single_node_insertion",
+      "count": 1,
+      "trials": 3,
+      "median_ms": 0.088,
+      "us_per_node": 88,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 2992,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": 400,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "create_nodes_only",
+      "count": 100,
+      "trials": 3,
+      "median_ms": 2.297,
+      "us_per_node": 22.97,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 446728,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": 0,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "repeated_individual_append",
+      "count": 100,
+      "trials": 3,
+      "median_ms": 8.434,
+      "us_per_node": 84.34,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 1642784,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": -3832,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "batched_append",
+      "count": 100,
+      "trials": 3,
+      "median_ms": 0.276,
+      "us_per_node": 2.76,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 36344,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": 1808,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "same_parent_move",
+      "count": 100,
+      "trials": 3,
+      "median_ms": 0.242,
+      "us_per_node": 2.42,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 30472,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": 0,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "cross_parent_move_batch",
+      "count": 100,
+      "trials": 3,
+      "median_ms": 0.344,
+      "us_per_node": 3.44,
+      "output_bytes": 5,
+      "memory": {
+        "heap_delta_bytes": 52488,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": 0,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "remove_all_batched",
+      "count": 100,
+      "trials": 3,
+      "median_ms": 0.086,
+      "us_per_node": 0.86,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 6384,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": -93840,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "replace_one",
+      "count": 100,
+      "trials": 3,
+      "median_ms": 0.312,
+      "us_per_node": 3.12,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 30488,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": 22560,
+        "post_gc_rss_delta_bytes": 524288
+      }
+    },
+    {
+      "name": "shallow_clone_batch",
+      "count": 100,
+      "trials": 3,
+      "median_ms": 1.327,
+      "us_per_node": 13.27,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 295752,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": 4960,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "deep_clone_attribute_heavy",
+      "count": 100,
+      "trials": 3,
+      "median_ms": 2.222,
+      "us_per_node": 22.22,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 524880,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": 3240,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "cross_document_import_batch",
+      "count": 100,
+      "trials": 3,
+      "median_ms": 2.353,
+      "us_per_node": 23.53,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 526648,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": 38704,
+        "post_gc_rss_delta_bytes": 393216
+      }
+    },
+    {
+      "name": "cross_document_adopt_subtree",
+      "count": 100,
+      "trials": 3,
+      "median_ms": 0.357,
+      "us_per_node": 3.57,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 30496,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": 848,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "final_serialization_attribute_heavy",
+      "count": 100,
+      "trials": 3,
+      "median_ms": 1.251,
+      "us_per_node": 12.51,
+      "output_bytes": 9083,
+      "memory": {
+        "heap_delta_bytes": 243776,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": 792,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "complete_programmatic_document_build",
+      "count": 100,
+      "trials": 3,
+      "median_ms": 2.227,
+      "us_per_node": 22.27,
+      "output_bytes": 9083,
+      "memory": {
+        "heap_delta_bytes": 452472,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": 3904,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "render_like_detached_create_serialize",
+      "count": 100,
+      "trials": 3,
+      "median_ms": 3.745,
+      "us_per_node": 37.45,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 637744,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": 0,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "create_nodes_only",
+      "count": 1000,
+      "trials": 3,
+      "median_ms": 35.194,
+      "us_per_node": 35.194,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 4377608,
+        "rss_delta_bytes": 131072,
+        "post_gc_heap_delta_bytes": 0,
+        "post_gc_rss_delta_bytes": 131072
+      }
+    },
+    {
+      "name": "repeated_individual_append",
+      "count": 1000,
+      "trials": 3,
+      "median_ms": 251.373,
+      "us_per_node": 251.373,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 6954664,
+        "rss_delta_bytes": 290816,
+        "post_gc_heap_delta_bytes": 19560,
+        "post_gc_rss_delta_bytes": 16384
+      }
+    },
+    {
+      "name": "batched_append",
+      "count": 1000,
+      "trials": 3,
+      "median_ms": 1.827,
+      "us_per_node": 1.827,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 279384,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": 18344,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "same_parent_move",
+      "count": 1000,
+      "trials": 3,
+      "median_ms": 1.642,
+      "us_per_node": 1.642,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 236960,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": 96,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "cross_parent_move_batch",
+      "count": 1000,
+      "trials": 3,
+      "median_ms": 3.086,
+      "us_per_node": 3.086,
+      "output_bytes": 6,
+      "memory": {
+        "heap_delta_bytes": 482000,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": 0,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "remove_all_batched",
+      "count": 1000,
+      "trials": 3,
+      "median_ms": 0.36,
+      "us_per_node": 0.36,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 42400,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": -923912,
+        "post_gc_rss_delta_bytes": 393216
+      }
+    },
+    {
+      "name": "replace_one",
+      "count": 1000,
+      "trials": 3,
+      "median_ms": 2.238,
+      "us_per_node": 2.238,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 279384,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": -848,
+        "post_gc_rss_delta_bytes": -307200
+      }
+    },
+    {
+      "name": "shallow_clone_batch",
+      "count": 1000,
+      "trials": 3,
+      "median_ms": 9.909,
+      "us_per_node": 9.909,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 2813456,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": 6768,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "deep_clone_attribute_heavy",
+      "count": 1000,
+      "trials": 3,
+      "median_ms": 15.264,
+      "us_per_node": 15.264,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 5169608,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": 0,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "cross_document_import_batch",
+      "count": 1000,
+      "trials": 3,
+      "median_ms": 16.366,
+      "us_per_node": 16.366,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 4989496,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": -104,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "cross_document_adopt_subtree",
+      "count": 1000,
+      "trials": 3,
+      "median_ms": 1.755,
+      "us_per_node": 1.755,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 288024,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": -392,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "final_serialization_attribute_heavy",
+      "count": 1000,
+      "trials": 3,
+      "median_ms": 25.401,
+      "us_per_node": 25.401,
+      "output_bytes": 93683,
+      "memory": {
+        "heap_delta_bytes": 2433472,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": 7992,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "complete_programmatic_document_build",
+      "count": 1000,
+      "trials": 3,
+      "median_ms": 11.359,
+      "us_per_node": 11.359,
+      "output_bytes": 93683,
+      "memory": {
+        "heap_delta_bytes": 2697168,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": 26320,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "render_like_detached_create_serialize",
+      "count": 1000,
+      "trials": 3,
+      "median_ms": 32.266,
+      "us_per_node": 32.266,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 6286672,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": 11664,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "create_nodes_only",
+      "count": 10000,
+      "trials": 1,
+      "median_ms": 206.804,
+      "us_per_node": 20.68,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 17510864,
+        "rss_delta_bytes": 32931840,
+        "post_gc_heap_delta_bytes": 465832,
+        "post_gc_rss_delta_bytes": 32755712
+      }
+    },
+    {
+      "name": "repeated_individual_append",
+      "count": 10000,
+      "trials": 1,
+      "median_ms": 31347.257,
+      "us_per_node": 3134.726,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 46801024,
+        "rss_delta_bytes": 47894528,
+        "post_gc_heap_delta_bytes": 151272,
+        "post_gc_rss_delta_bytes": 48156672
+      }
+    },
+    {
+      "name": "batched_append",
+      "count": 10000,
+      "trials": 1,
+      "median_ms": 23.751,
+      "us_per_node": 2.375,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 3640640,
+        "rss_delta_bytes": 524288,
+        "post_gc_heap_delta_bytes": 144304,
+        "post_gc_rss_delta_bytes": 524288
+      }
+    },
+    {
+      "name": "same_parent_move",
+      "count": 10000,
+      "trials": 1,
+      "median_ms": 22.514,
+      "us_per_node": 2.251,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 2819800,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": -17520,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "cross_parent_move_batch",
+      "count": 10000,
+      "trials": 1,
+      "median_ms": 43.706,
+      "us_per_node": 4.371,
+      "output_bytes": 7,
+      "memory": {
+        "heap_delta_bytes": 5340896,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": -17016,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "remove_all_batched",
+      "count": 10000,
+      "trials": 1,
+      "median_ms": 1.2,
+      "us_per_node": 0.12,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 402488,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": -9200128,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "replace_one",
+      "count": 10000,
+      "trials": 1,
+      "median_ms": 27.272,
+      "us_per_node": 2.727,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 3244016,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": -19368,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "shallow_clone_batch",
+      "count": 10000,
+      "trials": 1,
+      "median_ms": 125.248,
+      "us_per_node": 12.525,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 27678400,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": 26624,
+        "post_gc_rss_delta_bytes": 1179648
+      }
+    },
+    {
+      "name": "deep_clone_attribute_heavy",
+      "count": 10000,
+      "trials": 1,
+      "median_ms": 270.11,
+      "us_per_node": 27.011,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 15775208,
+        "rss_delta_bytes": 1441792,
+        "post_gc_heap_delta_bytes": -3784,
+        "post_gc_rss_delta_bytes": 1441792
+      }
+    },
+    {
+      "name": "cross_document_import_batch",
+      "count": 10000,
+      "trials": 1,
+      "median_ms": 248.826,
+      "us_per_node": 24.883,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 18604032,
+        "rss_delta_bytes": 131072,
+        "post_gc_heap_delta_bytes": 20096,
+        "post_gc_rss_delta_bytes": 1441792
+      }
+    },
+    {
+      "name": "cross_document_adopt_subtree",
+      "count": 10000,
+      "trials": 1,
+      "median_ms": 22.353,
+      "us_per_node": 2.235,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 2817584,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": 1592,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "final_serialization_attribute_heavy",
+      "count": 10000,
+      "trials": 1,
+      "median_ms": 145.56,
+      "us_per_node": 14.556,
+      "output_bytes": 966683,
+      "memory": {
+        "heap_delta_bytes": 25764880,
+        "rss_delta_bytes": 8519680,
+        "post_gc_heap_delta_bytes": 1051112,
+        "post_gc_rss_delta_bytes": 9437184
+      }
+    },
+    {
+      "name": "complete_programmatic_document_build",
+      "count": 10000,
+      "trials": 1,
+      "median_ms": 149.133,
+      "us_per_node": 14.913,
+      "output_bytes": 966683,
+      "memory": {
+        "heap_delta_bytes": 29049696,
+        "rss_delta_bytes": 3276800,
+        "post_gc_heap_delta_bytes": 1246544,
+        "post_gc_rss_delta_bytes": 3276800
+      }
+    },
+    {
+      "name": "render_like_detached_create_serialize",
+      "count": 10000,
+      "trials": 1,
+      "median_ms": 382.8,
+      "us_per_node": 38.28,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 28701704,
+        "rss_delta_bytes": -8192,
+        "post_gc_heap_delta_bytes": -100368,
+        "post_gc_rss_delta_bytes": 1171456
+      }
+    },
+    {
+      "name": "deep_tree_clone_and_serialization",
+      "count": 3000,
+      "trials": 3,
+      "median_ms": 360.422,
+      "us_per_node": 120.141,
+      "output_bytes": 21004,
+      "memory": {
+        "heap_delta_bytes": 12358672,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": 17504,
+        "post_gc_rss_delta_bytes": 0
+      }
+    }
+  ]
+}
