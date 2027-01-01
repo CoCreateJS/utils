@@ -1,0 +1,337 @@
+{
+  "node": "v26.15.0",
+  "trials": 5,
+  "gc_available": true,
+  "batches": [
+    100,
+    1000,
+    10000
+  ],
+  "results": [
+    {
+      "name": "eager_document_parse",
+      "count": 1,
+      "median_ms": 6.149,
+      "us_per_node": 6149,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 469056,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": 416,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "createElement",
+      "count": 100,
+      "median_ms": 1.021,
+      "us_per_node": 10.21,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 161368,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": -216,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "createTextNode",
+      "count": 100,
+      "median_ms": 0.848,
+      "us_per_node": 8.48,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 27384,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": -216,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "createComment",
+      "count": 100,
+      "median_ms": 0.998,
+      "us_per_node": 9.98,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 24184,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": -216,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "createAttribute",
+      "count": 100,
+      "median_ms": 0.229,
+      "us_per_node": 2.29,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 19384,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": -216,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "createElementNS",
+      "count": 100,
+      "median_ms": 0.966,
+      "us_per_node": 9.66,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 152984,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": 1960,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "detached_subtree_build",
+      "count": 100,
+      "median_ms": 9.275,
+      "us_per_node": 92.75,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 1238472,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": -272,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "serialize_created_nodes",
+      "count": 100,
+      "median_ms": 0.491,
+      "us_per_node": 4.91,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 126088,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": 800,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "render_like_creation_serialization",
+      "count": 100,
+      "median_ms": 3.752,
+      "us_per_node": 37.52,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 497584,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": 0,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "createElement",
+      "count": 1000,
+      "median_ms": 7.368,
+      "us_per_node": 7.368,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 1600120,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": 152,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "createTextNode",
+      "count": 1000,
+      "median_ms": 4.432,
+      "us_per_node": 4.432,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 279384,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": 152,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "createComment",
+      "count": 1000,
+      "median_ms": 4.125,
+      "us_per_node": 4.125,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 240184,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": 152,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "createAttribute",
+      "count": 1000,
+      "median_ms": 0.569,
+      "us_per_node": 0.569,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 192184,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": -216,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "createElementNS",
+      "count": 1000,
+      "median_ms": 8.057,
+      "us_per_node": 8.057,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 1474984,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": 152,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "detached_subtree_build",
+      "count": 1000,
+      "median_ms": 59.663,
+      "us_per_node": 59.663,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 12008472,
+        "rss_delta_bytes": 327680,
+        "post_gc_heap_delta_bytes": 21032,
+        "post_gc_rss_delta_bytes": 368640
+      }
+    },
+    {
+      "name": "serialize_created_nodes",
+      "count": 1000,
+      "median_ms": 5.475,
+      "us_per_node": 5.475,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 1247992,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": 8032,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "render_like_creation_serialization",
+      "count": 1000,
+      "median_ms": 43.636,
+      "us_per_node": 43.636,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 4820736,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": 25440,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "createElement",
+      "count": 10000,
+      "median_ms": 56.689,
+      "us_per_node": 5.669,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 13608016,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": -216,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "createTextNode",
+      "count": 10000,
+      "median_ms": 168.608,
+      "us_per_node": 16.861,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 2239560,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": -216,
+        "post_gc_rss_delta_bytes": 131072
+      }
+    },
+    {
+      "name": "createComment",
+      "count": 10000,
+      "median_ms": 165.124,
+      "us_per_node": 16.512,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 1912064,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": -216,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "createAttribute",
+      "count": 10000,
+      "median_ms": 5.439,
+      "us_per_node": 0.544,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 1784584,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": -992,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "createElementNS",
+      "count": 10000,
+      "median_ms": 43.786,
+      "us_per_node": 4.379,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 12973288,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": -216,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "detached_subtree_build",
+      "count": 10000,
+      "median_ms": 478.246,
+      "us_per_node": 47.825,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 29269376,
+        "rss_delta_bytes": 393216,
+        "post_gc_heap_delta_bytes": 27024,
+        "post_gc_rss_delta_bytes": 393216
+      }
+    },
+    {
+      "name": "serialize_created_nodes",
+      "count": 10000,
+      "median_ms": 41.62,
+      "us_per_node": 4.162,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 11995584,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": 80000,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "render_like_creation_serialization",
+      "count": 10000,
+      "median_ms": 2433.069,
+      "us_per_node": 243.307,
+      "output_bytes": null,
+      "memory": {
+        "heap_delta_bytes": 13789128,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": 101880,
+        "post_gc_rss_delta_bytes": 0
+      }
+    }
+  ]
+}

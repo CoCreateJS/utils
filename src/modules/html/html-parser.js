@@ -24,6 +24,11 @@ const SEAL_NODE = Symbol("seal node");
 const FOREIGN_CONTENT = Symbol("foreign content");
 const SET_SOURCE_ATTRIBUTE = Symbol("set source attribute");
 const EMPTY_CHILDREN = Object.freeze([]);
+const HTML_NAMESPACE = "http://www.w3.org/1999/xhtml";
+const SVG_NAMESPACE = "http://www.w3.org/2000/svg";
+const MATHML_NAMESPACE = "http://www.w3.org/1998/Math/MathML";
+const XML_NAMESPACE = "http://www.w3.org/XML/1998/namespace";
+const XMLNS_NAMESPACE = "http://www.w3.org/2000/xmlns/";
 const SOURCE_ENCODED_CHARACTER_DATA = new WeakSet();
 const CHARACTER_DATA_STORAGE = new WeakMap();
 const ATTRIBUTE_STORAGE = new WeakMap();
@@ -44,9 +49,10 @@ export class HTMLNode {
   #nextElementSibling = null;
   #sealed = true;
 
-  constructor(nodeType, nodeName, sourceStart, sourceEnd) {
+  constructor(nodeType, nodeName, sourceStart, sourceEnd, ownerDocument = null) {
     this.#nodeType = nodeType;
     this.#nodeName = nodeName;
+    this.#ownerDocument = ownerDocument;
     if (nodeType === NODE_TYPES.DOCUMENT || nodeType === NODE_TYPES.ELEMENT) {
       this.#childNodes = [];
       this.#children = [];
@@ -61,6 +67,8 @@ export class HTMLNode {
   get parentNode() { return this.#parentNode; }
   get parentElement() { return this.#parentNode?.nodeType === NODE_TYPES.ELEMENT ? this.#parentNode : null; }
   get ownerDocument() { return this.nodeType === NODE_TYPES.DOCUMENT ? null : this.#ownerDocument; }
+  get namespaceURI() { return this.nodeType === NODE_TYPES.ELEMENT ? this._namespaceURI ?? null : null; }
+  get prefix() { return this.nodeType === NODE_TYPES.ELEMENT ? this._prefix ?? null : null; }
   get childNodes() { return this.#sealed ? this.#childNodes : Object.freeze(this.#childNodes.slice()); }
   get children() { return this.#sealed ? this.#children : Object.freeze(this.#children.slice()); }
   get firstChild() { return this.#childNodes[0] ?? null; }
@@ -117,14 +125,14 @@ export class HTMLNode {
   getInnerHTML() { return this.nodeType === NODE_TYPES.ELEMENT ? serializeChildren(this) : ""; }
   setInnerHTML(html) {
     if (this.nodeType !== NODE_TYPES.ELEMENT || this.isSelfClosing) return;
-    const fragment = parseHTML(String(html), { contextTagName: this.localName, contextIsForeign: this[FOREIGN_CONTENT] });
+    const fragment = parseHTML(String(html), { contextTagName: this.localName, contextNamespaceURI: this.namespaceURI });
     replaceChildren(this, fragment.childNodes);
   }
   getOuterHTML() { return this.nodeType === NODE_TYPES.ELEMENT ? serializeHTML(this) : ""; }
   setOuterHTML(html) {
     if (this.nodeType !== NODE_TYPES.ELEMENT || !this.parentNode) return;
     const parent = this.parentNode;
-    const fragment = parseHTML(String(html), { contextTagName: parent.localName, contextIsForeign: parent[FOREIGN_CONTENT] });
+    const fragment = parseHTML(String(html), { contextTagName: parent.localName, contextNamespaceURI: parent.namespaceURI });
     validateOuterReplacement(this, fragment.childNodes);
     replaceNode(this, fragment.childNodes);
   }
@@ -265,8 +273,8 @@ export class HTMLNode {
 }
 
 class HTMLCharacterData extends HTMLNode {
-  constructor(nodeType, nodeName, sourceStart, sourceEnd, data) {
-    super(nodeType, nodeName, sourceStart, sourceEnd);
+  constructor(nodeType, nodeName, sourceStart, sourceEnd, data, ownerDocument = null) {
+    super(nodeType, nodeName, sourceStart, sourceEnd, ownerDocument);
     CHARACTER_DATA_STORAGE.set(this, String(data));
     SOURCE_ENCODED_CHARACTER_DATA.add(this);
   }
@@ -289,14 +297,18 @@ class HTMLAttr {
   #name;
   #detachedValue;
 
-  constructor(ownerElement, name) {
+  constructor(ownerElement, name, ownerDocument = ownerElement?.ownerDocument ?? null) {
     this.#ownerElement = ownerElement;
-    this.#ownerDocument = ownerElement.ownerDocument;
+    this.#ownerDocument = ownerDocument;
     this.#name = name;
+    this.#detachedValue = "";
   }
 
   get name() { return this.#name; }
   get nodeName() { return this.#name; }
+  get localName() { return this.#name; }
+  get prefix() { return null; }
+  get namespaceURI() { return null; }
   get value() {
     if (!this.#ownerElement) return this.#detachedValue;
     const attributes = ATTRIBUTE_STORAGE.get(this.#ownerElement);
@@ -310,6 +322,8 @@ class HTMLAttr {
   }
   get nodeValue() { return this.value; }
   set nodeValue(value) { this.value = value; }
+  get textContent() { return this.value; }
+  set textContent(value) { this.value = value; }
   get nodeType() { return 2; }
   get ownerElement() { return this.#ownerElement; }
   get ownerDocument() { return this.#ownerElement?.ownerDocument ?? this.#ownerDocument; }
@@ -482,6 +496,49 @@ class HTMLDocument extends HTMLNode {
 
   get documentElement() { return this.firstElementChild; }
 
+  createElement(tagName) {
+    if (arguments.length === 0) throw new TypeError("Failed to execute 'createElement': 1 argument required");
+    const name = String(tagName);
+    if (!isXMLName(name)) throw domError("InvalidCharacterError", `Invalid element name: ${name}`);
+    const localName = name.toLowerCase();
+    return createElementNode({
+      nodeName: localName.toUpperCase(), tagName: localName.toUpperCase(), localName,
+      namespaceURI: HTML_NAMESPACE, ownerDocument: this, isHTML: true
+    });
+  }
+
+  createElementNS(namespaceURI, qualifiedName) {
+    if (arguments.length < 2) throw new TypeError("Failed to execute 'createElementNS': 2 arguments required");
+    const namespaceValue = namespaceURI == null ? null : String(namespaceURI);
+    const namespace = namespaceValue === "" ? null : namespaceValue;
+    const name = String(qualifiedName);
+    const parsed = parseQualifiedName(name);
+    if (!parsed) throw domError("InvalidCharacterError", `Invalid qualified name: ${name}`);
+    validateNamespace(namespace, parsed.prefix, name);
+    return createElementNode({
+      nodeName: name, tagName: name, localName: parsed.localName,
+      prefix: parsed.prefix, namespaceURI: namespace, ownerDocument: this,
+      isHTML: namespace === HTML_NAMESPACE
+    });
+  }
+
+  createTextNode(data) {
+    if (arguments.length === 0) throw new TypeError("Failed to execute 'createTextNode': 1 argument required");
+    return makeText(String(data), -1, -1, false, false, this);
+  }
+
+  createComment(data) {
+    if (arguments.length === 0) throw new TypeError("Failed to execute 'createComment': 1 argument required");
+    return makeText(String(data), -1, -1, true, false, this);
+  }
+
+  createAttribute(name) {
+    if (arguments.length === 0) throw new TypeError("Failed to execute 'createAttribute': 1 argument required");
+    const requestedName = String(name);
+    if (!isXMLName(requestedName)) throw domError("InvalidCharacterError", `Invalid attribute name: ${requestedName}`);
+    return new HTMLAttr(null, requestedName.toLowerCase(), this);
+  }
+
   get head() {
     const root = this.documentElement;
     return root?.localName === "html" ? root.children.find(node => node.localName === "head") ?? null : null;
@@ -499,11 +556,55 @@ function append(parent, child) {
   return child;
 }
 
-function makeText(value, start, end, comment = false, sourceEncoded = true) {
+function makeText(value, start, end, comment = false, sourceEncoded = true, ownerDocument = null) {
   const node = new HTMLCharacterData(comment ? NODE_TYPES.COMMENT : NODE_TYPES.TEXT,
-    comment ? "#comment" : "#text", start, end, value);
+    comment ? "#comment" : "#text", start, end, value, ownerDocument);
   if (!sourceEncoded) SOURCE_ENCODED_CHARACTER_DATA.delete(node);
   return node;
+}
+
+function createElementNode({ nodeName, tagName, localName, namespaceURI, prefix = null, ownerDocument, isHTML = false, attributes = null }) {
+  const element = new HTMLNode(NODE_TYPES.ELEMENT, nodeName, -1, -1, ownerDocument);
+  Object.defineProperties(element, {
+    tagName: { value: tagName, enumerable: true },
+    localName: { value: localName, enumerable: true },
+    _namespaceURI: { value: namespaceURI, enumerable: false },
+    _prefix: { value: prefix, enumerable: false }
+  });
+  element[FOREIGN_CONTENT] = namespaceURI !== HTML_NAMESPACE;
+  element.isSelfClosing = isHTML && HTML_VOID_ELEMENTS.has(String(localName).toLowerCase());
+  setInternalAttributes(element, attributes ?? new HTMLAttributes());
+  if (element.isSelfClosing) element[SEAL_NODE]();
+  return element;
+}
+
+function domError(name, message) {
+  if (typeof DOMException === "function") return new DOMException(message, name);
+  const error = new Error(message);
+  error.name = name;
+  return error;
+}
+
+const XML_NAME = /^[\p{L}_:][\p{L}\p{N}_.:\-\u00b7\u0300-\u036f\u203f-\u2040]*$/u;
+function isXMLName(name) { return XML_NAME.test(name); }
+
+function parseQualifiedName(name) {
+  if (!isXMLName(name)) return null;
+  const firstColon = name.indexOf(":");
+  if (firstColon === -1) return { prefix: null, localName: name };
+  if (firstColon === 0 || firstColon === name.length - 1 || name.indexOf(":", firstColon + 1) !== -1) return null;
+  return { prefix: name.slice(0, firstColon), localName: name.slice(firstColon + 1) };
+}
+
+function validateNamespace(namespace, prefix, qualifiedName) {
+  if (prefix && namespace === null) throw domError("NamespaceError", `A prefix requires a namespace: ${qualifiedName}`);
+  if (prefix === "xml" && namespace !== XML_NAMESPACE) throw domError("NamespaceError", `The xml prefix requires ${XML_NAMESPACE}`);
+  if ((prefix === "xmlns" || qualifiedName === "xmlns") && namespace !== XMLNS_NAMESPACE) {
+    throw domError("NamespaceError", `The xmlns name requires ${XMLNS_NAMESPACE}`);
+  }
+  if (namespace === XMLNS_NAMESPACE && prefix !== "xmlns" && qualifiedName !== "xmlns") {
+    throw domError("NamespaceError", `The ${XMLNS_NAMESPACE} namespace requires an xmlns name`);
+  }
 }
 
 export function getRawCharacterData(node) { return CHARACTER_DATA_STORAGE.get(node); }
@@ -734,20 +835,25 @@ export function parseHTML(input = "", options = {}) {
       }
     }
 
-    const parentIsForeign = parent.nodeType === NODE_TYPES.ELEMENT ? parent[FOREIGN_CONTENT] === true : Boolean(options.contextIsForeign);
+    const parentNamespace = parent.nodeType === NODE_TYPES.ELEMENT
+      ? parent.namespaceURI : options.contextNamespaceURI === undefined ? HTML_NAMESPACE : options.contextNamespaceURI;
+    const parentIsForeign = parentNamespace !== HTML_NAMESPACE;
     const opening = parseOpenTag(source, cursor, parentIsForeign);
     if (opening) {
       const rawName = opening.sourceName;
       const localName = rawName.toLowerCase();
-      const inForeignContent = parent.nodeType === NODE_TYPES.ELEMENT ? parent[FOREIGN_CONTENT] === true : Boolean(options.contextIsForeign);
+      const namespaceURI = parentNamespace === HTML_NAMESPACE
+        ? localName === "svg" ? SVG_NAMESPACE : localName === "math" ? MATHML_NAMESPACE : HTML_NAMESPACE
+        : parentNamespace;
+      const inForeignContent = parentIsForeign;
       const nodeName = inForeignContent ? rawName : localName.toUpperCase();
-      const element = new HTMLNode(NODE_TYPES.ELEMENT, nodeName, cursor, opening.end);
-      element.tagName = inForeignContent ? rawName : localName.toUpperCase();
-      element.localName = inForeignContent ? rawName : localName;
-      setInternalAttributes(element, opening.attributes);
-      Object.defineProperty(element, "tagName", { writable: false, configurable: false });
-      Object.defineProperty(element, "localName", { writable: false, configurable: false });
-      element[FOREIGN_CONTENT] = Boolean(inForeignContent || localName === "svg" || localName === "math");
+      const tagName = inForeignContent ? rawName : localName.toUpperCase();
+      const parsedLocalName = inForeignContent ? rawName : localName;
+      const element = createElementNode({
+        nodeName, tagName, localName: parsedLocalName, namespaceURI,
+        ownerDocument: parent.nodeType === NODE_TYPES.DOCUMENT ? parent : null,
+        isHTML: namespaceURI === HTML_NAMESPACE, attributes: opening.attributes
+      });
       append(parent, element);
       cursor = opening.end;
       element.isSelfClosing = Boolean(opening.selfClosing || selfClosingElements.has(localName));

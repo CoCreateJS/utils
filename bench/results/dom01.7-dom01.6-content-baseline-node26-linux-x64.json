@@ -1,0 +1,118 @@
+{
+  "node": "v26.15.0",
+  "width": 100,
+  "depth": 100,
+  "attributes_per_element": 4,
+  "trials": 5,
+  "gc_available": true,
+  "results": [
+    {
+      "name": "eager_construction",
+      "median_ms": 6.285,
+      "memory": {
+        "heap_delta_bytes": 523120,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": 40,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "innerHTML_read",
+      "median_ms": 2.618,
+      "result_bytes": 15128,
+      "memory": {
+        "heap_delta_bytes": 569968,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": 24,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "innerHTML_assignment",
+      "median_ms": 12.175,
+      "result_bytes": 14413,
+      "memory": {
+        "heap_delta_bytes": 987016,
+        "rss_delta_bytes": 393216,
+        "post_gc_heap_delta_bytes": 255464,
+        "post_gc_rss_delta_bytes": 393216
+      }
+    },
+    {
+      "name": "outerHTML_read",
+      "median_ms": 1.75,
+      "result_bytes": 15147,
+      "memory": {
+        "heap_delta_bytes": 570024,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": -40,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "outerHTML_assignment",
+      "median_ms": 0.314,
+      "memory": {
+        "heap_delta_bytes": 13480,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": 25936,
+        "post_gc_rss_delta_bytes": -905216
+      }
+    },
+    {
+      "name": "textContent_read_deep",
+      "median_ms": 0.48,
+      "result_bytes": 11,
+      "memory": {
+        "heap_delta_bytes": 10032,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": 5088,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "textContent_assignment",
+      "median_ms": 0.137,
+      "result_bytes": 19,
+      "memory": {
+        "heap_delta_bytes": 2416,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": -608,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "repeated_content_reads_100",
+      "median_ms": 100.284,
+      "result_bytes": 7,
+      "memory": {
+        "heap_delta_bytes": 5028080,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": 1896,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "complete_serialization",
+      "median_ms": 2.418,
+      "result_bytes": 15147,
+      "memory": {
+        "heap_delta_bytes": 570104,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": 64,
+        "post_gc_rss_delta_bytes": 0
+      }
+    },
+    {
+      "name": "render_like_read_write",
+      "median_ms": 15.056,
+      "result_bytes": 15147,
+      "memory": {
+        "heap_delta_bytes": 2297816,
+        "rss_delta_bytes": 0,
+        "post_gc_heap_delta_bytes": -23848,
+        "post_gc_rss_delta_bytes": 0
+      }
+    }
+  ]
+}
