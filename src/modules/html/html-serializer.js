@@ -79,8 +79,12 @@ function serializeDoctype(node) {
   return `${output}>`;
 }
 
-function appendChildren(stack, children) {
-  for (let index = children.length - 1; index >= 0; index--) stack.push(children[index]);
+function appendNodes(stack, nodes) {
+  for (let index = nodes.length - 1; index >= 0; index--) stack.push(nodes[index]);
+}
+
+function appendChildren(stack, parent) {
+  for (let child = parent.lastChild; child; child = child.previousSibling) stack.push(child);
 }
 
 /** Serialize one persistent node without recursion or reparsing source HTML. */
@@ -90,10 +94,13 @@ export function serializeHTML(node) {
 
 /** Serialize an iterable of top-level persistent nodes in source order. */
 export function serializeNodes(nodes) {
-  const roots = Array.from(nodes);
   const stack = [];
+  appendNodes(stack, Array.from(nodes));
+  return serializeStack(stack);
+}
+
+function serializeStack(stack) {
   const output = [];
-  appendChildren(stack, roots);
 
   while (stack.length) {
     const node = stack.pop();
@@ -105,9 +112,9 @@ export function serializeNodes(nodes) {
     if (!node || typeof node.nodeType !== "number") throw new TypeError("serializeNodes expects DOM01 node objects");
 
     if (node.nodeType === NODE_TYPES.DOCUMENT) {
-      appendChildren(stack, node.childNodes);
+      appendChildren(stack, node);
     } else if (node.nodeType === NODE_TYPES.DOCUMENT_FRAGMENT) {
-      appendChildren(stack, node.childNodes);
+      appendChildren(stack, node);
     } else if (node.nodeType === NODE_TYPES.DOCUMENT_TYPE) {
       output.push(serializeDoctype(node));
     } else if (node.nodeType === NODE_TYPES.ELEMENT) {
@@ -127,7 +134,7 @@ export function serializeNodes(nodes) {
       if (!node.isSelfClosing && !htmlVoid) {
         stack.push(`${CLOSE_TAG_MARKER}</${name}>`);
         const templateContent = getTemplateContent(node);
-        appendChildren(stack, templateContent ? templateContent.childNodes : node.childNodes);
+        appendChildren(stack, templateContent ?? node);
       }
     } else if (node.nodeType === NODE_TYPES.TEXT) {
       const parentName = node.parentNode?.localName?.toLowerCase() || "";
@@ -148,6 +155,8 @@ export function serializeNodes(nodes) {
 /** Serialize only an element's existing child nodes. */
 export function serializeChildren(element) {
   if (!element || element.nodeType !== NODE_TYPES.ELEMENT) throw new TypeError("serializeChildren expects an element node");
-  const templateContent = getTemplateContent(element);
-  return serializeNodes(templateContent ? templateContent.childNodes : element.childNodes);
+  const parent = getTemplateContent(element) ?? element;
+  const stack = [];
+  appendChildren(stack, parent);
+  return serializeStack(stack);
 }

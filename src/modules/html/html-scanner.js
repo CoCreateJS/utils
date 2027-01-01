@@ -30,7 +30,8 @@ export class HTMLScanner {
     void selfClosingElements;
 
     const result = [];
-    const pending = [...this.document.childNodes].reverse();
+    const pending = [];
+    for (let child = this.document.lastChild; child; child = child.previousSibling) pending.push(child);
     while (pending.length) {
       const node = pending.pop();
       if (node.nodeType !== NODE_TYPES.ELEMENT) continue;
@@ -39,8 +40,11 @@ export class HTMLScanner {
           (!requiredAttributes.length || requiredAttributes.some(attribute => node.hasAttribute(attribute)))) {
         result.push(node);
       }
-      const children = [...node.childNodes, ...(node.content?.childNodes ?? [])];
-      for (let index = children.length - 1; index >= 0; index--) pending.push(children[index]);
+      const content = node.content;
+      if (content) {
+        for (let child = content.lastChild; child; child = child.previousSibling) pending.push(child);
+      }
+      for (let child = node.lastChild; child; child = child.previousSibling) pending.push(child);
     }
     return result;
   }
