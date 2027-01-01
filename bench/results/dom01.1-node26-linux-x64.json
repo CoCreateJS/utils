@@ -1,0 +1,495 @@
+{
+  "environment": {
+    "node": "v26.15.0",
+    "platform": "linux",
+    "arch": "x64",
+    "cpu_model": "AMD EPYC 7571",
+    "logical_cpus": 2,
+    "explicit_gc": false
+  },
+  "results": [
+    {
+      "profile": "realistic",
+      "requested_elements": 100,
+      "shape": {
+        "elementCount": 103,
+        "nodeCount": 155,
+        "attributeCount": 245,
+        "maxDepth": 5,
+        "bytes": 6186,
+        "source_characters": 6186,
+        "fixture_counter_elements": 103
+      },
+      "parser_time": {
+        "median_ms": 1.112,
+        "min_ms": 0.822,
+        "max_ms": 1.709,
+        "p95_ms": 1.709,
+        "trials": 5,
+        "warmups": 1
+      },
+      "first_measured_heap_delta_bytes": 160480,
+      "first_measured_rss_delta_bytes": 131072
+    },
+    {
+      "profile": "realistic",
+      "requested_elements": 1000,
+      "shape": {
+        "elementCount": 1003,
+        "nodeCount": 1505,
+        "attributeCount": 2495,
+        "maxDepth": 5,
+        "bytes": 62577,
+        "source_characters": 62577,
+        "fixture_counter_elements": 1003
+      },
+      "parser_time": {
+        "median_ms": 6.475,
+        "min_ms": 5.44,
+        "max_ms": 7.637,
+        "p95_ms": 7.637,
+        "trials": 5,
+        "warmups": 1
+      },
+      "first_measured_heap_delta_bytes": 184912,
+      "first_measured_rss_delta_bytes": 393216
+    },
+    {
+      "profile": "realistic",
+      "requested_elements": 10000,
+      "shape": {
+        "elementCount": 10003,
+        "nodeCount": 15005,
+        "attributeCount": 24995,
+        "maxDepth": 5,
+        "bytes": 631041,
+        "source_characters": 631041,
+        "fixture_counter_elements": 10003
+      },
+      "parser_time": {
+        "median_ms": 52.834,
+        "min_ms": 42.739,
+        "max_ms": 64.406,
+        "p95_ms": 64.406,
+        "trials": 5,
+        "warmups": 1
+      },
+      "first_measured_heap_delta_bytes": 12717200,
+      "first_measured_rss_delta_bytes": 1060864
+    },
+    {
+      "profile": "realistic",
+      "requested_elements": 50000,
+      "shape": {
+        "elementCount": 50003,
+        "nodeCount": 75005,
+        "attributeCount": 124995,
+        "maxDepth": 5,
+        "bytes": 3174736,
+        "source_characters": 3174736,
+        "fixture_counter_elements": 50003
+      },
+      "parser_time": {
+        "median_ms": 364.919,
+        "min_ms": 321.245,
+        "max_ms": 393.397,
+        "p95_ms": 393.397,
+        "trials": 5,
+        "warmups": 1
+      },
+      "first_measured_heap_delta_bytes": 35497920,
+      "first_measured_rss_delta_bytes": 34209792
+    },
+    {
+      "profile": "wide",
+      "requested_elements": 100,
+      "shape": {
+        "elementCount": 103,
+        "nodeCount": 155,
+        "attributeCount": 196,
+        "maxDepth": 5,
+        "bytes": 5043,
+        "source_characters": 5043,
+        "fixture_counter_elements": 103
+      },
+      "parser_time": {
+        "median_ms": 0.474,
+        "min_ms": 0.339,
+        "max_ms": 0.513,
+        "p95_ms": 0.513,
+        "trials": 5,
+        "warmups": 1
+      },
+      "first_measured_heap_delta_bytes": 120784,
+      "first_measured_rss_delta_bytes": 0
+    },
+    {
+      "profile": "wide",
+      "requested_elements": 1000,
+      "shape": {
+        "elementCount": 1003,
+        "nodeCount": 1505,
+        "attributeCount": 1996,
+        "maxDepth": 5,
+        "bytes": 50994,
+        "source_characters": 50994,
+        "fixture_counter_elements": 1003
+      },
+      "parser_time": {
+        "median_ms": 3.329,
+        "min_ms": 3.306,
+        "max_ms": 3.643,
+        "p95_ms": 3.643,
+        "trials": 5,
+        "warmups": 1
+      },
+      "first_measured_heap_delta_bytes": 1174488,
+      "first_measured_rss_delta_bytes": 0
+    },
+    {
+      "profile": "wide",
+      "requested_elements": 10000,
+      "shape": {
+        "elementCount": 10003,
+        "nodeCount": 15005,
+        "attributeCount": 19996,
+        "maxDepth": 5,
+        "bytes": 515058,
+        "source_characters": 515058,
+        "fixture_counter_elements": 10003
+      },
+      "parser_time": {
+        "median_ms": 41,
+        "min_ms": 35.709,
+        "max_ms": 47.948,
+        "p95_ms": 47.948,
+        "trials": 5,
+        "warmups": 1
+      },
+      "first_measured_heap_delta_bytes": 11762744,
+      "first_measured_rss_delta_bytes": 524288
+    },
+    {
+      "profile": "wide",
+      "requested_elements": 50000,
+      "shape": {
+        "elementCount": 50003,
+        "nodeCount": 75005,
+        "attributeCount": 99996,
+        "maxDepth": 5,
+        "bytes": 2594753,
+        "source_characters": 2594753,
+        "fixture_counter_elements": 50003
+      },
+      "parser_time": {
+        "median_ms": 259.235,
+        "min_ms": 244.693,
+        "max_ms": 312.775,
+        "p95_ms": 312.775,
+        "trials": 5,
+        "warmups": 1
+      },
+      "first_measured_heap_delta_bytes": 32729072,
+      "first_measured_rss_delta_bytes": 2621440
+    },
+    {
+      "profile": "deep",
+      "requested_elements": 100,
+      "shape": {
+        "elementCount": 100,
+        "nodeCount": 102,
+        "attributeCount": 99,
+        "maxDepth": 100,
+        "bytes": 3581,
+        "source_characters": 3581,
+        "fixture_counter_elements": 100
+      },
+      "parser_time": {
+        "median_ms": 0.321,
+        "min_ms": 0.273,
+        "max_ms": 0.955,
+        "p95_ms": 0.955,
+        "trials": 5,
+        "warmups": 1
+      },
+      "first_measured_heap_delta_bytes": 98584,
+      "first_measured_rss_delta_bytes": 0
+    },
+    {
+      "profile": "deep",
+      "requested_elements": 1000,
+      "shape": {
+        "elementCount": 1000,
+        "nodeCount": 1002,
+        "attributeCount": 999,
+        "maxDepth": 1000,
+        "bytes": 35981,
+        "source_characters": 35981,
+        "fixture_counter_elements": 1000
+      },
+      "parser_time": {
+        "median_ms": 2.762,
+        "min_ms": 2.751,
+        "max_ms": 24.949,
+        "p95_ms": 24.949,
+        "trials": 5,
+        "warmups": 1
+      },
+      "first_measured_heap_delta_bytes": 966608,
+      "first_measured_rss_delta_bytes": 0
+    },
+    {
+      "profile": "deep",
+      "requested_elements": 10000,
+      "shape": {
+        "elementCount": 10000,
+        "nodeCount": 10002,
+        "attributeCount": 9999,
+        "maxDepth": 10000,
+        "bytes": 359981,
+        "source_characters": 359981,
+        "fixture_counter_elements": 10000
+      },
+      "parser_time": {
+        "median_ms": 29.428,
+        "min_ms": 26.891,
+        "max_ms": 38.922,
+        "p95_ms": 38.922,
+        "trials": 5,
+        "warmups": 1
+      },
+      "first_measured_heap_delta_bytes": 9649616,
+      "first_measured_rss_delta_bytes": 0
+    },
+    {
+      "profile": "deep",
+      "requested_elements": 50000,
+      "shape": {
+        "elementCount": 50000,
+        "nodeCount": 50002,
+        "attributeCount": 49999,
+        "maxDepth": 50000,
+        "bytes": 1799981,
+        "source_characters": 1799981,
+        "fixture_counter_elements": 50000
+      },
+      "parser_time": {
+        "median_ms": 239.76,
+        "min_ms": 201.205,
+        "max_ms": 352.283,
+        "p95_ms": 352.283,
+        "trials": 5,
+        "warmups": 1
+      },
+      "first_measured_heap_delta_bytes": 33621648,
+      "first_measured_rss_delta_bytes": 24772608
+    },
+    {
+      "profile": "attribute-heavy",
+      "requested_elements": 100,
+      "shape": {
+        "elementCount": 103,
+        "nodeCount": 155,
+        "attributeCount": 637,
+        "maxDepth": 5,
+        "bytes": 12036,
+        "source_characters": 12036,
+        "fixture_counter_elements": 103
+      },
+      "parser_time": {
+        "median_ms": 0.968,
+        "min_ms": 0.95,
+        "max_ms": 0.984,
+        "p95_ms": 0.984,
+        "trials": 5,
+        "warmups": 1
+      },
+      "first_measured_heap_delta_bytes": 196600,
+      "first_measured_rss_delta_bytes": 0
+    },
+    {
+      "profile": "attribute-heavy",
+      "requested_elements": 1000,
+      "shape": {
+        "elementCount": 1003,
+        "nodeCount": 1505,
+        "attributeCount": 6487,
+        "maxDepth": 5,
+        "bytes": 122193,
+        "source_characters": 122193,
+        "fixture_counter_elements": 1003
+      },
+      "parser_time": {
+        "median_ms": 9.466,
+        "min_ms": 7.167,
+        "max_ms": 9.63,
+        "p95_ms": 9.63,
+        "trials": 5,
+        "warmups": 1
+      },
+      "first_measured_heap_delta_bytes": 1944136,
+      "first_measured_rss_delta_bytes": 0
+    },
+    {
+      "profile": "attribute-heavy",
+      "requested_elements": 10000,
+      "shape": {
+        "elementCount": 10003,
+        "nodeCount": 15005,
+        "attributeCount": 64987,
+        "maxDepth": 5,
+        "bytes": 1228452,
+        "source_characters": 1228452,
+        "fixture_counter_elements": 10003
+      },
+      "parser_time": {
+        "median_ms": 122.819,
+        "min_ms": 95.551,
+        "max_ms": 298.959,
+        "p95_ms": 298.959,
+        "trials": 5,
+        "warmups": 1
+      },
+      "first_measured_heap_delta_bytes": 19503088,
+      "first_measured_rss_delta_bytes": 1310720
+    },
+    {
+      "profile": "attribute-heavy",
+      "requested_elements": 50000,
+      "shape": {
+        "elementCount": 50003,
+        "nodeCount": 75005,
+        "attributeCount": 324987,
+        "maxDepth": 5,
+        "bytes": 6162235,
+        "source_characters": 6162235,
+        "fixture_counter_elements": 50003
+      },
+      "parser_time": {
+        "median_ms": 518.366,
+        "min_ms": 471.124,
+        "max_ms": 551.608,
+        "p95_ms": 551.608,
+        "trials": 5,
+        "warmups": 1
+      },
+      "first_measured_heap_delta_bytes": 54915616,
+      "first_measured_rss_delta_bytes": 6422528
+    },
+    {
+      "profile": "text-raw",
+      "requested_elements": 100,
+      "shape": {
+        "elementCount": 201,
+        "nodeCount": 351,
+        "attributeCount": 196,
+        "maxDepth": 6,
+        "bytes": 39102,
+        "source_characters": 34202,
+        "fixture_counter_elements": 299
+      },
+      "parser_time": {
+        "median_ms": 0.644,
+        "min_ms": 0.628,
+        "max_ms": 0.673,
+        "p95_ms": 0.673,
+        "trials": 5,
+        "warmups": 1
+      },
+      "first_measured_heap_delta_bytes": 360232,
+      "first_measured_rss_delta_bytes": 0
+    },
+    {
+      "profile": "text-raw",
+      "requested_elements": 1000,
+      "shape": {
+        "elementCount": 2001,
+        "nodeCount": 3501,
+        "attributeCount": 1996,
+        "maxDepth": 6,
+        "bytes": 397803,
+        "source_characters": 347903,
+        "fixture_counter_elements": 2999
+      },
+      "parser_time": {
+        "median_ms": 8.002,
+        "min_ms": 6.728,
+        "max_ms": 21.32,
+        "p95_ms": 21.32,
+        "trials": 5,
+        "warmups": 1
+      },
+      "first_measured_heap_delta_bytes": 3805672,
+      "first_measured_rss_delta_bytes": 1310720
+    },
+    {
+      "profile": "text-raw",
+      "requested_elements": 10000,
+      "shape": {
+        "elementCount": 20001,
+        "nodeCount": 35001,
+        "attributeCount": 19996,
+        "maxDepth": 6,
+        "bytes": 3989367,
+        "source_characters": 3489467,
+        "fixture_counter_elements": 29999
+      },
+      "parser_time": {
+        "median_ms": 96.733,
+        "min_ms": 86.702,
+        "max_ms": 126.669,
+        "p95_ms": 126.669,
+        "trials": 5,
+        "warmups": 1
+      },
+      "first_measured_heap_delta_bytes": 22328424,
+      "first_measured_rss_delta_bytes": 0
+    },
+    {
+      "profile": "text-raw",
+      "requested_elements": 50000,
+      "shape": {
+        "elementCount": 100001,
+        "nodeCount": 175001,
+        "attributeCount": 99996,
+        "maxDepth": 6,
+        "bytes": 19969062,
+        "source_characters": 17469162,
+        "fixture_counter_elements": 149999
+      },
+      "parser_time": {
+        "median_ms": 591.67,
+        "min_ms": 577.021,
+        "max_ms": 798.958,
+        "p95_ms": 798.958,
+        "trials": 5,
+        "warmups": 1
+      },
+      "first_measured_heap_delta_bytes": -248899568,
+      "first_measured_rss_delta_bytes": -127512576
+    },
+    {
+      "profile": "comprehensive-fixture",
+      "requested_elements": null,
+      "shape": {
+        "elementCount": 83,
+        "nodeCount": 177,
+        "attributeCount": 105,
+        "maxDepth": 9,
+        "bytes": 3786,
+        "source_characters": 3778,
+        "fixture_counter_elements": 88
+      },
+      "parser_time": {
+        "median_ms": 0.798,
+        "min_ms": 0.711,
+        "max_ms": 2.707,
+        "p95_ms": 2.707,
+        "trials": 5,
+        "warmups": 1
+      },
+      "first_measured_heap_delta_bytes": 110360,
+      "first_measured_rss_delta_bytes": 0
+    }
+  ]
+}
