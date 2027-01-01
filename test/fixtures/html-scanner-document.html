@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" data-app='demo'>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <base href="/demo/">
+    <title>Scanner fixture — café &amp; tea</title>
+    <link rel="stylesheet" href="assets/site.css">
+    <style>main > section { color: #123; } .sample::before { content: "<tag>"; }</style>
+    <script src="assets/boot.js" defer></script>
+    <script>const example = "<div class='script-markup'>not DOM</div>";</script>
+  </head>
+  <body class="page demo" data-mode=preview>
+    <!-- <fake id="comment-markup">comment content stays literal</fake> -->
+    <header id="top" class="site-header sticky" aria-label="Site header">
+      <nav aria-label='Primary navigation' onload-query="main > .content[]">
+        <a href="/" class="brand">CoCreate &amp; friends</a>
+        <ul><li><a href="/one">One</a></li><li><a href="/two">Two</a></li></ul>
+      </nav>
+    </header>
+    <main id="content" class="content" data-key="items" data-expression="a > b &amp;&amp; c < d">
+      <section id="intro" class="sample card" aria-live="polite" data-empty="">
+        Plain text, Unicode: λ, 雪, 🚀, and mixed <strong>bold</strong> content.
+        <article id="story" array="demo-items" object="article" key="title" value="Hello" render-query="[data-item]">
+          <h1>Nested story</h1><p>Entities: &lt;safe&gt; &quot;quoted&quot; &#x1F680;</p>
+          <div class="same"><div class="same"><div class="same">Deep repeated tags</div></div></div>
+          <ol><li>First</li><li>Second</li></ol><ul><li>Alpha</li><li>Beta</li></ul>
+        </article>
+      </section>
+      <section id="media" class='sample media' state-id="gallery" state-key="selected" state-value="one">
+        <picture><source srcset="assets/hero.webp" type="image/webp"><img src="assets/hero.jpg" alt="A local placeholder" loading="lazy"></picture>
+        <audio controls preload="none"><source src="assets/demo.ogg" type="audio/ogg"></audio>
+        <video controls poster="assets/poster.jpg"><source src="assets/demo.mp4"><track kind="captions" src="assets/captions.vtt" srclang="en"></video>
+        <iframe title="Embedded placeholder" src="about:blank"></iframe>
+        <svg viewBox="0 0 10 10" aria-hidden="true"><svg x="1"><circle cx="2" cy="2" r="1"></circle></svg></svg>
+        <canvas width="10" height="10">Fallback canvas text</canvas>
+      </section>
+      <section id="forms" class="sample form-area">
+        <form action="/submit" method="post" data-form="profile">
+          <fieldset><legend>Profile</legend>
+            <label for="name">Name</label><input id="name" name="name" type="text" required>
+            <input name="enabled" type="checkbox" checked disabled>
+            <input name="hidden" type="hidden" value='a "special" value'>
+            <textarea name="notes">literal <b>markup-like</b> text</textarea>
+            <label for="choice">Choice</label><select id="choice" name="choice"><optgroup label="Group"><option value="one" selected>One</option><option value="two">Two</option></optgroup></select>
+            <button type="submit" aria-label="Save">Save</button>
+          </fieldset>
+        </form>
+      </section>
+      <section id="table" class="sample data-table">
+        <table><thead><tr><th scope="col">Name</th><th scope="col">Value</th></tr></thead>
+          <tbody><tr><td>A</td><td>1</td></tr><tr><td>B</td><td>2</td></tr></tbody>
+        </table>
+      </section>
+      <aside id="related" data-role="aside">Related content</aside>
+      <template id="outer-template"><div class="template-shell"><template><span>Nested template</span></template></div></template>
+    </main>
+    <footer id="footer" class="site-footer"><p>Footer content.</p></footer>
+  </body>
+</html>
