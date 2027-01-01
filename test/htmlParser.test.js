@@ -115,8 +115,8 @@ test("text and comment data updates retain node identity and relationships", () 
   const text = paragraph.childNodes[0];
   const comment = paragraph.childNodes[1];
   assert.equal(text.nodeName, "#text");
-  assert.equal(text.nodeValue, "old &amp; value");
-  assert.equal(text.length, 15);
+  assert.equal(text.nodeValue, "old & value");
+  assert.equal(text.length, 11);
   assert.equal(comment.nodeName, "#comment");
   assert.equal(comment.nodeValue, " old note ");
   assert.equal(comment.length, 10);
@@ -147,7 +147,7 @@ test("preserves text boundaries, whitespace, Unicode, and encoded entities", () 
   assert.deepEqual(document.childNodes.map(node => [node.nodeType, node.data ?? node.tagName]), [
     [NODE_TYPES.TEXT, "  λ "], [NODE_TYPES.ELEMENT, "B"], [NODE_TYPES.TEXT, " 雪 🚀  "]
   ]);
-  assert.equal(document.childNodes[1].childNodes[0].data, "bold &amp; bright");
+  assert.equal(document.childNodes[1].childNodes[0].data, "bold & bright");
   assert.equal(document.source, source);
 });
 

@@ -1,5 +1,5 @@
-import { HTMLNode, NODE_TYPES, parseHTML, replaceChildren, replaceNode } from "./html-parser.js";
-import { serializeChildren, serializeHTML } from "./html-serializer.js";
+import { NODE_TYPES, parseHTML } from "./html-parser.js";
+import { serializeHTML } from "./html-serializer.js";
 
 export const DEFAULT_SELF_CLOSING_ELEMENTS = new Set([
   "AREA", "BASE", "BR", "COL", "EMBED", "HR", "IMG", "INPUT",
@@ -9,39 +9,6 @@ export const DEFAULT_SELF_CLOSING_ELEMENTS = new Set([
 function normalizeNames(values) {
   return Array.from(values || [], value => String(value).toLowerCase());
 }
-
-function installScannerMethods() {
-  if (HTMLNode.prototype.getInnerHTML) return;
-  Object.defineProperties(HTMLNode.prototype, {
-    getInnerHTML: {
-      value() {
-        if (this.nodeType !== NODE_TYPES.ELEMENT) return "";
-        return serializeChildren(this);
-      }
-    },
-    setInnerHTML: {
-      value(html) {
-        if (this.nodeType !== NODE_TYPES.ELEMENT || this.isSelfClosing) return;
-        const fragment = parseHTML(String(html));
-        replaceChildren(this, fragment.childNodes);
-      }
-    },
-    getOuterHTML: {
-      value() {
-        return this.nodeType === NODE_TYPES.ELEMENT ? serializeHTML(this) : "";
-      }
-    },
-    replaceWith: {
-      value(html) {
-        if (this.nodeType !== NODE_TYPES.ELEMENT) return;
-        const fragment = parseHTML(String(html));
-        replaceNode(this, fragment.childNodes);
-      }
-    }
-  });
-}
-
-installScannerMethods();
 
 /** Eager HTML scanner backed by one persistent parsed document. */
 export class HTMLScanner {

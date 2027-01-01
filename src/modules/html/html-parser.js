@@ -1,3 +1,6 @@
+import { serializeChildren, serializeHTML } from "./html-serializer.js";
+import { decodeHtmlReferences } from "./entities.js";
+
 /** Lightweight persistent nodes produced by the eager HTML parser. */
 export const NODE_TYPES = Object.freeze({
   ELEMENT: 1,
@@ -22,6 +25,7 @@ const FOREIGN_CONTENT = Symbol("foreign content");
 const SET_SOURCE_ATTRIBUTE = Symbol("set source attribute");
 const EMPTY_CHILDREN = Object.freeze([]);
 const SOURCE_ENCODED_CHARACTER_DATA = new WeakSet();
+const CHARACTER_DATA_STORAGE = new WeakMap();
 const ATTRIBUTE_STORAGE = new WeakMap();
 const ATTRIBUTE_COLLECTIONS = new WeakMap();
 const ATTRIBUTE_COLLECTION_OWNERS = new WeakMap();
@@ -85,13 +89,58 @@ export class HTMLNode {
     if (this.nodeType === NODE_TYPES.TEXT || this.nodeType === NODE_TYPES.COMMENT) this.data = value == null ? "" : String(value);
   }
 
+  get innerHTML() { return this.nodeType === NODE_TYPES.ELEMENT ? this.getInnerHTML() : undefined; }
+  set innerHTML(value) { this.setInnerHTML(value); }
+  get outerHTML() { return this.nodeType === NODE_TYPES.ELEMENT ? this.getOuterHTML() : undefined; }
+  set outerHTML(value) { this.setOuterHTML(value); }
+  get textContent() {
+    if (this.nodeType === NODE_TYPES.DOCUMENT || this.nodeType === NODE_TYPES.DOCUMENT_TYPE) return null;
+    if (this.nodeType === NODE_TYPES.TEXT || this.nodeType === NODE_TYPES.COMMENT) return this.data;
+    let result = "";
+    const pending = [...this.childNodes].reverse();
+    while (pending.length) {
+      const node = pending.pop();
+      if (node.nodeType === NODE_TYPES.TEXT) result += node.data;
+      else if (node.nodeType === NODE_TYPES.ELEMENT) {
+        for (let i = node.childNodes.length - 1; i >= 0; i--) pending.push(node.childNodes[i]);
+      }
+    }
+    return result;
+  }
+  set textContent(value) {
+    if (this.nodeType === NODE_TYPES.TEXT || this.nodeType === NODE_TYPES.COMMENT) { this.data = value == null ? "" : String(value); return; }
+    if (this.nodeType !== NODE_TYPES.ELEMENT) return;
+    const text = value == null ? "" : String(value);
+    replaceChildren(this, text ? [makeText(text, -1, -1, false, false)] : []);
+  }
+
+  getInnerHTML() { return this.nodeType === NODE_TYPES.ELEMENT ? serializeChildren(this) : ""; }
+  setInnerHTML(html) {
+    if (this.nodeType !== NODE_TYPES.ELEMENT || this.isSelfClosing) return;
+    const fragment = parseHTML(String(html), { contextTagName: this.localName, contextIsForeign: this[FOREIGN_CONTENT] });
+    replaceChildren(this, fragment.childNodes);
+  }
+  getOuterHTML() { return this.nodeType === NODE_TYPES.ELEMENT ? serializeHTML(this) : ""; }
+  setOuterHTML(html) {
+    if (this.nodeType !== NODE_TYPES.ELEMENT || !this.parentNode) return;
+    const parent = this.parentNode;
+    const fragment = parseHTML(String(html), { contextTagName: parent.localName, contextIsForeign: parent[FOREIGN_CONTENT] });
+    validateOuterReplacement(this, fragment.childNodes);
+    replaceNode(this, fragment.childNodes);
+  }
+  replaceWith(html) {
+    if (this.nodeType !== NODE_TYPES.ELEMENT) return;
+    const fragment = parseHTML(String(html));
+    replaceNode(this, fragment.childNodes);
+  }
+
   hasChildNodes() { return this.#childNodes.length > 0; }
 
   getAttribute(name) {
     if (this.nodeType !== NODE_TYPES.ELEMENT || !name) return null;
     const wanted = String(name).toLowerCase();
     for (const [attributeName, value] of ATTRIBUTE_STORAGE.get(this)) {
-      if (attributeName.toLowerCase() === wanted) return value;
+      if (attributeName.toLowerCase() === wanted) return isSourceEncodedAttribute(ATTRIBUTE_STORAGE.get(this), attributeName) ? decodeHtmlReferences(value) : value;
     }
     return null;
   }
@@ -102,7 +151,8 @@ export class HTMLNode {
 
   getAttributes() {
     if (this.nodeType !== NODE_TYPES.ELEMENT) return {};
-    return Object.fromEntries(ATTRIBUTE_STORAGE.get(this));
+    return Object.fromEntries(Array.from(ATTRIBUTE_STORAGE.get(this), ([name, value]) => [name,
+      isSourceEncodedAttribute(ATTRIBUTE_STORAGE.get(this), name) ? decodeHtmlReferences(value) : value]));
   }
 
   hasAttribute(name) {
@@ -215,20 +265,22 @@ export class HTMLNode {
 }
 
 class HTMLCharacterData extends HTMLNode {
-  #data;
-
   constructor(nodeType, nodeName, sourceStart, sourceEnd, data) {
     super(nodeType, nodeName, sourceStart, sourceEnd);
-    this.#data = String(data);
+    CHARACTER_DATA_STORAGE.set(this, String(data));
     SOURCE_ENCODED_CHARACTER_DATA.add(this);
   }
 
-  get data() { return this.#data; }
+  get data() {
+    const raw = CHARACTER_DATA_STORAGE.get(this);
+    return this.nodeType === NODE_TYPES.TEXT && !RAW_TEXT_ELEMENTS.has(this.parentNode?.localName?.toLowerCase()) && SOURCE_ENCODED_CHARACTER_DATA.has(this)
+      ? decodeHtmlReferences(raw) : raw;
+  }
   set data(value) {
-    this.#data = value == null ? "" : String(value);
+    CHARACTER_DATA_STORAGE.set(this, value == null ? "" : String(value));
     SOURCE_ENCODED_CHARACTER_DATA.delete(this);
   }
-  get length() { return this.#data.length; }
+  get length() { return this.data.length; }
 }
 
 class HTMLAttr {
@@ -246,9 +298,10 @@ class HTMLAttr {
   get name() { return this.#name; }
   get nodeName() { return this.#name; }
   get value() {
-    return this.#ownerElement
-      ? ATTRIBUTE_STORAGE.get(this.#ownerElement).get(this.#name)
-      : this.#detachedValue;
+    if (!this.#ownerElement) return this.#detachedValue;
+    const attributes = ATTRIBUTE_STORAGE.get(this.#ownerElement);
+    const value = attributes.get(this.#name);
+    return attributes.isSourceEncoded(this.#name) ? decodeHtmlReferences(value) : value;
   }
   set value(value) {
     const stringValue = String(value);
@@ -278,9 +331,10 @@ class HTMLAttributes extends Map {
   }
 
   delete(name) {
-    this.#sourceEncoded.delete(name);
     if (!super.has(name)) return false;
-    const value = super.get(name);
+    const sourceEncoded = this.isSourceEncoded(name);
+    this.#sourceEncoded.delete(name);
+    const value = sourceEncoded ? decodeHtmlReferences(super.get(name)) : super.get(name);
     const attribute = this.#attributeObjects?.get(name);
     if (attribute) {
       attribute.detach(value);
@@ -291,7 +345,7 @@ class HTMLAttributes extends Map {
 
   clear() {
     if (this.#attributeObjects) {
-      for (const [name, attribute] of this.#attributeObjects) attribute.detach(super.get(name));
+      for (const [name, attribute] of this.#attributeObjects) attribute.detach(this.isSourceEncoded(name) ? decodeHtmlReferences(super.get(name)) : super.get(name));
       this.#attributeObjects.clear();
     }
     this.#sourceEncoded.clear();
@@ -445,9 +499,34 @@ function append(parent, child) {
   return child;
 }
 
-function makeText(value, start, end, comment = false) {
-  return new HTMLCharacterData(comment ? NODE_TYPES.COMMENT : NODE_TYPES.TEXT,
+function makeText(value, start, end, comment = false, sourceEncoded = true) {
+  const node = new HTMLCharacterData(comment ? NODE_TYPES.COMMENT : NODE_TYPES.TEXT,
     comment ? "#comment" : "#text", start, end, value);
+  if (!sourceEncoded) SOURCE_ENCODED_CHARACTER_DATA.delete(node);
+  return node;
+}
+
+export function getRawCharacterData(node) { return CHARACTER_DATA_STORAGE.get(node); }
+
+function validateOuterReplacement(node, replacements) {
+  const parent = node.parentNode;
+  if (parent.nodeType !== NODE_TYPES.DOCUMENT) {
+    if (replacements.some(item => item.nodeType === NODE_TYPES.DOCUMENT_TYPE)) throw hierarchyError();
+    return;
+  }
+  const next = [...parent.childNodes];
+  next.splice(next.indexOf(node), 1, ...replacements);
+  const elements = next.filter(item => item.nodeType === NODE_TYPES.ELEMENT);
+  const doctypes = next.filter(item => item.nodeType === NODE_TYPES.DOCUMENT_TYPE);
+  if (elements.length > 1 || doctypes.length > 1 || next.some(item => item.nodeType === NODE_TYPES.TEXT) ||
+      (doctypes.length && elements.length && next.indexOf(doctypes[0]) > next.indexOf(elements[0]))) throw hierarchyError();
+}
+
+function hierarchyError() {
+  if (typeof DOMException === "function") return new DOMException("The operation would yield an incorrect document tree", "HierarchyRequestError");
+  const error = new Error("The operation would yield an incorrect document tree");
+  error.name = "HierarchyRequestError";
+  return error;
 }
 
 function findTagEnd(source, cursor) {
@@ -571,6 +650,13 @@ export function parseHTML(input = "", options = {}) {
     for (const name of options.selfClosingElements) selfClosingElements.add(String(name).toLowerCase());
   }
   const document = new HTMLDocument(source);
+  if (options.contextTagName && (RAW_TEXT_ELEMENTS.has(String(options.contextTagName).toLowerCase()) || RCDATA_ELEMENTS.has(String(options.contextTagName).toLowerCase()))) {
+    const contextName = String(options.contextTagName).toLowerCase();
+    const text = makeText(source, 0, source.length, false, RCDATA_ELEMENTS.has(contextName));
+    append(document, text);
+    document[SEAL_NODE]();
+    return document;
+  }
   const stack = [document];
   let cursor = 0;
   let lowerSource = null;
@@ -648,12 +734,12 @@ export function parseHTML(input = "", options = {}) {
       }
     }
 
-    const parentIsForeign = parent.nodeType === NODE_TYPES.ELEMENT && parent[FOREIGN_CONTENT] === true;
+    const parentIsForeign = parent.nodeType === NODE_TYPES.ELEMENT ? parent[FOREIGN_CONTENT] === true : Boolean(options.contextIsForeign);
     const opening = parseOpenTag(source, cursor, parentIsForeign);
     if (opening) {
       const rawName = opening.sourceName;
       const localName = rawName.toLowerCase();
-      const inForeignContent = parent.nodeType === NODE_TYPES.ELEMENT && parent[FOREIGN_CONTENT] === true;
+      const inForeignContent = parent.nodeType === NODE_TYPES.ELEMENT ? parent[FOREIGN_CONTENT] === true : Boolean(options.contextIsForeign);
       const nodeName = inForeignContent ? rawName : localName.toUpperCase();
       const element = new HTMLNode(NODE_TYPES.ELEMENT, nodeName, cursor, opening.end);
       element.tagName = inForeignContent ? rawName : localName.toUpperCase();

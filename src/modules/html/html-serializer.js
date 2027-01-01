@@ -1,4 +1,5 @@
-import { HTML_VOID_ELEMENTS, NODE_TYPES, getInternalAttributes, isSourceEncodedAttribute, isSourceEncodedCharacterData } from "./html-parser.js";
+import { HTML_VOID_ELEMENTS, NODE_TYPES, getInternalAttributes, getRawCharacterData, isSourceEncodedAttribute, isSourceEncodedCharacterData } from "./html-parser.js";
+import { isKnownHtmlReference } from "./entities.js";
 
 const RAW_TEXT_ELEMENTS = new Set(["script", "style"]);
 const RCDATA_ELEMENTS = new Set(["textarea", "title"]);
@@ -31,7 +32,7 @@ function escapeContext(value, sourceEncoded, allowLessThan, quote = "") {
     const character = value[index];
     if (character === "&") {
       const entityEnd = sourceEncoded ? entityReferenceEnd(value, index) : -1;
-      if (entityEnd !== -1) {
+      if (entityEnd !== -1 && isKnownHtmlReference(value.slice(index, entityEnd))) {
         index = entityEnd - 1;
         continue;
       }
@@ -128,8 +129,9 @@ export function serializeNodes(nodes) {
     } else if (node.nodeType === NODE_TYPES.TEXT) {
       const parentName = node.parentNode?.localName?.toLowerCase() || "";
       const sourceEncoded = isSourceEncodedCharacterData(node);
-      if (RAW_TEXT_ELEMENTS.has(parentName)) output.push(node.data);
-      else output.push(escapeContext(node.data, sourceEncoded, RCDATA_ELEMENTS.has(parentName) && sourceEncoded));
+      const value = sourceEncoded ? getRawCharacterData(node) : node.data;
+      if (RAW_TEXT_ELEMENTS.has(parentName)) output.push(value);
+      else output.push(escapeContext(value, sourceEncoded, RCDATA_ELEMENTS.has(parentName) && sourceEncoded));
     } else if (node.nodeType === NODE_TYPES.COMMENT) {
       output.push("<!--", node.data, "-->");
     } else {

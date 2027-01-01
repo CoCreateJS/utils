@@ -80,13 +80,18 @@ test("empty and live collections preserve attribute order and HTML/foreign casin
   assert.equal(serializeHTML(svg), '<svg viewBox="0 0 1 1" preserveAspectRatio="xMidYMid" dataFoo="kept"></svg>');
 });
 
-test("keeps source entity spelling while public Attr writes become literal values", () => {
+test("exposes decoded logical Attr values while serialization preserves source spelling", () => {
   const element = parseHTML('<p title="&amp;">source &amp;</p>').documentElement;
   const attribute = element.attributes.getNamedItem("title");
-  assert.equal(attribute.value, "&amp;");
+  assert.equal(attribute.value, "&");
+  assert.equal(element.getAttribute("title"), "&");
+  assert.equal(element.getAttributes().title, "&");
   assert.equal(serializeHTML(element), '<p title="&amp;">source &amp;</p>');
   attribute.value = "&amp;";
   assert.equal(serializeHTML(element), '<p title="&amp;amp;">source &amp;</p>');
+  element.removeAttribute("title");
+  assert.equal(attribute.ownerElement, null);
+  assert.equal(attribute.value, "&amp;");
 });
 
 test("shared value utilities consume persistent elements through the native attribute surface", async () => {
