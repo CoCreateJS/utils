@@ -93,9 +93,9 @@ test("preserves raw-text and parsed RCDATA while escaping updated RCDATA", () =>
 });
 
 test("serializes templates, SVG, MathML, void elements, and CoCreate attributes", () => {
-  const document = parseHTML('<template array="items" object="" key="record" render-query="#template"><svg viewBox="0 0 2 2"><linearGradient id="g"></linearGradient><circle></circle></svg><math><mi>x</mi></math><img src="/a.png" alt="A"></template>');
+  const document = parseHTML('<template array="items" object="" key="record" render-query="#template"><svg viewBox="0 0 2 2" preserveAspectRatio="xMidYMid meet"><linearGradient id="g"></linearGradient><circle></circle></svg><math><mi>x</mi></math><img src="/a.png" alt="A"></template>');
   const output = serializeHTML(document);
-  assert.equal(output, '<template array="items" object="" key="record" render-query="#template"><svg viewbox="0 0 2 2"><linearGradient id="g"></linearGradient><circle></circle></svg><math><mi>x</mi></math><img src="/a.png" alt="A"></template>');
+  assert.equal(output, '<template array="items" object="" key="record" render-query="#template"><svg viewBox="0 0 2 2" preserveAspectRatio="xMidYMid meet"><linearGradient id="g"></linearGradient><circle></circle></svg><math><mi>x</mi></math><img src="/a.png" alt="A"></template>');
   assert.equal(output.includes("</img>"), false);
   assert.equal(structure(parseHTML(output)).length, structure(document).length);
 });

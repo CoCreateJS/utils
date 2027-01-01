@@ -118,8 +118,9 @@ export function serializeNodes(nodes) {
         output.push(" ", attributeName, "=", quote,
           escapeContext(value, isSourceEncodedAttribute(node.attributes, attributeName), true, quote), quote);
       }
-      output.push(">");
-      if (!HTML_VOID_ELEMENTS.has(name.toLowerCase())) {
+      const htmlVoid = HTML_VOID_ELEMENTS.has(name.toLowerCase());
+      output.push(node.isSelfClosing && !htmlVoid ? "/>" : ">");
+      if (!node.isSelfClosing && !htmlVoid) {
         stack.push(`${CLOSE_TAG_MARKER}</${name}>`);
         appendChildren(stack, node.childNodes);
       }

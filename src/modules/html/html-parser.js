@@ -16,6 +16,7 @@ const RAW_TEXT_ELEMENTS = new Set(["script", "style"]);
 const RCDATA_ELEMENTS = new Set(["textarea", "title"]);
 const HTML_SPACE = /[\t\n\f\r ]/;
 const ATTACH_CHILD = Symbol("attach child");
+const REPLACE_CHILDREN = Symbol("replace children");
 const SEAL_NODE = Symbol("seal node");
 const FOREIGN_CONTENT = Symbol("foreign content");
 const SET_SOURCE_ATTRIBUTE = Symbol("set source attribute");
@@ -74,6 +75,45 @@ export class HTMLNode {
 
   hasChildNodes() { return this.#childNodes.length > 0; }
 
+  getAttribute(name) {
+    if (this.nodeType !== NODE_TYPES.ELEMENT || !name) return null;
+    const wanted = String(name).toLowerCase();
+    for (const [attributeName, value] of this.attributes) {
+      if (attributeName.toLowerCase() === wanted) return value;
+    }
+    return null;
+  }
+
+  getAttributes() {
+    if (this.nodeType !== NODE_TYPES.ELEMENT) return {};
+    return Object.fromEntries(this.attributes);
+  }
+
+  hasAttribute(name) {
+    if (this.nodeType !== NODE_TYPES.ELEMENT || !name) return false;
+    const wanted = String(name).toLowerCase();
+    for (const attributeName of this.attributes.keys()) {
+      if (attributeName.toLowerCase() === wanted) return true;
+    }
+    return false;
+  }
+
+  setAttribute(name, value) {
+    if (this.nodeType !== NODE_TYPES.ELEMENT || !name) return;
+    const requestedName = String(name);
+    const match = [...this.attributes.keys()].find(attributeName => attributeName.toLowerCase() === requestedName.toLowerCase());
+    const attributeName = match || (this[FOREIGN_CONTENT] ? requestedName : requestedName.toLowerCase());
+    this.attributes.set(attributeName, String(value));
+  }
+
+  removeAttribute(name) {
+    if (this.nodeType !== NODE_TYPES.ELEMENT || !name) return;
+    const wanted = String(name).toLowerCase();
+    for (const attributeName of this.attributes.keys()) {
+      if (attributeName.toLowerCase() === wanted) this.attributes.delete(attributeName);
+    }
+  }
+
   getRootNode(_options = undefined) {
     let root = this;
     while (root.#parentNode) root = root.#parentNode;
@@ -93,6 +133,60 @@ export class HTMLNode {
       if (previousElement) previousElement.#nextElementSibling = child;
       this.#children.push(child);
     }
+  }
+
+  [REPLACE_CHILDREN](children) {
+    if (this.nodeType !== NODE_TYPES.DOCUMENT && this.nodeType !== NODE_TYPES.ELEMENT) {
+      throw new TypeError("Only documents and elements can contain children");
+    }
+    const nextChildren = Array.from(children);
+    const uniqueChildren = new Set(nextChildren);
+    if (uniqueChildren.size !== nextChildren.length) throw new TypeError("A node cannot appear more than once in a child list");
+    for (const child of nextChildren) {
+      if (!(child instanceof HTMLNode) || child.nodeType === NODE_TYPES.DOCUMENT || child === this) {
+        throw new TypeError("Child lists can contain only non-document nodes");
+      }
+      for (let ancestor = this; ancestor; ancestor = ancestor.#parentNode) {
+        if (ancestor === child) throw new TypeError("A node cannot contain itself or an ancestor");
+      }
+    }
+
+    for (const child of this.#childNodes) {
+      if (!uniqueChildren.has(child)) {
+        child.#parentNode = null;
+        child.#previousSibling = null;
+        child.#nextSibling = null;
+        child.#previousElementSibling = null;
+        child.#nextElementSibling = null;
+      }
+    }
+
+    const nextElements = [];
+    const ownerDocument = this.nodeType === NODE_TYPES.DOCUMENT ? this : this.#ownerDocument;
+    let previousElement = null;
+    for (let index = 0; index < nextChildren.length; index++) {
+      const child = nextChildren[index];
+      child.#parentNode = this;
+      child.#previousSibling = nextChildren[index - 1] ?? null;
+      child.#nextSibling = nextChildren[index + 1] ?? null;
+      child.#previousElementSibling = null;
+      child.#nextElementSibling = null;
+      if (child.nodeType === NODE_TYPES.ELEMENT) {
+        child.#previousElementSibling = previousElement;
+        if (previousElement) previousElement.#nextElementSibling = child;
+        previousElement = child;
+        nextElements.push(child);
+      }
+      const pending = [child];
+      while (pending.length) {
+        const current = pending.pop();
+        current.#ownerDocument = ownerDocument;
+        for (const descendant of current.#childNodes) pending.push(descendant);
+      }
+    }
+    this.#childNodes = Object.freeze(nextChildren);
+    this.#children = Object.freeze(nextElements);
+    this.#sealed = true;
   }
 
   [SEAL_NODE]() {
@@ -153,6 +247,36 @@ export function isSourceEncodedAttribute(attributes, name) {
   return attributes instanceof HTMLAttributes && attributes.isSourceEncoded(name);
 }
 
+/** Internal structural primitive shared by HTMLScanner content mutations. */
+export function replaceChildren(parent, children) {
+  if (!(parent instanceof HTMLNode)) throw new TypeError("replaceChildren expects a persistent document or element");
+  const nextChildren = Array.from(children);
+  if (new Set(nextChildren).size !== nextChildren.length) throw new TypeError("A node cannot appear more than once in a child list");
+  for (const child of nextChildren) {
+    if (!(child instanceof HTMLNode)) throw new TypeError("replaceChildren expects persistent nodes");
+    const previousParent = child.parentNode;
+    if (previousParent && previousParent !== parent) {
+      replaceChildren(previousParent, previousParent.childNodes.filter(node => node !== child));
+    }
+  }
+  parent[REPLACE_CHILDREN](nextChildren);
+  return parent.childNodes;
+}
+
+/** Internal node replacement primitive; a detached node remains detached. */
+export function replaceNode(node, replacements) {
+  if (!(node instanceof HTMLNode)) throw new TypeError("replaceNode expects a persistent node");
+  const replacementNodes = Array.from(replacements);
+  const parent = node.parentNode;
+  if (!parent) return [];
+  const nextChildren = [...parent.childNodes];
+  const index = nextChildren.indexOf(node);
+  if (index === -1) return [];
+  nextChildren.splice(index, 1, ...replacementNodes);
+  replaceChildren(parent, nextChildren);
+  return replacementNodes;
+}
+
 class HTMLDocumentType extends HTMLNode {
   constructor(name, publicId, systemId, sourceStart, sourceEnd) {
     super(NODE_TYPES.DOCUMENT_TYPE, name, sourceStart, sourceEnd);
@@ -211,12 +335,13 @@ function findTagEnd(source, cursor) {
   return -1;
 }
 
-function parseOpenTag(source, start) {
+function parseOpenTag(source, start, preserveAttributeCase = false) {
   let cursor = start + 1;
   const nameStart = cursor;
   while (cursor < source.length && !HTML_SPACE.test(source[cursor]) && source[cursor] !== "/" && source[cursor] !== ">") cursor++;
   if (cursor === nameStart) return null;
   const sourceName = source.slice(nameStart, cursor);
+  preserveAttributeCase ||= sourceName.toLowerCase() === "svg" || sourceName.toLowerCase() === "math";
   const attributes = new HTMLAttributes();
   let selfClosing = false;
 
@@ -238,7 +363,8 @@ function parseOpenTag(source, start) {
       cursor++;
       continue;
     }
-    const name = source.slice(attrStart, cursor).toLowerCase();
+    const rawAttributeName = source.slice(attrStart, cursor);
+    const name = preserveAttributeCase ? rawAttributeName : rawAttributeName.toLowerCase();
     while (cursor < source.length && HTML_SPACE.test(source[cursor])) cursor++;
     let value = "";
     if (source[cursor] === "=") {
@@ -305,11 +431,15 @@ function parseEndTag(source, start) {
  * directly to their final parent while parsing.
  *
  * Entity references remain in their source spelling in `data` and attribute
- * values. `document.source` retains the complete original string so later
- * commits can add decoding and serialization without losing source content.
+ * values. `document.source` and parser offsets are retained as provenance;
+ * serialization and all later scanner reads use the persistent node tree.
  */
-export function parseHTML(input = "") {
+export function parseHTML(input = "", options = {}) {
   const source = String(input ?? "");
+  const selfClosingElements = new Set(HTML_VOID_ELEMENTS);
+  if (options.selfClosingElements) {
+    for (const name of options.selfClosingElements) selfClosingElements.add(String(name).toLowerCase());
+  }
   const document = new HTMLDocument(source);
   const stack = [document];
   let cursor = 0;
@@ -388,7 +518,8 @@ export function parseHTML(input = "") {
       }
     }
 
-    const opening = parseOpenTag(source, cursor);
+    const parentIsForeign = parent.nodeType === NODE_TYPES.ELEMENT && parent[FOREIGN_CONTENT] === true;
+    const opening = parseOpenTag(source, cursor, parentIsForeign);
     if (opening) {
       const rawName = opening.sourceName;
       const localName = rawName.toLowerCase();
@@ -403,7 +534,8 @@ export function parseHTML(input = "") {
       element[FOREIGN_CONTENT] = Boolean(inForeignContent || localName === "svg" || localName === "math");
       append(parent, element);
       cursor = opening.end;
-      if (!opening.selfClosing && !HTML_VOID_ELEMENTS.has(localName)) stack.push(element);
+      element.isSelfClosing = Boolean(opening.selfClosing || selfClosingElements.has(localName));
+      if (!element.isSelfClosing) stack.push(element);
       else element[SEAL_NODE]();
       continue;
     }
