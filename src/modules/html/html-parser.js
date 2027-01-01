@@ -4,7 +4,10 @@ import { decodeHtmlReferences } from "./entities.js";
 /** Lightweight persistent nodes produced by the eager HTML parser. */
 export const NODE_TYPES = Object.freeze({
   ELEMENT: 1,
+  ATTRIBUTE: 2,
   TEXT: 3,
+  CDATA_SECTION: 4,
+  PROCESSING_INSTRUCTION: 7,
   COMMENT: 8,
   DOCUMENT: 9,
   DOCUMENT_TYPE: 10,
@@ -39,6 +42,7 @@ const ATTRIBUTE_COLLECTION_OWNERS = new WeakMap();
 const TEMPLATE_CONTENTS = new WeakMap();
 const TEMPLATE_CONTENT_HOSTS = new WeakMap();
 const TEMPLATE_CONTENT_OWNER_DOCUMENTS = new WeakMap();
+const EMPTY_DOCUMENT_METADATA = Object.freeze({});
 
 /** One persistent object per parsed node, with no secondary public wrapper. */
 export class HTMLNode {
@@ -68,6 +72,13 @@ export class HTMLNode {
   }
 
   get nodeType() { return this.#nodeType; }
+  get ELEMENT_NODE() { return 1; } get ATTRIBUTE_NODE() { return 2; } get TEXT_NODE() { return 3; }
+  get CDATA_SECTION_NODE() { return 4; } get PROCESSING_INSTRUCTION_NODE() { return 7; }
+  get COMMENT_NODE() { return 8; } get DOCUMENT_NODE() { return 9; } get DOCUMENT_TYPE_NODE() { return 10; }
+  get DOCUMENT_FRAGMENT_NODE() { return 11; }
+  get DOCUMENT_POSITION_DISCONNECTED() { return 1; } get DOCUMENT_POSITION_PRECEDING() { return 2; }
+  get DOCUMENT_POSITION_FOLLOWING() { return 4; } get DOCUMENT_POSITION_CONTAINS() { return 8; }
+  get DOCUMENT_POSITION_CONTAINED_BY() { return 16; } get DOCUMENT_POSITION_IMPLEMENTATION_SPECIFIC() { return 32; }
   get nodeName() { return this.#nodeName; }
   get parentNode() { return this.#parentNode; }
   get parentElement() { return this.#parentNode?.nodeType === NODE_TYPES.ELEMENT ? this.#parentNode : null; }
@@ -135,20 +146,20 @@ export class HTMLNode {
   setInnerHTML(html) {
     if (this.nodeType !== NODE_TYPES.ELEMENT || this.isSelfClosing) return;
     const target = getTemplateContent(this) ?? this;
-    const fragment = parseHTML(String(html), { contextTagName: this.localName, contextNamespaceURI: this.namespaceURI });
+    const fragment = parseHTML(String(html), { active: false, contextTagName: this.localName, contextNamespaceURI: this.namespaceURI });
     replaceChildrenInternal(target, fragment.childNodes);
   }
   getOuterHTML() { return this.nodeType === NODE_TYPES.ELEMENT ? serializeHTML(this) : ""; }
   setOuterHTML(html) {
     if (this.nodeType !== NODE_TYPES.ELEMENT || !this.parentNode) return;
     const parent = this.parentNode;
-    const fragment = parseHTML(String(html), { contextTagName: parent.localName, contextNamespaceURI: parent.namespaceURI });
+    const fragment = parseHTML(String(html), { active: false, contextTagName: parent.localName, contextNamespaceURI: parent.namespaceURI });
     validateOuterReplacement(this, fragment.childNodes);
     replaceNode(this, fragment.childNodes);
   }
   replaceWith(html) {
     if (this.nodeType !== NODE_TYPES.ELEMENT) return;
-    const fragment = parseHTML(String(html));
+    const fragment = parseHTML(String(html), { active: false });
     replaceNode(this, fragment.childNodes);
   }
 
@@ -205,6 +216,30 @@ export class HTMLNode {
     while (root.#parentNode) root = root.#parentNode;
     return root;
   }
+
+  contains(other) {
+    if (other == null) return false;
+    if (!(other instanceof HTMLNode)) throw new TypeError("contains expects a Node");
+    if (other === this) return false;
+    for (let node = other.parentNode; node; node = node.parentNode) if (node === this) return true;
+    return false;
+  }
+  isSameNode(other) {
+    if (other != null && !(other instanceof HTMLNode)) throw new TypeError("isSameNode expects a Node");
+    return this === other;
+  }
+  isEqualNode(other) {
+    if (other != null && !(other instanceof HTMLNode)) throw new TypeError("isEqualNode expects a Node");
+    return nodesEqual(this, other);
+  }
+  compareDocumentPosition(other) {
+    if (!(other instanceof HTMLNode)) throw new TypeError("compareDocumentPosition expects a Node");
+    return compareNodes(this, other);
+  }
+  getElementById(id) { return findElements(this, element => element.getAttribute("id") === String(id))[0] ?? null; }
+  getElementsByTagName(name) { const wanted = String(name).toLowerCase(); return findElements(this, element => wanted === "*" || element.localName.toLowerCase() === wanted); }
+  getElementsByClassName(names) { const wanted = String(names).trim().split(/[\t\n\f\r ]+/).filter(Boolean); return findElements(this, element => { const classes = new Set((element.getAttribute("class") || "").split(/[\t\n\f\r ]+/)); return wanted.every(name => classes.has(name)); }); }
+  getElementsByName(name) { const wanted = String(name); return findElements(this, element => element.getAttribute("name") === wanted); }
 
   [SET_OWNER_DOCUMENT](document) { this.#ownerDocument = document; }
 
@@ -330,7 +365,8 @@ export class HTMLNode {
   }
 }
 
-class HTMLCharacterData extends HTMLNode {
+class CharacterData extends HTMLNode {}
+class HTMLCharacterData extends CharacterData {
   constructor(nodeType, nodeName, sourceStart, sourceEnd, data, ownerDocument = null) {
     super(nodeType, nodeName, sourceStart, sourceEnd, ownerDocument);
     CHARACTER_DATA_STORAGE.set(this, String(data));
@@ -349,13 +385,14 @@ class HTMLCharacterData extends HTMLNode {
   get length() { return this.data.length; }
 }
 
-class HTMLAttr {
+class HTMLAttr extends HTMLNode {
   #ownerElement;
   #ownerDocument;
   #name;
   #detachedValue;
 
   constructor(ownerElement, name, ownerDocument = ownerElement?.ownerDocument ?? null) {
+    super(NODE_TYPES.ATTRIBUTE, name, -1, -1, ownerDocument);
     this.#ownerElement = ownerElement;
     this.#ownerDocument = ownerDocument;
     this.#name = name;
@@ -698,13 +735,29 @@ class HTMLDocumentType extends HTMLNode {
   }
 }
 
-class HTMLDocument extends HTMLNode {
-  constructor(source) {
+class HTMLDocumentFragment extends HTMLNode {
+  constructor(ownerDocument) { super(NODE_TYPES.DOCUMENT_FRAGMENT, "#document-fragment", -1, -1, ownerDocument); }
+}
+
+class Document extends HTMLNode {
+  constructor(source, metadata = {}, active = true) {
     super(NODE_TYPES.DOCUMENT, "#document", 0, source.length);
     this.source = source;
     this.sourceLength = source.length;
     this.consumedLength = 0;
+    this._metadata = Object.keys(metadata).length ? Object.freeze({ ...metadata }) : EMPTY_DOCUMENT_METADATA;
+    this._defaultView = active ? new HTMLWindow(this) : null;
   }
+
+  get defaultView() { return this._defaultView; }
+  get doctype() { return this.childNodes.find(node => node.nodeType === NODE_TYPES.DOCUMENT_TYPE) ?? null; }
+  get contentType() { return this._metadata.contentType ?? "text/html"; }
+  get characterSet() { return this._metadata.characterSet ?? this._metadata.charset ?? "UTF-8"; }
+  get charset() { return this.characterSet; }
+  get compatMode() { return this._metadata.compatMode ?? "CSS1Compat"; }
+  get URL() { return this._metadata.url ?? this._metadata.URL ?? ""; }
+  get documentURI() { return this._metadata.documentURI ?? this.URL; }
+  get baseURI() { return this._metadata.baseURI ?? this.documentURI; }
 
   get documentElement() { return this.firstElementChild; }
 
@@ -783,11 +836,69 @@ class HTMLDocument extends HTMLNode {
   }
 }
 
+class HTMLDocument extends Document {}
+
+class Element extends HTMLNode {}
+class HTMLElement extends Element {}
+class HTMLTemplateElement extends HTMLElement {}
+class SVGElement extends Element {}
+class MathMLElement extends Element {}
+class Text extends HTMLCharacterData {
+  constructor(data = "", start = -1, end = -1, ownerDocument = null, sourceEncoded = false) {
+    super(NODE_TYPES.TEXT, "#text", start, end, data, ownerDocument);
+    if (!sourceEncoded) SOURCE_ENCODED_CHARACTER_DATA.delete(this);
+  }
+}
+class Comment extends HTMLCharacterData {
+  constructor(data = "", start = -1, end = -1, ownerDocument = null, sourceEncoded = false) {
+    super(NODE_TYPES.COMMENT, "#comment", start, end, data, ownerDocument);
+    if (!sourceEncoded) SOURCE_ENCODED_CHARACTER_DATA.delete(this);
+  }
+}
+
+class HTMLWindow {
+  constructor(document) {
+    this.document = document;
+    this.window = this;
+    this.self = this;
+  }
+}
+
+const NODE_CONSTANTS = Object.freeze({ ELEMENT_NODE: 1, ATTRIBUTE_NODE: 2, TEXT_NODE: 3, CDATA_SECTION_NODE: 4,
+  PROCESSING_INSTRUCTION_NODE: 7, COMMENT_NODE: 8, DOCUMENT_NODE: 9, DOCUMENT_TYPE_NODE: 10, DOCUMENT_FRAGMENT_NODE: 11,
+  DOCUMENT_POSITION_DISCONNECTED: 1, DOCUMENT_POSITION_PRECEDING: 2, DOCUMENT_POSITION_FOLLOWING: 4,
+  DOCUMENT_POSITION_CONTAINS: 8, DOCUMENT_POSITION_CONTAINED_BY: 16, DOCUMENT_POSITION_IMPLEMENTATION_SPECIFIC: 32 });
+
+const WINDOW_INTERFACES = Object.freeze(Object.fromEntries(Object.entries({
+  Node: HTMLNode.prototype, Element: Element.prototype, HTMLElement: HTMLElement.prototype,
+  Document: Document.prototype, HTMLDocument: HTMLDocument.prototype, CharacterData: CharacterData.prototype,
+  Text: Text.prototype, Comment: Comment.prototype, Attr: HTMLAttr.prototype,
+  DocumentType: HTMLDocumentType.prototype, DocumentFragment: HTMLDocumentFragment.prototype,
+  HTMLTemplateElement: HTMLTemplateElement.prototype, SVGElement: SVGElement.prototype,
+  MathMLElement: MathMLElement.prototype, NamedNodeMap: HTMLNamedNodeMap.prototype, Window: HTMLWindow.prototype
+}).map(([name, prototype]) => {
+  const ctor = function DOMInterface(...args) {
+    if (name === "Text" && new.target) return new Text(args[0] ?? "");
+    if (name === "Comment" && new.target) return new Comment(args[0] ?? "");
+    throw new TypeError(`Illegal constructor: ${name}`);
+  };
+  Object.defineProperty(ctor, "name", { value: name });
+  ctor.prototype = prototype;
+  Object.defineProperty(prototype, "constructor", { value: ctor, writable: true, configurable: true });
+  if (name === "Node") for (const [constant, value] of Object.entries(NODE_CONSTANTS)) Object.defineProperty(ctor, constant, { value, enumerable: true });
+  return [name, ctor];
+})));
+
+for (const [name, value] of Object.entries(NODE_CONSTANTS)) Object.defineProperty(HTMLNode.prototype, name, { value, configurable: true });
+for (const name of Object.keys(WINDOW_INTERFACES)) {
+  Object.defineProperty(HTMLWindow.prototype, name, { get() { return WINDOW_INTERFACES[name]; }, enumerable: true, configurable: false });
+}
+
 function getTemplateContentsOwnerDocument(document) {
   if (!document) return null;
   let ownerDocument = TEMPLATE_CONTENT_OWNER_DOCUMENTS.get(document);
   if (!ownerDocument) {
-    ownerDocument = new HTMLDocument("");
+    ownerDocument = new HTMLDocument("", {}, false);
     ownerDocument[SEAL_NODE]();
     TEMPLATE_CONTENT_OWNER_DOCUMENTS.set(document, ownerDocument);
   }
@@ -795,7 +906,7 @@ function getTemplateContentsOwnerDocument(document) {
 }
 
 function createDocumentFragment(ownerDocument) {
-  return new HTMLNode(NODE_TYPES.DOCUMENT_FRAGMENT, "#document-fragment", -1, -1, ownerDocument);
+  return new HTMLDocumentFragment(ownerDocument);
 }
 
 function initializeTemplateContent(element, ownerDocument) {
@@ -901,14 +1012,61 @@ function append(parent, child) {
 }
 
 function makeText(value, start, end, comment = false, sourceEncoded = true, ownerDocument = null) {
-  const node = new HTMLCharacterData(comment ? NODE_TYPES.COMMENT : NODE_TYPES.TEXT,
-    comment ? "#comment" : "#text", start, end, value, ownerDocument);
-  if (!sourceEncoded) SOURCE_ENCODED_CHARACTER_DATA.delete(node);
-  return node;
+  const DataClass = comment ? Comment : Text;
+  return new DataClass(value, start, end, ownerDocument, sourceEncoded);
+}
+
+function findElements(root, predicate) {
+  const result = [];
+  const pending = [...(root?.childNodes ?? [])].reverse();
+  while (pending.length) {
+    const node = pending.pop();
+    if (node.nodeType !== NODE_TYPES.ELEMENT) continue;
+    if (predicate(node)) result.push(node);
+    for (let i = node.childNodes.length - 1; i >= 0; i--) pending.push(node.childNodes[i]);
+  }
+  return result;
+}
+
+function nodesEqual(left, right) {
+  if (left === right) return true;
+  if (!right || left.nodeType !== right.nodeType || left.nodeName !== right.nodeName) return false;
+  if (left.nodeType === NODE_TYPES.TEXT || left.nodeType === NODE_TYPES.COMMENT) return left.data === right.data;
+  if (left.nodeType === NODE_TYPES.ATTRIBUTE) return left.name === right.name && left.value === right.value && left.namespaceURI === right.namespaceURI;
+  if (left.nodeType === NODE_TYPES.DOCUMENT_TYPE && (left.name !== right.name || left.publicId !== right.publicId || left.systemId !== right.systemId)) return false;
+  if (left.nodeType === NODE_TYPES.ELEMENT) {
+    if (left.namespaceURI !== right.namespaceURI || left.localName !== right.localName || left.attributes.length !== right.attributes.length) return false;
+    for (const attr of left.attributes) { const other = right.attributes.getNamedItem(attr.name); if (!other || attr.value !== other.value) return false; }
+  }
+  const a = left.childNodes ?? [], b = right.childNodes ?? [];
+  if (a.length !== b.length) return false;
+  for (let i = 0; i < a.length; i++) if (!nodesEqual(a[i], b[i])) return false;
+  const ac = getTemplateContent(left), bc = getTemplateContent(right);
+  return (!ac && !bc) || Boolean(ac && bc && nodesEqual(ac, bc));
+}
+
+function compareNodes(left, right) {
+  if (left === right) return 0;
+  const DISCONNECTED = 1, PRECEDING = 2, FOLLOWING = 4, CONTAINS = 8, CONTAINED_BY = 16, SPECIFIC = 32;
+  const rootOf = node => { while (node?.parentNode) node = node.parentNode; return node; };
+  const aRoot = rootOf(left), bRoot = rootOf(right);
+  if (aRoot !== bRoot || left.nodeType === NODE_TYPES.ATTRIBUTE || right.nodeType === NODE_TYPES.ATTRIBUTE) {
+    return DISCONNECTED | SPECIFIC;
+  }
+  if (left.contains(right)) return CONTAINED_BY | FOLLOWING;
+  if (right.contains(left)) return CONTAINS | PRECEDING;
+  const path = node => { const list = []; while (node?.parentNode) { list.push(node); node = node.parentNode; } return list.reverse(); };
+  const a = path(left), b = path(right);
+  let index = 0;
+  while (a[index] === b[index]) index++;
+  const siblings = a[index - 1]?.childNodes ?? [];
+  return siblings.indexOf(a[index]) < siblings.indexOf(b[index]) ? FOLLOWING : PRECEDING;
 }
 
 function createElementNode({ nodeName, tagName, localName, namespaceURI, prefix = null, ownerDocument, isHTML = false, attributes = null }) {
-  const element = new HTMLNode(NODE_TYPES.ELEMENT, nodeName, -1, -1, ownerDocument);
+  const ElementClass = namespaceURI === SVG_NAMESPACE ? SVGElement : namespaceURI === MATHML_NAMESPACE ? MathMLElement :
+    isHTML && localName === "template" ? HTMLTemplateElement : isHTML ? HTMLElement : Element;
+  const element = new ElementClass(NODE_TYPES.ELEMENT, nodeName, -1, -1, ownerDocument);
   Object.defineProperties(element, {
     tagName: { value: tagName, enumerable: true },
     localName: { value: localName, enumerable: true },
@@ -1095,7 +1253,7 @@ export function parseHTML(input = "", options = {}) {
   if (options.selfClosingElements) {
     for (const name of options.selfClosingElements) selfClosingElements.add(String(name).toLowerCase());
   }
-  const document = new HTMLDocument(source);
+  const document = new HTMLDocument(source, options.metadata ?? {}, options.active !== false);
   if (options.contextTagName && (RAW_TEXT_ELEMENTS.has(String(options.contextTagName).toLowerCase()) || RCDATA_ELEMENTS.has(String(options.contextTagName).toLowerCase()))) {
     const contextName = String(options.contextTagName).toLowerCase();
     const text = makeText(source, 0, source.length, false, RCDATA_ELEMENTS.has(contextName));
@@ -1233,4 +1391,10 @@ export function parseHTML(input = "", options = {}) {
   document.consumedLength = cursor;
   document[SEAL_NODE]();
   return document;
+}
+
+/** Experimental internal factory for an isolated persistent document and Window pair. */
+export function createDocumentEnvironment({ html = "", metadata = {} } = {}) {
+  const document = parseHTML(html, { metadata });
+  return Object.freeze({ document, window: document.defaultView });
 }

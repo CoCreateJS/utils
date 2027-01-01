@@ -1,0 +1,277 @@
+{
+  "runtime": "v26.15.0",
+  "platform": "linux-x64",
+  "parserPath": "/home/ubuntu/Dev/CoCreateJS/modules/utils/src/modules/html/html-parser.js",
+  "records": [
+    {
+      "name": "parse_document_and_window",
+      "count": 100,
+      "samples": [
+        2.9689770000000095,
+        3.193581000000009,
+        3.4779860000000014
+      ],
+      "medianMs": 3.193581000000009,
+      "lastTransientMemory": {
+        "heapUsedDelta": 272392,
+        "rssDelta": 0
+      },
+      "lastAfterGcMemory": {
+        "heapUsedDelta": 48,
+        "rssDelta": 0
+      }
+    },
+    {
+      "name": "create_independent_empty_documents",
+      "count": 100,
+      "samples": [
+        0.4435880000000054,
+        0.44805899999997223,
+        0.5005599999999788
+      ],
+      "medianMs": 0.44805899999997223,
+      "lastTransientMemory": {
+        "heapUsedDelta": 130656,
+        "rssDelta": 0
+      },
+      "lastAfterGcMemory": {
+        "heapUsedDelta": 0,
+        "rssDelta": 0
+      }
+    },
+    {
+      "name": "document_lookups_20x",
+      "count": 100,
+      "samples": [
+        8.437882000000002,
+        9.205196,
+        10.944098999999994
+      ],
+      "medianMs": 9.205196,
+      "lastTransientMemory": {
+        "heapUsedDelta": 619592,
+        "rssDelta": -258048
+      },
+      "lastAfterGcMemory": {
+        "heapUsedDelta": -9816,
+        "rssDelta": -258048
+      }
+    },
+    {
+      "name": "node_relationships_100k",
+      "count": 100,
+      "samples": [
+        54.366439000000014,
+        91.20483500000006,
+        92.46616799999998
+      ],
+      "medianMs": 91.20483500000006,
+      "lastTransientMemory": {
+        "heapUsedDelta": 896656,
+        "rssDelta": 393216
+      },
+      "lastAfterGcMemory": {
+        "heapUsedDelta": -4504,
+        "rssDelta": 393216
+      }
+    },
+    {
+      "name": "render_like_traverse_and_serialize",
+      "count": 100,
+      "samples": [
+        0.9118970000000672,
+        1.020750000000021,
+        1.3512560000000349
+      ],
+      "medianMs": 1.020750000000021,
+      "lastTransientMemory": {
+        "heapUsedDelta": 225808,
+        "rssDelta": 0
+      },
+      "lastAfterGcMemory": {
+        "heapUsedDelta": 0,
+        "rssDelta": 0
+      }
+    },
+    {
+      "name": "parse_document_and_window",
+      "count": 1000,
+      "samples": [
+        13.774852999999894,
+        24.141501999999946,
+        27.448035000000004
+      ],
+      "medianMs": 24.141501999999946,
+      "lastTransientMemory": {
+        "heapUsedDelta": 2527568,
+        "rssDelta": 0
+      },
+      "lastAfterGcMemory": {
+        "heapUsedDelta": 800,
+        "rssDelta": 0
+      }
+    },
+    {
+      "name": "create_independent_empty_documents",
+      "count": 1000,
+      "samples": [
+        2.549158999999918,
+        2.794883000000027,
+        2.8717439999999215
+      ],
+      "medianMs": 2.794883000000027,
+      "lastTransientMemory": {
+        "heapUsedDelta": 1254880,
+        "rssDelta": 0
+      },
+      "lastAfterGcMemory": {
+        "heapUsedDelta": 0,
+        "rssDelta": 0
+      }
+    },
+    {
+      "name": "document_lookups_20x",
+      "count": 1000,
+      "samples": [
+        47.140961999999945,
+        55.20782600000007,
+        56.86159799999996
+      ],
+      "medianMs": 55.20782600000007,
+      "lastTransientMemory": {
+        "heapUsedDelta": 543944,
+        "rssDelta": -331776
+      },
+      "lastAfterGcMemory": {
+        "heapUsedDelta": -6792,
+        "rssDelta": -331776
+      }
+    },
+    {
+      "name": "node_relationships_100k",
+      "count": 1000,
+      "samples": [
+        132.40657299999975,
+        174.90861599999994,
+        422.85484799999995
+      ],
+      "medianMs": 174.90861599999994,
+      "lastTransientMemory": {
+        "heapUsedDelta": 1940704,
+        "rssDelta": 0
+      },
+      "lastAfterGcMemory": {
+        "heapUsedDelta": 0,
+        "rssDelta": 0
+      }
+    },
+    {
+      "name": "render_like_traverse_and_serialize",
+      "count": 1000,
+      "samples": [
+        6.4114519999998265,
+        9.230126000000382,
+        10.291187000000264
+      ],
+      "medianMs": 9.230126000000382,
+      "lastTransientMemory": {
+        "heapUsedDelta": 2350720,
+        "rssDelta": 0
+      },
+      "lastAfterGcMemory": {
+        "heapUsedDelta": 0,
+        "rssDelta": 0
+      }
+    },
+    {
+      "name": "parse_document_and_window",
+      "count": 10000,
+      "samples": [
+        180.17909599999984,
+        190.59442500000023,
+        197.98158699999976
+      ],
+      "medianMs": 190.59442500000023,
+      "lastTransientMemory": {
+        "heapUsedDelta": 14967184,
+        "rssDelta": -487424
+      },
+      "lastAfterGcMemory": {
+        "heapUsedDelta": 46600,
+        "rssDelta": -663552
+      }
+    },
+    {
+      "name": "create_independent_empty_documents",
+      "count": 10000,
+      "samples": [
+        13.124060999999983,
+        21.976350999999795,
+        22.94698900000003
+      ],
+      "medianMs": 21.976350999999795,
+      "lastTransientMemory": {
+        "heapUsedDelta": 12508816,
+        "rssDelta": 0
+      },
+      "lastAfterGcMemory": {
+        "heapUsedDelta": -13232,
+        "rssDelta": 0
+      }
+    },
+    {
+      "name": "document_lookups_20x",
+      "count": 10000,
+      "samples": [
+        586.0255200000001,
+        678.720456,
+        695.6001320000005
+      ],
+      "medianMs": 678.720456,
+      "lastTransientMemory": {
+        "heapUsedDelta": 27553752,
+        "rssDelta": 0
+      },
+      "lastAfterGcMemory": {
+        "heapUsedDelta": 336,
+        "rssDelta": 0
+      }
+    },
+    {
+      "name": "node_relationships_100k",
+      "count": 10000,
+      "samples": [
+        869.8569750000006,
+        878.7664260000001,
+        899.9053409999997
+      ],
+      "medianMs": 878.7664260000001,
+      "lastTransientMemory": {
+        "heapUsedDelta": 14489776,
+        "rssDelta": 0
+      },
+      "lastAfterGcMemory": {
+        "heapUsedDelta": 0,
+        "rssDelta": 0
+      }
+    },
+    {
+      "name": "render_like_traverse_and_serialize",
+      "count": 10000,
+      "samples": [
+        41.617786999999225,
+        54.25919900000008,
+        73.92503499999839
+      ],
+      "medianMs": 54.25919900000008,
+      "lastTransientMemory": {
+        "heapUsedDelta": 23569712,
+        "rssDelta": 2490368
+      },
+      "lastAfterGcMemory": {
+        "heapUsedDelta": 216,
+        "rssDelta": 2490368
+      }
+    }
+  ]
+}
