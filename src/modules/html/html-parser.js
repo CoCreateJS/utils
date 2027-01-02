@@ -38,6 +38,9 @@ const GET_CHILDREN = Symbol("get internal element children");
 const REPLACE_CHILDREN = Symbol("replace children");
 const FOREIGN_CONTENT = Symbol("foreign content");
 const SET_SOURCE_ATTRIBUTE = Symbol("set source attribute");
+const ATTRIBUTE_RECORD = Symbol("attribute record");
+const GET_ATTRIBUTE_RECORD = Symbol("get internal attribute record");
+const ATTRIBUTE_OBJECTS = new WeakMap();
 const SET_OWNER_DOCUMENT = Symbol("set owner document");
 const EMPTY_CHILDREN = Object.freeze([]);
 const HTML_NAMESPACE = "http://www.w3.org/1999/xhtml";
@@ -46,6 +49,7 @@ const MATHML_NAMESPACE = "http://www.w3.org/1998/Math/MathML";
 const XML_NAMESPACE = "http://www.w3.org/XML/1998/namespace";
 const XMLNS_NAMESPACE = "http://www.w3.org/2000/xmlns/";
 const XLINK_NAMESPACE = "http://www.w3.org/1999/xlink";
+const EMPTY_ATTRIBUTE_RECORDS = Object.freeze([]);
 const SVG_ELEMENT_ADJUSTMENTS = Object.freeze(Object.assign(Object.create(null), {
   altglyph: "altGlyph", altglyphdef: "altGlyphDef", altglyphitem: "altGlyphItem",
   animatecolor: "animateColor", animatemotion: "animateMotion", animatetransform: "animateTransform",
@@ -234,9 +238,71 @@ export class HTMLNode {
     if (this.nodeType !== NODE_TYPES.ELEMENT || !name) return null;
     const wanted = this[FOREIGN_CONTENT] ? String(name) : asciiLower(name);
     const attributes = getElementAttributes(this);
-    const value = attributes.get(wanted);
-    return value === undefined && !attributes.has(wanted) ? null :
-      isSourceEncodedAttribute(attributes, wanted) ? decodeHtmlReferences(value, { inAttribute: true }) : value;
+    if (attributes instanceof HTMLAttributes) {
+      const record = attributes.findByQualifiedName(wanted);
+      if (!record) return null;
+      return record.sourceEncoded ? decodeHtmlReferences(record.value, { inAttribute: true }) : record.value;
+    }
+    return null;
+  }
+
+  getAttributeNS(namespaceURI, localName) {
+    if (arguments.length < 2) throw new TypeError("Failed to execute 'getAttributeNS': 2 arguments required");
+    if (this.nodeType !== NODE_TYPES.ELEMENT) return null;
+    const attributes = getElementAttributes(this);
+    const namespace = normalizeNamespaceURI(namespaceURI);
+    const local = toDOMString(localName);
+    const record = attributes instanceof HTMLAttributes
+      ? attributes.findByNamespace(namespace, local) : null;
+    if (!record) return null;
+    return record.sourceEncoded ? decodeHtmlReferences(record.value, { inAttribute: true }) : record.value;
+  }
+
+  getAttributeNodeNS(namespaceURI, localName) {
+    if (arguments.length < 2) throw new TypeError("Failed to execute 'getAttributeNodeNS': 2 arguments required");
+    if (this.nodeType !== NODE_TYPES.ELEMENT) return null;
+    const namespace = normalizeNamespaceURI(namespaceURI);
+    const local = toDOMString(localName);
+    const attributes = getElementAttributes(this);
+    return attributes instanceof HTMLAttributes
+      ? attributes.getAttributeObjectNS(this, namespace, local) : null;
+  }
+
+  setAttributeNS(namespaceURI, qualifiedName, value) {
+    if (this.nodeType !== NODE_TYPES.ELEMENT) return;
+    if (arguments.length < 3) throw new TypeError("Failed to execute 'setAttributeNS': 3 arguments required");
+    const namespace = normalizeNamespaceURI(namespaceURI);
+    const name = toDOMString(qualifiedName);
+    const stringValue = toDOMString(value);
+    const parsed = parseAttributeQualifiedName(name);
+    if (!parsed) throw domError("InvalidCharacterError", `Invalid qualified name: ${name}`);
+    validateNamespace(namespace, parsed.prefix, name);
+    ensureElementAttributes(this).updateNamespaceAttribute(namespace, name, parsed.localName, parsed.prefix, stringValue);
+  }
+
+  hasAttributeNS(namespaceURI, localName) {
+    if (arguments.length < 2) throw new TypeError("Failed to execute 'hasAttributeNS': 2 arguments required");
+    if (this.nodeType !== NODE_TYPES.ELEMENT) return false;
+    const attributes = getElementAttributes(this);
+    const namespace = normalizeNamespaceURI(namespaceURI);
+    const local = toDOMString(localName);
+    return attributes instanceof HTMLAttributes && Boolean(attributes.findByNamespace(namespace, local));
+  }
+
+  removeAttributeNS(namespaceURI, localName) {
+    if (arguments.length < 2) throw new TypeError("Failed to execute 'removeAttributeNS': 2 arguments required");
+    if (this.nodeType !== NODE_TYPES.ELEMENT) return;
+    const namespace = normalizeNamespaceURI(namespaceURI);
+    const local = toDOMString(localName);
+    const attributes = ATTRIBUTE_STORAGE.get(this);
+    const record = attributes?.findByNamespace(namespace, local);
+    if (record) attributes.removeRecord(record);
+  }
+
+  setAttributeNodeNS(attribute) {
+    if (arguments.length < 1) throw new TypeError("Failed to execute 'setAttributeNodeNS': 1 argument required");
+    if (this.nodeType !== NODE_TYPES.ELEMENT) throw new TypeError("setAttributeNodeNS expects an element");
+    return this.attributes.setNamedItemNS(attribute);
   }
 
   async getAttributeAsync(name) {
@@ -246,14 +312,16 @@ export class HTMLNode {
   getAttributes() {
     if (this.nodeType !== NODE_TYPES.ELEMENT) return {};
     const attributes = getElementAttributes(this);
-    return Object.fromEntries(Array.from(attributes, ([name, value]) => [name,
-      isSourceEncodedAttribute(attributes, name) ? decodeHtmlReferences(value, { inAttribute: true }) : value]));
+    if (!(attributes instanceof HTMLAttributes)) return {};
+    return Object.fromEntries(Array.from(attributes.records(), record => [record.name,
+      record.sourceEncoded ? decodeHtmlReferences(record.value, { inAttribute: true }) : record.value]));
   }
 
   hasAttribute(name) {
     if (this.nodeType !== NODE_TYPES.ELEMENT || !name) return false;
     const wanted = this[FOREIGN_CONTENT] ? String(name) : asciiLower(name);
-    return getElementAttributes(this).has(wanted);
+    const attributes = getElementAttributes(this);
+    return attributes instanceof HTMLAttributes && Boolean(attributes.findByQualifiedName(wanted));
   }
 
   setAttribute(name, value) {
@@ -305,6 +373,14 @@ export class HTMLNode {
     return findElements(this, element => element.namespaceURI === HTML_NAMESPACE
       ? element.localName === wantedHTML || asciiLower(element.localName) === wantedHTML
       : element.localName === wanted);
+  }
+  getElementsByTagNameNS(namespaceURI, localName) {
+    if (arguments.length < 2) throw new TypeError("Failed to execute 'getElementsByTagNameNS': 2 arguments required");
+    const normalizedNamespace = normalizeNamespaceURI(namespaceURI);
+    const namespace = normalizedNamespace === "*" ? "*" : normalizedNamespace;
+    const local = toDOMString(localName);
+    return findElements(this, element => (namespace === "*" || element.namespaceURI === namespace) &&
+      (local === "*" || element.localName === local));
   }
   getElementsByClassName(names) { const wanted = String(names).trim().split(/[\t\n\f\r ]+/).filter(Boolean); return findElements(this, element => { const classes = new Set((element.getAttribute("class") || "").split(/[\t\n\f\r ]+/)); return wanted.every(name => classes.has(name)); }); }
   getElementsByName(name) { const wanted = String(name); return findElements(this, element => element.getAttribute("name") === wanted); }
@@ -532,38 +608,29 @@ class HTMLCharacterData extends CharacterData {
 class HTMLAttr extends HTMLNode {
   #ownerElement;
   #ownerDocument;
-  #name;
-  #detachedValue;
-  #namespaceURI;
-  #localName;
-  #prefix;
+  #record;
 
   constructor(ownerElement, name, ownerDocument = ownerElement?.ownerDocument ?? null, metadata = null) {
-    super(NODE_TYPES.ATTRIBUTE, name, -1, -1, ownerDocument);
+    const record = name?.[ATTRIBUTE_RECORD] ? name : createAttributeRecord(name, "", metadata);
+    super(NODE_TYPES.ATTRIBUTE, record.name, -1, -1, ownerDocument);
     this.#ownerElement = ownerElement;
     this.#ownerDocument = ownerDocument;
-    this.#name = name;
-    this.#detachedValue = "";
-    this.#namespaceURI = metadata?.namespaceURI ?? null;
-    this.#localName = metadata?.localName ?? name;
-    this.#prefix = metadata?.prefix ?? null;
+    this.#record = record;
+    ATTRIBUTE_OBJECTS.set(record, this);
   }
 
-  get name() { return this.#name; }
-  get nodeName() { return this.#name; }
-  get localName() { return this.#localName; }
-  get prefix() { return this.#prefix; }
-  get namespaceURI() { return this.#namespaceURI; }
+  get name() { return this.#record.name; }
+  get nodeName() { return this.#record.name; }
+  get localName() { return recordLocalName(this.#record); }
+  get prefix() { return recordPrefix(this.#record); }
+  get namespaceURI() { return recordNamespace(this.#record); }
   get value() {
-    if (!this.#ownerElement) return this.#detachedValue;
-    const attributes = ATTRIBUTE_STORAGE.get(this.#ownerElement);
-    const value = attributes.get(this.#name);
-    return attributes.isSourceEncoded(this.#name) ? decodeHtmlReferences(value, { inAttribute: true }) : value;
+    return this.#record.sourceEncoded
+      ? decodeHtmlReferences(this.#record.value, { inAttribute: true }) : this.#record.value;
   }
   set value(value) {
-    const stringValue = String(value);
-    if (this.#ownerElement) ATTRIBUTE_STORAGE.get(this.#ownerElement).set(this.#name, stringValue);
-    else this.#detachedValue = stringValue;
+    this.#record.value = String(value);
+    this.#record.sourceEncoded = false;
   }
   get nodeValue() { return this.value; }
   set nodeValue(value) { this.value = value; }
@@ -575,7 +642,7 @@ class HTMLAttr extends HTMLNode {
 
   cloneNode() { return cloneAttribute(this, this.ownerDocument); }
   adopt(document) {
-    if (this.#ownerElement) ATTRIBUTE_STORAGE.get(this.#ownerElement).delete(this.#name);
+    if (this.#ownerElement) ATTRIBUTE_STORAGE.get(this.#ownerElement).removeRecord(this.#record);
     this.#ownerElement = null;
     this.#ownerDocument = document;
     return this;
@@ -583,71 +650,277 @@ class HTMLAttr extends HTMLNode {
 
   detach(value) {
     this.#ownerDocument = this.#ownerElement?.ownerDocument ?? this.#ownerDocument;
-    this.#detachedValue = value;
+    this.#record.value = value;
+    this.#record.sourceEncoded = false;
     this.#ownerElement = null;
   }
+
+  attach(ownerElement) {
+    this.#ownerElement = ownerElement;
+    this.#ownerDocument = ownerElement.ownerDocument;
+  }
+
+  [GET_ATTRIBUTE_RECORD]() { return this.#record; }
 }
 
 class HTMLAttributes extends Map {
-  #sourceEncoded = new Set();
-  #attributeObjects = null;
-  #metadata = null;
+  // Ordered lookup indexes are allocated only when names collide across expanded names.
+  #qualifiedNameRecords = null;
+  #localNameRecords = null;
+  #nextOrder = 0;
+  #hasNamespaceRecords = false;
 
   set(name, value) {
-    this.#sourceEncoded.delete(name);
-    return super.set(name, value);
+    const qualifiedName = String(name);
+    const parsed = qualifiedName.includes(":") ? parseAttributeQualifiedName(qualifiedName) : null;
+    const namespacedMatch = parsed && this.findByLocalName(parsed.localName, record => recordNamespace(record) !== null);
+    const record = namespacedMatch ?? this.findByQualifiedName(qualifiedName);
+    if (record) {
+      this.renameRecord(record, qualifiedName, parsed?.prefix ?? null);
+      record.value = value;
+      record.sourceEncoded = false;
+      return this;
+    }
+    this.addRecord(createAttributeRecord(String(name), value));
+    return this;
   }
 
   delete(name) {
-    if (!super.has(name)) return false;
-    const sourceEncoded = this.isSourceEncoded(name);
-    this.#sourceEncoded.delete(name);
-    this.#metadata?.delete(name);
-    const value = sourceEncoded ? decodeHtmlReferences(super.get(name), { inAttribute: true }) : super.get(name);
-    const attribute = this.#attributeObjects?.get(name);
-    if (attribute) {
-      attribute.detach(value);
-      this.#attributeObjects.delete(name);
-    }
-    return super.delete(name);
+    const record = this.findByQualifiedName(String(name));
+    if (!record) return false;
+    this.removeRecord(record);
+    return true;
   }
 
   clear() {
-    if (this.#attributeObjects) {
-      for (const [name, attribute] of this.#attributeObjects) attribute.detach(this.isSourceEncoded(name)
-        ? decodeHtmlReferences(super.get(name), { inAttribute: true }) : super.get(name));
-      this.#attributeObjects.clear();
-    }
-    this.#sourceEncoded.clear();
-    this.#metadata?.clear();
+    for (const record of this.records()) this.detachRecord(record);
     super.clear();
+    this.#qualifiedNameRecords = null;
+    this.#localNameRecords = null;
+    this.#nextOrder = 0;
+    this.#hasNamespaceRecords = false;
   }
 
-  [SET_SOURCE_ATTRIBUTE](name, value) {
-    super.set(name, value);
-    this.#sourceEncoded.add(name);
+  get(name) { return this.findByQualifiedName(String(name))?.value; }
+  has(name) { return Boolean(this.findByQualifiedName(String(name))); }
+
+  *records() { yield* super.values(); }
+  *keys() { for (const record of this.records()) yield record.name; }
+  *values() { for (const record of this.records()) yield record.value; }
+  *entries() { for (const record of this.records()) yield [record.name, record.value]; }
+  [Symbol.iterator]() { return this.entries(); }
+
+  forEach(callback, thisArg = undefined) {
+    for (const record of this.records()) callback.call(thisArg, record.value, record.name, this);
   }
 
-  isSourceEncoded(name) { return this.#sourceEncoded.has(name); }
-
-  setMetadata(name, metadata) {
-    this.#metadata ??= new Map();
-    this.#metadata.set(name, metadata);
+  findByQualifiedName(name) {
+    if (this.#qualifiedNameRecords) return this.#qualifiedNameRecords.get(name)?.[0] ?? null;
+    const direct = super.get(attributeNamespaceKey(null, name));
+    if (direct) return direct;
+    for (const record of this.records()) if (record.name === name) return record;
+    return null;
   }
 
-  getMetadata(name) { return this.#metadata?.get(name) ?? null; }
+  findByNamespace(namespaceURI, localName) {
+    return super.get(attributeNamespaceKey(namespaceURI, localName)) ?? null;
+  }
+
+  findByLocalName(localName, predicate = null) {
+    const records = this.#localNameRecords?.get(localName);
+    if (records) return predicate ? records.find(predicate) ?? null : records[0] ?? null;
+    const record = super.get(attributeNamespaceKey(null, localName)) ?? null;
+    if (record && (!predicate || predicate(record))) return record;
+    for (const candidate of this.records()) {
+      if (recordLocalName(candidate) === localName && (!predicate || predicate(candidate))) return candidate;
+    }
+    return null;
+  }
+
+  addRecord(record) {
+    const namespaceURI = recordNamespace(record), localName = recordLocalName(record);
+    const key = attributeNamespaceKey(namespaceURI, localName);
+    const existing = super.get(key);
+    if (existing) return existing;
+    if (!this.#qualifiedNameRecords && (namespaceURI !== null || record.name !== localName || this.#hasNamespaceRecords)) {
+      const qualifiedMatch = this.findByQualifiedName(record.name);
+      const localMatch = this.findByLocalName(localName);
+      if (qualifiedMatch || localMatch) this.#ensureLookupIndexes();
+    }
+    if (namespaceURI !== null) this.#hasNamespaceRecords = true;
+    if (this.#qualifiedNameRecords) record.order = this.#nextOrder++;
+    super.set(key, record);
+    if (this.#qualifiedNameRecords) {
+      this.#addToIndex(this.#qualifiedNameRecords, record.name, record);
+      this.#addToIndex(this.#localNameRecords, localName, record);
+    }
+    return record;
+  }
+
+  updateNamespaceAttribute(namespaceURI, qualifiedName, localName, prefix, value) {
+    let record = this.findByNamespace(namespaceURI, localName);
+    if (!record) {
+      record = createAttributeRecord(qualifiedName, value, { namespaceURI, localName, prefix });
+      this.addRecord(record);
+      return record;
+    }
+    this.renameRecord(record, qualifiedName, prefix);
+    record.value = value;
+    record.sourceEncoded = false;
+    return record;
+  }
+
+  replaceNamespaceRecord(record) {
+    const namespaceURI = recordNamespace(record), localName = recordLocalName(record);
+    const key = attributeNamespaceKey(namespaceURI, localName);
+    const existing = super.get(key);
+    if (!existing) {
+      this.addRecord(record);
+      return null;
+    }
+    if (existing === record) return null;
+    if (!this.#qualifiedNameRecords &&
+        ((this.findByQualifiedName(record.name) && this.findByQualifiedName(record.name) !== existing) ||
+         (this.findByLocalName(localName) && this.findByLocalName(localName) !== existing))) this.#ensureLookupIndexes();
+    if (this.#qualifiedNameRecords) {
+      this.#removeFromIndex(this.#qualifiedNameRecords, existing.name, existing);
+      this.#removeFromIndex(this.#localNameRecords, recordLocalName(existing), existing);
+    }
+    this.detachRecord(existing);
+    if (this.#qualifiedNameRecords) record.order = existing.order;
+    super.set(key, record);
+    if (this.#qualifiedNameRecords) {
+      this.#addToIndex(this.#qualifiedNameRecords, record.name, record);
+      this.#addToIndex(this.#localNameRecords, localName, record);
+    }
+    return existing;
+  }
+
+  removeRecord(record) {
+    const key = attributeNamespaceKey(recordNamespace(record), recordLocalName(record));
+    if (super.get(key) !== record) return false;
+    if (this.#qualifiedNameRecords) {
+      this.#removeFromIndex(this.#qualifiedNameRecords, record.name, record);
+      this.#removeFromIndex(this.#localNameRecords, recordLocalName(record), record);
+    }
+    this.detachRecord(record);
+    const removed = super.delete(key);
+    if (removed && recordNamespace(record) !== null) {
+      this.#hasNamespaceRecords = false;
+      for (const current of this.records()) if (recordNamespace(current) !== null) {
+        this.#hasNamespaceRecords = true;
+        break;
+      }
+    }
+    return removed;
+  }
+
+  renameRecord(record, name, prefix) {
+    if (record.name !== name) {
+      const localName = recordLocalName(record);
+      if (!this.#qualifiedNameRecords &&
+          ((this.findByQualifiedName(name) && this.findByQualifiedName(name) !== record) ||
+           (this.findByLocalName(localName) && this.findByLocalName(localName) !== record))) this.#ensureLookupIndexes();
+      if (this.#qualifiedNameRecords) this.#removeFromIndex(this.#qualifiedNameRecords, record.name, record);
+      record.name = name;
+      if (this.#qualifiedNameRecords) this.#addToIndex(this.#qualifiedNameRecords, record.name, record);
+    }
+    if (prefix == null) delete record.prefix;
+    else record.prefix = prefix;
+  }
+
+  #addToIndex(index, key, record) {
+    let records = index.get(key);
+    if (!records) index.set(key, records = []);
+    let position = records.length;
+    while (position > 0 && records[position - 1].order > record.order) position--;
+    records.splice(position, 0, record);
+  }
+
+  #ensureLookupIndexes() {
+    if (this.#qualifiedNameRecords) return;
+    this.#qualifiedNameRecords = new Map();
+    this.#localNameRecords = new Map();
+    this.#nextOrder = 0;
+    for (const record of this.records()) {
+      record.order = this.#nextOrder++;
+      this.#addToIndex(this.#qualifiedNameRecords, record.name, record);
+      this.#addToIndex(this.#localNameRecords, recordLocalName(record), record);
+    }
+  }
+
+  #removeFromIndex(index, key, record) {
+    const records = index.get(key);
+    if (!records) return;
+    const position = records.indexOf(record);
+    if (position !== -1) records.splice(position, 1);
+    if (!records.length) index.delete(key);
+  }
+
+  detachRecord(record) {
+    const attribute = ATTRIBUTE_OBJECTS.get(record);
+    if (attribute?.ownerElement) {
+      const value = record.sourceEncoded ? decodeHtmlReferences(record.value, { inAttribute: true }) : record.value;
+      attribute.detach(value);
+    } else {
+      record.sourceEncoded = false;
+    }
+  }
+
+  [SET_SOURCE_ATTRIBUTE](name, value, metadata = null) {
+    const record = createAttributeRecord(name, value, metadata);
+    record.sourceEncoded = true;
+    this.addRecord(record);
+  }
+
+  isSourceEncoded(name) {
+    return typeof name === "object" && name?.[ATTRIBUTE_RECORD]
+      ? name.sourceEncoded : Boolean(this.findByQualifiedName(String(name))?.sourceEncoded);
+  }
 
   getAttributeObject(ownerElement, name) {
-    if (!super.has(name)) return null;
-    this.#attributeObjects ??= new Map();
-    let attribute = this.#attributeObjects.get(name);
-    if (!attribute) {
-      attribute = new HTMLAttr(ownerElement, name, ownerElement?.ownerDocument ?? null, this.getMetadata(name));
-      this.#attributeObjects.set(name, attribute);
-    }
+    const record = this.findByQualifiedName(String(name));
+    return record ? this.getAttributeObjectForRecord(ownerElement, record) : null;
+  }
+
+  getAttributeObjectNS(ownerElement, namespaceURI, localName) {
+    const record = this.findByNamespace(namespaceURI, toDOMString(localName));
+    return record ? this.getAttributeObjectForRecord(ownerElement, record) : null;
+  }
+
+  getAttributeObjectForRecord(ownerElement, record) {
+    let attribute = ATTRIBUTE_OBJECTS.get(record);
+    if (!attribute) attribute = new HTMLAttr(ownerElement, record, ownerElement?.ownerDocument ?? null);
     return attribute;
   }
 }
+
+function attributeNamespaceKey(namespaceURI, localName) {
+  // Null-namespace names are legal qualified names; the JSON marker cannot be a valid XML name.
+  return namespaceURI === null ? localName : JSON.stringify([namespaceURI, localName]);
+}
+
+function createAttributeRecord(name, value, metadata = null) {
+  const record = {
+    [ATTRIBUTE_RECORD]: true,
+    name: String(name),
+    value,
+    sourceEncoded: false
+  };
+  const namespaceURI = metadata?.namespaceURI ?? null;
+  const localName = metadata?.localName ?? record.name;
+  const prefix = metadata?.prefix ?? null;
+  if (namespaceURI !== null) record.namespaceURI = namespaceURI;
+  if (localName !== record.name) record.localName = localName;
+  if (prefix !== null) record.prefix = prefix;
+  return record;
+}
+
+function recordNamespace(record) { return record.namespaceURI ?? null; }
+function recordLocalName(record) { return record.localName ?? record.name; }
+function recordPrefix(record) { return record.prefix ?? null; }
+
+function attributeRecordFor(attribute) { return attribute[GET_ATTRIBUTE_RECORD](); }
 
 const EMPTY_ATTRIBUTES = Object.freeze({
   size: 0,
@@ -692,8 +965,8 @@ class HTMLNamedNodeMap {
     const ownerElement = ATTRIBUTE_COLLECTION_OWNERS.get(this);
     const attributes = getElementAttributes(ownerElement);
     let current = 0;
-    for (const name of attributes.keys()) {
-      if (current++ === index) return attributes.getAttributeObject(ownerElement, name);
+    if (attributes instanceof HTMLAttributes) for (const record of attributes.records()) {
+      if (current++ === index) return attributes.getAttributeObjectForRecord(ownerElement, record);
     }
     return null;
   }
@@ -704,11 +977,52 @@ class HTMLNamedNodeMap {
     return getElementAttributes(ownerElement).getAttributeObject(ownerElement, name);
   }
 
+  getNamedItemNS(namespaceURI, localName) {
+    if (arguments.length < 2) throw new TypeError("Failed to execute 'getNamedItemNS': 2 arguments required");
+    const ownerElement = ATTRIBUTE_COLLECTION_OWNERS.get(this);
+    const attributes = getElementAttributes(ownerElement);
+    const namespace = normalizeNamespaceURI(namespaceURI);
+    const local = toDOMString(localName);
+    return attributes instanceof HTMLAttributes
+      ? attributes.getAttributeObjectNS(ownerElement, namespace, local) : null;
+  }
+
+  setNamedItemNS(attribute) {
+    const ownerElement = ATTRIBUTE_COLLECTION_OWNERS.get(this);
+    if (!(attribute instanceof HTMLAttr)) throw new TypeError("setNamedItemNS expects an Attr");
+    if (attribute.ownerElement && attribute.ownerElement !== ownerElement) {
+      throw domError("InUseAttributeError", "The attribute is already in use by another element");
+    }
+    const attributes = ensureElementAttributes(ownerElement);
+    const record = attributeRecordFor(attribute);
+    const existing = attributes.findByNamespace(recordNamespace(record), recordLocalName(record));
+    if (existing === record) return null;
+    const replaced = existing ? attributes.getAttributeObjectForRecord(ownerElement, existing) : null;
+    if (existing) attributes.replaceNamespaceRecord(record);
+    else attributes.addRecord(record);
+    attribute.attach(ownerElement);
+    return replaced;
+  }
+
+  removeNamedItemNS(namespaceURI, localName) {
+    if (arguments.length < 2) throw new TypeError("Failed to execute 'removeNamedItemNS': 2 arguments required");
+    const ownerElement = ATTRIBUTE_COLLECTION_OWNERS.get(this);
+    const namespace = normalizeNamespaceURI(namespaceURI);
+    const local = toDOMString(localName);
+    const attributes = getElementAttributes(ownerElement);
+    if (!(attributes instanceof HTMLAttributes)) throw domError("NotFoundError", `The attribute ${local} was not found`);
+    const record = attributes.findByNamespace(namespace, local);
+    if (!record) throw domError("NotFoundError", `The attribute ${local} was not found`);
+    const attribute = attributes.getAttributeObjectForRecord(ownerElement, record);
+    attributes.removeRecord(record);
+    return attribute;
+  }
+
   *[Symbol.iterator]() {
     const ownerElement = ATTRIBUTE_COLLECTION_OWNERS.get(this);
     const attributes = getElementAttributes(ownerElement);
-    for (const name of attributes.keys()) {
-      yield attributes.getAttributeObject(ownerElement, name);
+    if (attributes instanceof HTMLAttributes) for (const record of attributes.records()) {
+      yield attributes.getAttributeObjectForRecord(ownerElement, record);
     }
   }
 
@@ -723,6 +1037,11 @@ export function getInternalAttributes(element, createIfMissing = true) {
     ATTRIBUTE_STORAGE.set(element, attributes);
   }
   return attributes ?? EMPTY_ATTRIBUTES;
+}
+
+export function getInternalAttributeRecords(element) {
+  const attributes = ATTRIBUTE_STORAGE.get(element);
+  return attributes instanceof HTMLAttributes ? attributes.records() : EMPTY_ATTRIBUTE_RECORDS;
 }
 
 function setInternalAttributes(element, attributes) {
@@ -1107,6 +1426,18 @@ class Document extends HTMLNode {
     return new HTMLAttr(null, asciiLower(requestedName), this);
   }
 
+  createAttributeNS(namespaceURI, qualifiedName) {
+    if (arguments.length < 2) throw new TypeError("Failed to execute 'createAttributeNS': 2 arguments required");
+    const namespace = normalizeNamespaceURI(namespaceURI);
+    const name = toDOMString(qualifiedName);
+    const parsed = parseAttributeQualifiedName(name);
+    if (!parsed) throw domError("InvalidCharacterError", `Invalid qualified name: ${name}`);
+    validateNamespace(namespace, parsed.prefix, name);
+    return new HTMLAttr(null, name, this, {
+      namespaceURI: namespace, localName: parsed.localName, prefix: parsed.prefix
+    });
+  }
+
   importNode(node, deep = false) {
     if (arguments.length === 0) throw new TypeError("importNode requires a node");
     if (node?.nodeType === NODE_TYPES.DOCUMENT) throw domError("NotSupportedError", "Documents cannot be imported");
@@ -1247,11 +1578,10 @@ function cloneElement(element, ownerDocument) {
   let attributes = null;
   if (originalAttributes.size) {
     attributes = new HTMLAttributes();
-    for (const [name, value] of originalAttributes) {
-      if (originalAttributes.isSourceEncoded(name)) attributes[SET_SOURCE_ATTRIBUTE](name, value);
-      else attributes.set(name, value);
-      const metadata = originalAttributes.getMetadata(name);
-      if (metadata) attributes.setMetadata(name, metadata);
+    for (const record of originalAttributes.records()) {
+      const clone = createAttributeRecord(record.name, record.value, record);
+      clone.sourceEncoded = record.sourceEncoded;
+      attributes.addRecord(clone);
     }
   }
   const clone = createElementNode({
@@ -1343,7 +1673,10 @@ function nodesEqual(left, right) {
   if (left.nodeType === NODE_TYPES.DOCUMENT_TYPE && (left.name !== right.name || left.publicId !== right.publicId || left.systemId !== right.systemId)) return false;
   if (left.nodeType === NODE_TYPES.ELEMENT) {
     if (left.namespaceURI !== right.namespaceURI || left.localName !== right.localName || left.attributes.length !== right.attributes.length) return false;
-    for (const attr of left.attributes) { const other = right.attributes.getNamedItem(attr.name); if (!other || attr.value !== other.value) return false; }
+    for (const attr of left.attributes) {
+      const other = right.attributes.getNamedItemNS(attr.namespaceURI, attr.localName);
+      if (!other || attr.value !== other.value) return false;
+    }
   }
   const a = internalChildNodes(left), b = internalChildNodes(right);
   if (a.length !== b.length) return false;
@@ -1461,6 +1794,26 @@ function parseQualifiedName(name) {
   return { prefix: name.slice(0, firstColon), localName: name.slice(firstColon + 1) };
 }
 
+const XML_ATTRIBUTE_NAME = /^[\p{L}\p{N}_:][\p{L}\p{N}_.:\-\u00b7\u0300-\u036f\u203f-\u2040]*$/u;
+
+function parseAttributeQualifiedName(name) {
+  if (!XML_ATTRIBUTE_NAME.test(name)) return null;
+  const separator = name.indexOf(":");
+  if (separator === -1) return { prefix: null, localName: name };
+  if (separator === 0 || separator === name.length - 1) return null;
+  return { prefix: name.slice(0, separator), localName: name.slice(separator + 1) };
+}
+
+function normalizeNamespaceURI(namespaceURI) {
+  if (namespaceURI == null) return null;
+  const namespace = toDOMString(namespaceURI);
+  return namespace === "" ? null : namespace;
+}
+
+function toDOMString(value) {
+  return `${value}`;
+}
+
 function validateNamespace(namespace, prefix, qualifiedName) {
   if (prefix && namespace === null) throw domError("NamespaceError", `A prefix requires a namespace: ${qualifiedName}`);
   if (prefix === "xml" && namespace !== XML_NAMESPACE) throw domError("NamespaceError", `The xml prefix requires ${XML_NAMESPACE}`);
@@ -1565,10 +1918,9 @@ function parseOpenTag(source, start, parent, parentNamespace, contextTagName = "
     // source order for the unique attributes this parser exposes.
     if (!attributes?.has(name)) {
       attributes ??= new HTMLAttributes();
-      attributes[SET_SOURCE_ATTRIBUTE](name, value);
       const metadata = namespaceURI !== HTML_NAMESPACE && (name === "xmlns" || name.includes(":"))
         ? foreignAttributeMetadata(name) : null;
-      if (metadata) attributes.setMetadata(name, metadata);
+      attributes[SET_SOURCE_ATTRIBUTE](name, value, metadata);
     }
   }
   return null;

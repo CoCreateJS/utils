@@ -1,4 +1,4 @@
-import { HTML_VOID_ELEMENTS, NODE_TYPES, getInternalAttributes, getRawCharacterData, getTemplateContent, isLegacyScannerNode, isSourceEncodedAttribute, isSourceEncodedCharacterData } from "./html-parser.js";
+import { HTML_VOID_ELEMENTS, NODE_TYPES, getInternalAttributeRecords, getRawCharacterData, getTemplateContent, isLegacyScannerNode, isSourceEncodedCharacterData } from "./html-parser.js";
 import { decodeHtmlReferences, getHtmlReferenceEnd } from "./entities.js";
 
 const RAW_TEXT_ELEMENTS = new Set(["script", "style"]);
@@ -112,14 +112,17 @@ function serializeStack(stack, legacyScannerContext = null) {
     } else if (node.nodeType === NODE_TYPES.DOCUMENT_TYPE) {
       output.push(serializeDoctype(node));
     } else if (node.nodeType === NODE_TYPES.ELEMENT) {
-      const name = node.localName === node.localName?.toLowerCase() ? node.localName : node.tagName;
+      const name = node.prefix ? `${node.prefix}:${node.localName}` :
+        node.localName === node.localName?.toLowerCase() ? node.localName : node.tagName;
       if (typeof name !== "string" || !ELEMENT_NAME.test(name)) throw new TypeError(`Invalid element name: ${name}`);
       output.push("<", name);
-      const attributes = getInternalAttributes(node, false);
+      const attributes = getInternalAttributeRecords(node);
       const legacyScanner = legacyScannerContext ?? isLegacyScannerNode(node);
-      for (const [attributeName, rawValue] of attributes) {
+      for (const record of attributes) {
+        const attributeName = record.name;
+        const rawValue = record.value;
         if (!ATTRIBUTE_NAME.test(attributeName)) throw new TypeError(`Invalid attribute name: ${attributeName}`);
-        const sourceEncoded = isSourceEncodedAttribute(attributes, attributeName);
+        const sourceEncoded = record.sourceEncoded;
         const value = sourceEncoded && legacyScanner ? String(rawValue ?? "") : sourceEncoded
           ? decodeHtmlReferences(rawValue, { inAttribute: true }) : String(rawValue ?? "");
         const quote = legacyScanner ? preferredAttributeQuote(value) : '"';
