@@ -132,7 +132,8 @@ test("SVG foreign attribute spelling survives parser, mutation, and serializatio
   const scanner = new HTMLScanner('<svg viewBox="0 0 10 10" preserveAspectRatio="xMidYMid meet"><linearGradient id="g"></linearGradient></svg>');
   const [svg, gradient] = scanner.querySelectorAll({ tags: ["svg", "linearGradient"] });
   assert.equal(svg.getAttribute("viewBox"), "0 0 10 10");
-  assert.equal(svg.getAttribute("viewbox"), "0 0 10 10");
+  assert.equal(svg.getAttribute("viewbox"), null);
+  assert.equal(scanner.querySelectorAll({ tags: ["svg"], attributes: ["viewbox"] })[0], svg);
   svg.setAttribute("viewBox", "0 0 20 20");
   gradient.setAttribute("gradientUnits", "userSpaceOnUse");
   assert.match(scanner.toString(), /<svg viewBox="0 0 20 20" preserveAspectRatio="xMidYMid meet"><linearGradient id="g" gradientUnits="userSpaceOnUse"><\/linearGradient><\/svg>/);

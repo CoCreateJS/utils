@@ -10,6 +10,13 @@ function normalizeNames(values) {
   return Array.from(values || [], value => String(value).toLowerCase());
 }
 
+function hasLegacyAttribute(element, name) {
+  for (const attribute of element.attributes) {
+    if (String(attribute.name).toLowerCase() === name) return true;
+  }
+  return false;
+}
+
 /** Eager HTML scanner backed by one persistent parsed document. */
 export class HTMLScanner {
   constructor(html, options = {}) {
@@ -37,7 +44,7 @@ export class HTMLScanner {
       if (node.nodeType !== NODE_TYPES.ELEMENT) continue;
       const name = String(node.localName).toLowerCase();
       if (!excludedTags.has(name) && (!targetTags || targetTags.has(name)) &&
-          (!requiredAttributes.length || requiredAttributes.some(attribute => node.hasAttribute(attribute)))) {
+          (!requiredAttributes.length || requiredAttributes.some(attribute => hasLegacyAttribute(node, attribute)))) {
         result.push(node);
       }
       const content = node.content;

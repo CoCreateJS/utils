@@ -1,0 +1,4543 @@
+{
+  "schema": "dom03.2-element-namespaces-v1",
+  "captured_utc": "2027-01-02T02:35:15.040Z",
+  "runtime": {
+    "node": "v26.15.0",
+    "platform": "linux",
+    "arch": "x64",
+    "kernel": "7.0.0-1021-aws",
+    "cpu_count": 2,
+    "flags": [
+      "--expose-gc"
+    ]
+  },
+  "revisions": {
+    "dom03_1_baseline": "76fd553a0f23202b1d56da4fcb72279942e8b73e",
+    "original_scanner": "3a6d3f004ba3de627fb6091e035d8f6cc85070fb",
+    "origin_dev": "d428497cdb2b3713bbffc7b49b9a9b220da9eb61",
+    "origin_experiment_before_commit": "76fd553a0f23202b1d56da4fcb72279942e8b73e"
+  },
+  "chromium": {
+    "binary": "/home/ubuntu/.cache/ms-playwright/chromium-1260/chrome-linux64/chrome",
+    "version": "Google Chrome for Testing 161.0.8219.4",
+    "native_probe": {
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.0.0 Safari/537.36",
+      "parsedNames": [
+        {
+          "nodeName": "CUSTOM-ELEMENT",
+          "tagName": "CUSTOM-ELEMENT",
+          "localName": "custom-element",
+          "namespaceURI": "http://www.w3.org/1999/xhtml",
+          "prefix": null
+        },
+        {
+          "nodeName": "svg",
+          "tagName": "svg",
+          "localName": "svg",
+          "namespaceURI": "http://www.w3.org/2000/svg",
+          "prefix": null
+        },
+        {
+          "nodeName": "linearGradient",
+          "tagName": "linearGradient",
+          "localName": "linearGradient",
+          "namespaceURI": "http://www.w3.org/2000/svg",
+          "prefix": null
+        },
+        {
+          "nodeName": "clipPath",
+          "tagName": "clipPath",
+          "localName": "clipPath",
+          "namespaceURI": "http://www.w3.org/2000/svg",
+          "prefix": null
+        },
+        {
+          "nodeName": "feGaussianBlur",
+          "tagName": "feGaussianBlur",
+          "localName": "feGaussianBlur",
+          "namespaceURI": "http://www.w3.org/2000/svg",
+          "prefix": null
+        },
+        {
+          "nodeName": "foreignObject",
+          "tagName": "foreignObject",
+          "localName": "foreignObject",
+          "namespaceURI": "http://www.w3.org/2000/svg",
+          "prefix": null
+        },
+        {
+          "nodeName": "DIV",
+          "tagName": "DIV",
+          "localName": "div",
+          "namespaceURI": "http://www.w3.org/1999/xhtml",
+          "prefix": null
+        },
+        {
+          "nodeName": "math",
+          "tagName": "math",
+          "localName": "math",
+          "namespaceURI": "http://www.w3.org/1998/Math/MathML",
+          "prefix": null
+        },
+        {
+          "nodeName": "mi",
+          "tagName": "mi",
+          "localName": "mi",
+          "namespaceURI": "http://www.w3.org/1998/Math/MathML",
+          "prefix": null
+        },
+        {
+          "nodeName": "mn",
+          "tagName": "mn",
+          "localName": "mn",
+          "namespaceURI": "http://www.w3.org/1998/Math/MathML",
+          "prefix": null
+        },
+        {
+          "nodeName": "mo",
+          "tagName": "mo",
+          "localName": "mo",
+          "namespaceURI": "http://www.w3.org/1998/Math/MathML",
+          "prefix": null
+        },
+        {
+          "nodeName": "mrow",
+          "tagName": "mrow",
+          "localName": "mrow",
+          "namespaceURI": "http://www.w3.org/1998/Math/MathML",
+          "prefix": null
+        },
+        {
+          "nodeName": "mi",
+          "tagName": "mi",
+          "localName": "mi",
+          "namespaceURI": "http://www.w3.org/1998/Math/MathML",
+          "prefix": null
+        },
+        {
+          "nodeName": "mtext",
+          "tagName": "mtext",
+          "localName": "mtext",
+          "namespaceURI": "http://www.w3.org/1998/Math/MathML",
+          "prefix": null
+        },
+        {
+          "nodeName": "SPAN",
+          "tagName": "SPAN",
+          "localName": "span",
+          "namespaceURI": "http://www.w3.org/1999/xhtml",
+          "prefix": null
+        },
+        {
+          "nodeName": "mglyph",
+          "tagName": "mglyph",
+          "localName": "mglyph",
+          "namespaceURI": "http://www.w3.org/1998/Math/MathML",
+          "prefix": null
+        },
+        {
+          "nodeName": "annotation-xml",
+          "tagName": "annotation-xml",
+          "localName": "annotation-xml",
+          "namespaceURI": "http://www.w3.org/1998/Math/MathML",
+          "prefix": null
+        },
+        {
+          "nodeName": "DIV",
+          "tagName": "DIV",
+          "localName": "div",
+          "namespaceURI": "http://www.w3.org/1999/xhtml",
+          "prefix": null
+        },
+        {
+          "nodeName": "svg",
+          "tagName": "svg",
+          "localName": "svg",
+          "namespaceURI": "http://www.w3.org/2000/svg",
+          "prefix": null
+        },
+        {
+          "nodeName": "path",
+          "tagName": "path",
+          "localName": "path",
+          "namespaceURI": "http://www.w3.org/2000/svg",
+          "prefix": null
+        }
+      ],
+      "svgAttributes": [
+        {
+          "name": "viewBox",
+          "nodeName": "viewBox",
+          "localName": "viewBox",
+          "prefix": null,
+          "namespaceURI": null,
+          "value": "0"
+        },
+        {
+          "name": "preserveAspectRatio",
+          "nodeName": "preserveAspectRatio",
+          "localName": "preserveAspectRatio",
+          "prefix": null,
+          "namespaceURI": null,
+          "value": "xMidYMid"
+        },
+        {
+          "name": "gradientUnits",
+          "nodeName": "gradientUnits",
+          "localName": "gradientUnits",
+          "prefix": null,
+          "namespaceURI": null,
+          "value": "userSpaceOnUse"
+        },
+        {
+          "name": "markerWidth",
+          "nodeName": "markerWidth",
+          "localName": "markerWidth",
+          "prefix": null,
+          "namespaceURI": null,
+          "value": "4"
+        },
+        {
+          "name": "xlink:href",
+          "nodeName": "xlink:href",
+          "localName": "href",
+          "prefix": "xlink",
+          "namespaceURI": "http://www.w3.org/1999/xlink",
+          "value": "#g"
+        },
+        {
+          "name": "xml:lang",
+          "nodeName": "xml:lang",
+          "localName": "lang",
+          "prefix": "xml",
+          "namespaceURI": "http://www.w3.org/XML/1998/namespace",
+          "value": "en"
+        },
+        {
+          "name": "xmlns",
+          "nodeName": "xmlns",
+          "localName": "xmlns",
+          "prefix": null,
+          "namespaceURI": "http://www.w3.org/2000/xmlns/",
+          "value": "http://www.w3.org/2000/svg"
+        },
+        {
+          "name": "xmlns:xlink",
+          "nodeName": "xmlns:xlink",
+          "localName": "xlink",
+          "prefix": "xmlns",
+          "namespaceURI": "http://www.w3.org/2000/xmlns/",
+          "value": "http://www.w3.org/1999/xlink"
+        },
+        {
+          "name": "customattr",
+          "nodeName": "customattr",
+          "localName": "customattr",
+          "prefix": null,
+          "namespaceURI": null,
+          "value": ""
+        }
+      ],
+      "tagLookups": {
+        "svg": 2,
+        "SVG": 0,
+        "linearGradient": 1,
+        "lineargradient": 0,
+        "div": 2,
+        "wildcard": 20
+      },
+      "integrationPoints": {
+        "foreignObject": [
+          "div",
+          "http://www.w3.org/1999/xhtml"
+        ],
+        "mathText": [
+          "http://www.w3.org/1999/xhtml",
+          "http://www.w3.org/1998/Math/MathML"
+        ],
+        "annotationXml": [
+          "http://www.w3.org/1999/xhtml",
+          "http://www.w3.org/2000/svg"
+        ]
+      },
+      "explicitCreation": {
+        "html": {
+          "nodeName": "MY-X",
+          "tagName": "MY-X",
+          "localName": "my-x",
+          "namespaceURI": "http://www.w3.org/1999/xhtml",
+          "prefix": null
+        },
+        "htmlNamespace": {
+          "nodeName": "DIV",
+          "tagName": "DIV",
+          "localName": "DIV",
+          "namespaceURI": "http://www.w3.org/1999/xhtml",
+          "prefix": null
+        },
+        "svg": {
+          "nodeName": "LinearGradient",
+          "tagName": "LinearGradient",
+          "localName": "LinearGradient",
+          "namespaceURI": "http://www.w3.org/2000/svg",
+          "prefix": null
+        },
+        "math": {
+          "nodeName": "Mi",
+          "tagName": "Mi",
+          "localName": "Mi",
+          "namespaceURI": "http://www.w3.org/1998/Math/MathML",
+          "prefix": null
+        },
+        "plain": {
+          "nodeName": "Widget",
+          "tagName": "Widget",
+          "localName": "Widget",
+          "namespaceURI": null,
+          "prefix": null
+        }
+      },
+      "foreignAttributeLookup": {
+        "viewBox": "0",
+        "lowercase": null,
+        "uppercasePresent": false
+      },
+      "foreignAttributeMutation": {
+        "names": [
+          "viewBox",
+          "preserveAspectRatio",
+          "gradientUnits",
+          "markerWidth",
+          "xlink:href",
+          "xml:lang",
+          "xmlns",
+          "xmlns:xlink",
+          "customattr",
+          "viewbox"
+        ],
+        "viewBox": "0",
+        "viewbox": "other"
+      },
+      "serialization": "<custom-element data-x=\"1\"></custom-element><svg viewBox=\"0\" preserveAspectRatio=\"xMidYMid\" gradientUnits=\"userSpaceOnUse\" markerWidth=\"4\" xlink:href=\"#g\" xml:lang=\"en\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" customattr=\"\" viewbox=\"other\"><linearGradient><clipPath><feGaussianBlur></feGaussianBlur></clipPath><foreignObject><div></div></foreignObject></linearGradient></svg><math definitionURL=\"urn:test\"><mi></mi><mn></mn><mo></mo><mrow><mi></mi></mrow><mtext><span></span><mglyph></mglyph></mtext><annotation-xml encoding=\"text/html\"><div></div><svg><path></path></svg></annotation-xml></math>"
+    }
+  },
+  "parser_benchmark": {
+    "baseline_revision": "76fd553a0f23202b1d56da4fcb72279942e8b73e",
+    "warmups": 1,
+    "trials": 3,
+    "raw": {
+      "node": "v26.15.0",
+      "platform": "linux",
+      "arch": "x64",
+      "kernel": "7.0.0-1021-aws",
+      "cpu_count": 2,
+      "flags": [
+        "--expose-gc"
+      ],
+      "warmups": 1,
+      "trials": 3,
+      "revisions": {
+        "/tmp/dom032-baseline": "/tmp/dom032-baseline",
+        "/home/ubuntu/Dev/CoCreateJS/modules/utils": "/home/ubuntu/Dev/CoCreateJS/modules/utils"
+      },
+      "records": [
+        {
+          "kind": "parse",
+          "profile": "html",
+          "units": 100,
+          "input_bytes": 5883,
+          "shape": [
+            {
+              "root": "/tmp/dom032-baseline",
+              "count": 302,
+              "elements": 201,
+              "serialized_sha256": "e929cd1bd1074035012595097fedea7f2419ff48408bd22ea8507a21c9193983"
+            },
+            {
+              "root": "/home/ubuntu/Dev/CoCreateJS/modules/utils",
+              "count": 302,
+              "elements": 201,
+              "serialized_sha256": "e929cd1bd1074035012595097fedea7f2419ff48408bd22ea8507a21c9193983"
+            }
+          ],
+          "output_hash_equal": true,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 3.8969,
+              "min_ms": 3.7644,
+              "max_ms": 4.4958,
+              "stdev_ms": 0.3182,
+              "samples_ms": [
+                4.4958,
+                3.7644,
+                3.8969
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 3.7012,
+              "min_ms": 3.3029,
+              "max_ms": 6.6627,
+              "stdev_ms": 1.4988,
+              "samples_ms": [
+                6.6627,
+                3.3029,
+                3.7012
+              ]
+            }
+          }
+        },
+        {
+          "kind": "parse",
+          "profile": "html",
+          "units": 1000,
+          "input_bytes": 61683,
+          "shape": [
+            {
+              "root": "/tmp/dom032-baseline",
+              "count": 3002,
+              "elements": 2001,
+              "serialized_sha256": "111eb616f4fd8bc68847975886ad44097e61aa4c50b805bec427670df18e4d32"
+            },
+            {
+              "root": "/home/ubuntu/Dev/CoCreateJS/modules/utils",
+              "count": 3002,
+              "elements": 2001,
+              "serialized_sha256": "111eb616f4fd8bc68847975886ad44097e61aa4c50b805bec427670df18e4d32"
+            }
+          ],
+          "output_hash_equal": true,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 13.722,
+              "min_ms": 12.6976,
+              "max_ms": 17.5816,
+              "stdev_ms": 2.1029,
+              "samples_ms": [
+                13.722,
+                17.5816,
+                12.6976
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 18.5706,
+              "min_ms": 17.4148,
+              "max_ms": 25.778,
+              "stdev_ms": 3.7002,
+              "samples_ms": [
+                17.4148,
+                18.5706,
+                25.778
+              ]
+            }
+          }
+        },
+        {
+          "kind": "parse",
+          "profile": "html",
+          "units": 10000,
+          "input_bytes": 646683,
+          "shape": [
+            {
+              "root": "/tmp/dom032-baseline",
+              "count": 30002,
+              "elements": 20001,
+              "serialized_sha256": "0550ae0eafba856030770654b76d48031d03cafb3b792e926f745cde51ae3cfb"
+            },
+            {
+              "root": "/home/ubuntu/Dev/CoCreateJS/modules/utils",
+              "count": 30002,
+              "elements": 20001,
+              "serialized_sha256": "0550ae0eafba856030770654b76d48031d03cafb3b792e926f745cde51ae3cfb"
+            }
+          ],
+          "output_hash_equal": true,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 129.3083,
+              "min_ms": 129.1038,
+              "max_ms": 147.3656,
+              "stdev_ms": 8.5609,
+              "samples_ms": [
+                147.3656,
+                129.3083,
+                129.1038
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 119.391,
+              "min_ms": 116.7779,
+              "max_ms": 134.3471,
+              "stdev_ms": 7.7401,
+              "samples_ms": [
+                119.391,
+                134.3471,
+                116.7779
+              ]
+            }
+          }
+        },
+        {
+          "kind": "parse",
+          "profile": "svg",
+          "units": 100,
+          "input_bytes": 11001,
+          "shape": [
+            {
+              "root": "/tmp/dom032-baseline",
+              "count": 202,
+              "elements": 201,
+              "serialized_sha256": "9c2e8d3101294cb5111a2986d062eaa18b8ee71e28b28a1b189d50a1811206e2"
+            },
+            {
+              "root": "/home/ubuntu/Dev/CoCreateJS/modules/utils",
+              "count": 202,
+              "elements": 201,
+              "serialized_sha256": "9c2e8d3101294cb5111a2986d062eaa18b8ee71e28b28a1b189d50a1811206e2"
+            }
+          ],
+          "output_hash_equal": true,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 3.0757,
+              "min_ms": 2.9475,
+              "max_ms": 6.2782,
+              "stdev_ms": 1.5408,
+              "samples_ms": [
+                6.2782,
+                2.9475,
+                3.0757
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 4.8882,
+              "min_ms": 3.3564,
+              "max_ms": 9.5903,
+              "stdev_ms": 2.6524,
+              "samples_ms": [
+                9.5903,
+                4.8882,
+                3.3564
+              ]
+            }
+          }
+        },
+        {
+          "kind": "parse",
+          "profile": "svg",
+          "units": 1000,
+          "input_bytes": 110901,
+          "shape": [
+            {
+              "root": "/tmp/dom032-baseline",
+              "count": 2002,
+              "elements": 2001,
+              "serialized_sha256": "8c01d06b214241e98e0f65d3144ca481425d23477d7ac675472bfd72ca0080d3"
+            },
+            {
+              "root": "/home/ubuntu/Dev/CoCreateJS/modules/utils",
+              "count": 2002,
+              "elements": 2001,
+              "serialized_sha256": "8c01d06b214241e98e0f65d3144ca481425d23477d7ac675472bfd72ca0080d3"
+            }
+          ],
+          "output_hash_equal": true,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 23.3051,
+              "min_ms": 22.5493,
+              "max_ms": 23.9105,
+              "stdev_ms": 0.5568,
+              "samples_ms": [
+                23.3051,
+                22.5493,
+                23.9105
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 27.1075,
+              "min_ms": 26.8666,
+              "max_ms": 37.9948,
+              "stdev_ms": 5.19,
+              "samples_ms": [
+                37.9948,
+                26.8666,
+                27.1075
+              ]
+            }
+          }
+        },
+        {
+          "kind": "parse",
+          "profile": "svg",
+          "units": 10000,
+          "input_bytes": 1118901,
+          "shape": [
+            {
+              "root": "/tmp/dom032-baseline",
+              "count": 20002,
+              "elements": 20001,
+              "serialized_sha256": "a543b7a1be8e8f3b5c49c10844a4b3423b3a0c203ce03dfab9f633fa236b438c"
+            },
+            {
+              "root": "/home/ubuntu/Dev/CoCreateJS/modules/utils",
+              "count": 20002,
+              "elements": 20001,
+              "serialized_sha256": "a543b7a1be8e8f3b5c49c10844a4b3423b3a0c203ce03dfab9f633fa236b438c"
+            }
+          ],
+          "output_hash_equal": true,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 185.8882,
+              "min_ms": 153.432,
+              "max_ms": 187.1521,
+              "stdev_ms": 15.6064,
+              "samples_ms": [
+                187.1521,
+                153.432,
+                185.8882
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 155.3528,
+              "min_ms": 152.3312,
+              "max_ms": 168.8822,
+              "stdev_ms": 7.1966,
+              "samples_ms": [
+                168.8822,
+                155.3528,
+                152.3312
+              ]
+            }
+          }
+        },
+        {
+          "kind": "parse",
+          "profile": "mathml",
+          "units": 100,
+          "input_bytes": 4623,
+          "shape": [
+            {
+              "root": "/tmp/dom032-baseline",
+              "count": 702,
+              "elements": 401,
+              "serialized_sha256": "c4a741bf23b460a608e5b124a17967beb8cf8e9e59487654987d99566151f494"
+            },
+            {
+              "root": "/home/ubuntu/Dev/CoCreateJS/modules/utils",
+              "count": 702,
+              "elements": 401,
+              "serialized_sha256": "c4a741bf23b460a608e5b124a17967beb8cf8e9e59487654987d99566151f494"
+            }
+          ],
+          "output_hash_equal": true,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 6.643,
+              "min_ms": 2.7579,
+              "max_ms": 7.5124,
+              "stdev_ms": 2.0671,
+              "samples_ms": [
+                6.643,
+                2.7579,
+                7.5124
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 5.214,
+              "min_ms": 4.3056,
+              "max_ms": 5.9185,
+              "stdev_ms": 0.6602,
+              "samples_ms": [
+                5.214,
+                5.9185,
+                4.3056
+              ]
+            }
+          }
+        },
+        {
+          "kind": "parse",
+          "profile": "mathml",
+          "units": 1000,
+          "input_bytes": 47823,
+          "shape": [
+            {
+              "root": "/tmp/dom032-baseline",
+              "count": 7002,
+              "elements": 4001,
+              "serialized_sha256": "24cea3e0c39f861ed22d24329b2425ae08fda19bd5242177d9c3c59bd488b331"
+            },
+            {
+              "root": "/home/ubuntu/Dev/CoCreateJS/modules/utils",
+              "count": 7002,
+              "elements": 4001,
+              "serialized_sha256": "24cea3e0c39f861ed22d24329b2425ae08fda19bd5242177d9c3c59bd488b331"
+            }
+          ],
+          "output_hash_equal": true,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 25.4393,
+              "min_ms": 22.7434,
+              "max_ms": 37.6467,
+              "stdev_ms": 6.4842,
+              "samples_ms": [
+                37.6467,
+                22.7434,
+                25.4393
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 26.4233,
+              "min_ms": 22.2517,
+              "max_ms": 42.7548,
+              "stdev_ms": 8.8475,
+              "samples_ms": [
+                42.7548,
+                26.4233,
+                22.2517
+              ]
+            }
+          }
+        },
+        {
+          "kind": "parse",
+          "profile": "mathml",
+          "units": 10000,
+          "input_bytes": 497823,
+          "shape": [
+            {
+              "root": "/tmp/dom032-baseline",
+              "count": 70002,
+              "elements": 40001,
+              "serialized_sha256": "086a7e55c400a9a89e2d5b5fb6fe195646872b0dba6a056d670cd9296c16b961"
+            },
+            {
+              "root": "/home/ubuntu/Dev/CoCreateJS/modules/utils",
+              "count": 70002,
+              "elements": 40001,
+              "serialized_sha256": "086a7e55c400a9a89e2d5b5fb6fe195646872b0dba6a056d670cd9296c16b961"
+            }
+          ],
+          "output_hash_equal": true,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 253.088,
+              "min_ms": 240.4807,
+              "max_ms": 253.3655,
+              "stdev_ms": 6.0096,
+              "samples_ms": [
+                253.088,
+                240.4807,
+                253.3655
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 246.7013,
+              "min_ms": 186.2442,
+              "max_ms": 273.4916,
+              "stdev_ms": 36.4918,
+              "samples_ms": [
+                246.7013,
+                273.4916,
+                186.2442
+              ]
+            }
+          }
+        },
+        {
+          "kind": "parse",
+          "profile": "mixed",
+          "units": 100,
+          "input_bytes": 16793,
+          "shape": [
+            {
+              "root": "/tmp/dom032-baseline",
+              "count": 802,
+              "elements": 701,
+              "serialized_sha256": "76b60ccdeb48bcf1eccc0507042381f6ae939f00e0dfcba11634948e71c2eb5c"
+            },
+            {
+              "root": "/home/ubuntu/Dev/CoCreateJS/modules/utils",
+              "count": 802,
+              "elements": 701,
+              "serialized_sha256": "76b60ccdeb48bcf1eccc0507042381f6ae939f00e0dfcba11634948e71c2eb5c"
+            }
+          ],
+          "output_hash_equal": true,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 9.3563,
+              "min_ms": 7.6234,
+              "max_ms": 11.948,
+              "stdev_ms": 1.7771,
+              "samples_ms": [
+                11.948,
+                7.6234,
+                9.3563
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 8.6019,
+              "min_ms": 7.1515,
+              "max_ms": 9.7013,
+              "stdev_ms": 1.0442,
+              "samples_ms": [
+                8.6019,
+                9.7013,
+                7.1515
+              ]
+            }
+          }
+        },
+        {
+          "kind": "parse",
+          "profile": "mixed",
+          "units": 1000,
+          "input_bytes": 169793,
+          "shape": [
+            {
+              "root": "/tmp/dom032-baseline",
+              "count": 8002,
+              "elements": 7001,
+              "serialized_sha256": "095fc8bf522db149e48e25d0449b22c328286ada8e8f8cc3ff121b502db4ff8c"
+            },
+            {
+              "root": "/home/ubuntu/Dev/CoCreateJS/modules/utils",
+              "count": 8002,
+              "elements": 7001,
+              "serialized_sha256": "095fc8bf522db149e48e25d0449b22c328286ada8e8f8cc3ff121b502db4ff8c"
+            }
+          ],
+          "output_hash_equal": true,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 47.7673,
+              "min_ms": 44.9578,
+              "max_ms": 55.2068,
+              "stdev_ms": 4.3241,
+              "samples_ms": [
+                47.7673,
+                55.2068,
+                44.9578
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 39.8451,
+              "min_ms": 38.8466,
+              "max_ms": 60.3589,
+              "stdev_ms": 9.914,
+              "samples_ms": [
+                39.8451,
+                60.3589,
+                38.8466
+              ]
+            }
+          }
+        },
+        {
+          "kind": "parse",
+          "profile": "mixed",
+          "units": 10000,
+          "input_bytes": 1717793,
+          "shape": [
+            {
+              "root": "/tmp/dom032-baseline",
+              "count": 80002,
+              "elements": 70001,
+              "serialized_sha256": "294d6641763f1757701a3b92531ad93f7d94c980352342ec38ab3f661781a048"
+            },
+            {
+              "root": "/home/ubuntu/Dev/CoCreateJS/modules/utils",
+              "count": 80002,
+              "elements": 70001,
+              "serialized_sha256": "294d6641763f1757701a3b92531ad93f7d94c980352342ec38ab3f661781a048"
+            }
+          ],
+          "output_hash_equal": true,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 557.8359,
+              "min_ms": 523.1256,
+              "max_ms": 568.4427,
+              "stdev_ms": 19.3533,
+              "samples_ms": [
+                557.8359,
+                523.1256,
+                568.4427
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 519.2212,
+              "min_ms": 485.5216,
+              "max_ms": 525.6742,
+              "stdev_ms": 17.6053,
+              "samples_ms": [
+                485.5216,
+                519.2212,
+                525.6742
+              ]
+            }
+          }
+        },
+        {
+          "kind": "parse",
+          "profile": "attribute_heavy",
+          "units": 100,
+          "input_bytes": 23303,
+          "shape": [
+            {
+              "root": "/tmp/dom032-baseline",
+              "count": 202,
+              "elements": 101,
+              "serialized_sha256": "702a15cb087e48cb2bba3626d13db2b9bcc3b49ea538179c54e40c27c74d316b"
+            },
+            {
+              "root": "/home/ubuntu/Dev/CoCreateJS/modules/utils",
+              "count": 202,
+              "elements": 101,
+              "serialized_sha256": "702a15cb087e48cb2bba3626d13db2b9bcc3b49ea538179c54e40c27c74d316b"
+            }
+          ],
+          "output_hash_equal": true,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 6.819,
+              "min_ms": 3.5386,
+              "max_ms": 8.5144,
+              "stdev_ms": 2.0654,
+              "samples_ms": [
+                6.819,
+                3.5386,
+                8.5144
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 10.3789,
+              "min_ms": 7.0885,
+              "max_ms": 14.3255,
+              "stdev_ms": 2.9585,
+              "samples_ms": [
+                7.0885,
+                10.3789,
+                14.3255
+              ]
+            }
+          }
+        },
+        {
+          "kind": "parse",
+          "profile": "attribute_heavy",
+          "units": 1000,
+          "input_bytes": 233903,
+          "shape": [
+            {
+              "root": "/tmp/dom032-baseline",
+              "count": 2002,
+              "elements": 1001,
+              "serialized_sha256": "f987dd2bfcfe6d03b05129ece34533fbfe92e1ca324422da144becb47ce65d17"
+            },
+            {
+              "root": "/home/ubuntu/Dev/CoCreateJS/modules/utils",
+              "count": 2002,
+              "elements": 1001,
+              "serialized_sha256": "f987dd2bfcfe6d03b05129ece34533fbfe92e1ca324422da144becb47ce65d17"
+            }
+          ],
+          "output_hash_equal": true,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 30.2803,
+              "min_ms": 28.7651,
+              "max_ms": 40.7149,
+              "stdev_ms": 5.3122,
+              "samples_ms": [
+                30.2803,
+                28.7651,
+                40.7149
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 30.5796,
+              "min_ms": 27.913,
+              "max_ms": 36.2135,
+              "stdev_ms": 3.4601,
+              "samples_ms": [
+                30.5796,
+                36.2135,
+                27.913
+              ]
+            }
+          }
+        },
+        {
+          "kind": "parse",
+          "profile": "attribute_heavy",
+          "units": 10000,
+          "input_bytes": 2348903,
+          "shape": [
+            {
+              "root": "/tmp/dom032-baseline",
+              "count": 20002,
+              "elements": 10001,
+              "serialized_sha256": "7ea8c21d0f475cf83972c7e1e0b1198632f26d042902bd5fdb0189427e7dcd22"
+            },
+            {
+              "root": "/home/ubuntu/Dev/CoCreateJS/modules/utils",
+              "count": 20002,
+              "elements": 10001,
+              "serialized_sha256": "7ea8c21d0f475cf83972c7e1e0b1198632f26d042902bd5fdb0189427e7dcd22"
+            }
+          ],
+          "output_hash_equal": true,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 238.4626,
+              "min_ms": 235.9756,
+              "max_ms": 245.6345,
+              "stdev_ms": 4.095,
+              "samples_ms": [
+                245.6345,
+                235.9756,
+                238.4626
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 238.426,
+              "min_ms": 219.6356,
+              "max_ms": 247.6858,
+              "stdev_ms": 11.6697,
+              "samples_ms": [
+                238.426,
+                247.6858,
+                219.6356
+              ]
+            }
+          }
+        },
+        {
+          "kind": "parse",
+          "profile": "attribute_free",
+          "units": 100,
+          "input_bytes": 2603,
+          "shape": [
+            {
+              "root": "/tmp/dom032-baseline",
+              "count": 302,
+              "elements": 201,
+              "serialized_sha256": "0fffd0bd9a0eba9d15d97307802bec24a5f026cc45beb4f132f2ab6096497f3b"
+            },
+            {
+              "root": "/home/ubuntu/Dev/CoCreateJS/modules/utils",
+              "count": 302,
+              "elements": 201,
+              "serialized_sha256": "0fffd0bd9a0eba9d15d97307802bec24a5f026cc45beb4f132f2ab6096497f3b"
+            }
+          ],
+          "output_hash_equal": true,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 5.3091,
+              "min_ms": 1.898,
+              "max_ms": 7.2815,
+              "stdev_ms": 2.2238,
+              "samples_ms": [
+                5.3091,
+                1.898,
+                7.2815
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 4.1337,
+              "min_ms": 2.181,
+              "max_ms": 4.6435,
+              "stdev_ms": 1.0613,
+              "samples_ms": [
+                4.1337,
+                4.6435,
+                2.181
+              ]
+            }
+          }
+        },
+        {
+          "kind": "parse",
+          "profile": "attribute_free",
+          "units": 1000,
+          "input_bytes": 26903,
+          "shape": [
+            {
+              "root": "/tmp/dom032-baseline",
+              "count": 3002,
+              "elements": 2001,
+              "serialized_sha256": "b192e6870c18074594229679c02371303a68aa9db965bb94026a05890176d0d6"
+            },
+            {
+              "root": "/home/ubuntu/Dev/CoCreateJS/modules/utils",
+              "count": 3002,
+              "elements": 2001,
+              "serialized_sha256": "b192e6870c18074594229679c02371303a68aa9db965bb94026a05890176d0d6"
+            }
+          ],
+          "output_hash_equal": true,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 18.9619,
+              "min_ms": 17.5063,
+              "max_ms": 22.7178,
+              "stdev_ms": 2.1956,
+              "samples_ms": [
+                22.7178,
+                18.9619,
+                17.5063
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 19.1674,
+              "min_ms": 13.5889,
+              "max_ms": 21.4034,
+              "stdev_ms": 3.2861,
+              "samples_ms": [
+                19.1674,
+                21.4034,
+                13.5889
+              ]
+            }
+          }
+        },
+        {
+          "kind": "parse",
+          "profile": "attribute_free",
+          "units": 10000,
+          "input_bytes": 278903,
+          "shape": [
+            {
+              "root": "/tmp/dom032-baseline",
+              "count": 30002,
+              "elements": 20001,
+              "serialized_sha256": "1428f8396bd889d24e81cacd4a3c4cf03776d1655825cb8bf6cedd768cee384e"
+            },
+            {
+              "root": "/home/ubuntu/Dev/CoCreateJS/modules/utils",
+              "count": 30002,
+              "elements": 20001,
+              "serialized_sha256": "1428f8396bd889d24e81cacd4a3c4cf03776d1655825cb8bf6cedd768cee384e"
+            }
+          ],
+          "output_hash_equal": true,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 127.5994,
+              "min_ms": 102.99,
+              "max_ms": 161.8825,
+              "stdev_ms": 24.1506,
+              "samples_ms": [
+                127.5994,
+                102.99,
+                161.8825
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 116.4711,
+              "min_ms": 113.1194,
+              "max_ms": 146.0137,
+              "stdev_ms": 14.78,
+              "samples_ms": [
+                146.0137,
+                116.4711,
+                113.1194
+              ]
+            }
+          }
+        },
+        {
+          "kind": "element_creation",
+          "elements": 100,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 0.5707,
+              "min_ms": 0.5566,
+              "max_ms": 0.604,
+              "stdev_ms": 0.0198,
+              "samples_ms": [
+                0.604,
+                0.5566,
+                0.5707
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 0.6257,
+              "min_ms": 0.5634,
+              "max_ms": 5.6323,
+              "stdev_ms": 2.3749,
+              "samples_ms": [
+                0.6257,
+                5.6323,
+                0.5634
+              ]
+            }
+          }
+        },
+        {
+          "kind": "cross_parent_mutation",
+          "elements": 100,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 3.5392,
+              "min_ms": 0.7087,
+              "max_ms": 8.7365,
+              "stdev_ms": 3.3245,
+              "samples_ms": [
+                3.5392,
+                0.7087,
+                8.7365
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 0.6856,
+              "min_ms": 0.6442,
+              "max_ms": 0.8057,
+              "stdev_ms": 0.0685,
+              "samples_ms": [
+                0.6856,
+                0.8057,
+                0.6442
+              ]
+            }
+          }
+        },
+        {
+          "kind": "element_creation",
+          "elements": 1000,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 7.0695,
+              "min_ms": 3.7585,
+              "max_ms": 10.8806,
+              "stdev_ms": 2.91,
+              "samples_ms": [
+                3.7585,
+                7.0695,
+                10.8806
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 8.2579,
+              "min_ms": 7.1431,
+              "max_ms": 12.1122,
+              "stdev_ms": 2.1289,
+              "samples_ms": [
+                12.1122,
+                7.1431,
+                8.2579
+              ]
+            }
+          }
+        },
+        {
+          "kind": "cross_parent_mutation",
+          "elements": 1000,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 5.5531,
+              "min_ms": 4.8868,
+              "max_ms": 7.5839,
+              "stdev_ms": 1.1471,
+              "samples_ms": [
+                7.5839,
+                4.8868,
+                5.5531
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 4.0075,
+              "min_ms": 3.1034,
+              "max_ms": 5.723,
+              "stdev_ms": 1.0864,
+              "samples_ms": [
+                5.723,
+                4.0075,
+                3.1034
+              ]
+            }
+          }
+        },
+        {
+          "kind": "element_creation",
+          "elements": 10000,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 32.0071,
+              "min_ms": 28.4947,
+              "max_ms": 37.4965,
+              "stdev_ms": 3.7044,
+              "samples_ms": [
+                32.0071,
+                28.4947,
+                37.4965
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 31.5064,
+              "min_ms": 30.9927,
+              "max_ms": 37.5875,
+              "stdev_ms": 2.9951,
+              "samples_ms": [
+                37.5875,
+                31.5064,
+                30.9927
+              ]
+            }
+          }
+        },
+        {
+          "kind": "cross_parent_mutation",
+          "elements": 10000,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 76.1511,
+              "min_ms": 75.3251,
+              "max_ms": 86.2445,
+              "stdev_ms": 4.9642,
+              "samples_ms": [
+                86.2445,
+                75.3251,
+                76.1511
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 91.2381,
+              "min_ms": 72.4659,
+              "max_ms": 98.8361,
+              "stdev_ms": 11.0831,
+              "samples_ms": [
+                91.2381,
+                72.4659,
+                98.8361
+              ]
+            }
+          }
+        },
+        {
+          "kind": "tag_name_lookup",
+          "profile": "html",
+          "units": 100,
+          "repetitions": 3,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 0.2024,
+              "min_ms": 0.1559,
+              "max_ms": 0.2026,
+              "stdev_ms": 0.022,
+              "samples_ms": [
+                0.2024,
+                0.2026,
+                0.1559
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 0.2001,
+              "min_ms": 0.1516,
+              "max_ms": 0.2152,
+              "stdev_ms": 0.0271,
+              "samples_ms": [
+                0.2152,
+                0.2001,
+                0.1516
+              ]
+            }
+          }
+        },
+        {
+          "kind": "attribute_access",
+          "profile": "html",
+          "units": 100,
+          "repetitions": 50000,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 46.7635,
+              "min_ms": 23.4665,
+              "max_ms": 65.9031,
+              "stdev_ms": 17.3524,
+              "samples_ms": [
+                65.9031,
+                23.4665,
+                46.7635
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 33.5825,
+              "min_ms": 32.5247,
+              "max_ms": 37.5321,
+              "stdev_ms": 2.1549,
+              "samples_ms": [
+                33.5825,
+                37.5321,
+                32.5247
+              ]
+            }
+          }
+        },
+        {
+          "kind": "serialization",
+          "profile": "html",
+          "units": 100,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 3.3297,
+              "min_ms": 1.3107,
+              "max_ms": 5.4645,
+              "stdev_ms": 1.696,
+              "samples_ms": [
+                5.4645,
+                1.3107,
+                3.3297
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 1.3827,
+              "min_ms": 1.3387,
+              "max_ms": 5.5153,
+              "stdev_ms": 1.9586,
+              "samples_ms": [
+                1.3827,
+                1.3387,
+                5.5153
+              ]
+            }
+          }
+        },
+        {
+          "kind": "tag_name_lookup",
+          "profile": "html",
+          "units": 1000,
+          "repetitions": 3,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 1.059,
+              "min_ms": 1.0321,
+              "max_ms": 12.3047,
+              "stdev_ms": 5.3076,
+              "samples_ms": [
+                12.3047,
+                1.0321,
+                1.059
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 1.586,
+              "min_ms": 1.2537,
+              "max_ms": 4.1127,
+              "stdev_ms": 1.2766,
+              "samples_ms": [
+                4.1127,
+                1.2537,
+                1.586
+              ]
+            }
+          }
+        },
+        {
+          "kind": "attribute_access",
+          "profile": "html",
+          "units": 1000,
+          "repetitions": 50000,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 41.7779,
+              "min_ms": 35.0292,
+              "max_ms": 61.6378,
+              "stdev_ms": 11.2939,
+              "samples_ms": [
+                61.6378,
+                35.0292,
+                41.7779
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 35.1955,
+              "min_ms": 27.682,
+              "max_ms": 44.0811,
+              "stdev_ms": 6.7027,
+              "samples_ms": [
+                35.1955,
+                44.0811,
+                27.682
+              ]
+            }
+          }
+        },
+        {
+          "kind": "serialization",
+          "profile": "html",
+          "units": 1000,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 17.1804,
+              "min_ms": 14.4303,
+              "max_ms": 17.8887,
+              "stdev_ms": 1.4916,
+              "samples_ms": [
+                14.4303,
+                17.8887,
+                17.1804
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 21.2449,
+              "min_ms": 15.4801,
+              "max_ms": 25.4001,
+              "stdev_ms": 4.0675,
+              "samples_ms": [
+                21.2449,
+                25.4001,
+                15.4801
+              ]
+            }
+          }
+        },
+        {
+          "kind": "tag_name_lookup",
+          "profile": "html",
+          "units": 10000,
+          "repetitions": 3,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 35.6231,
+              "min_ms": 34.1041,
+              "max_ms": 38.8921,
+              "stdev_ms": 1.9977,
+              "samples_ms": [
+                34.1041,
+                35.6231,
+                38.8921
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 15.7356,
+              "min_ms": 15.33,
+              "max_ms": 17.224,
+              "stdev_ms": 0.8143,
+              "samples_ms": [
+                15.7356,
+                17.224,
+                15.33
+              ]
+            }
+          }
+        },
+        {
+          "kind": "attribute_access",
+          "profile": "html",
+          "units": 10000,
+          "repetitions": 50000,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 56.3701,
+              "min_ms": 51.8603,
+              "max_ms": 58.7795,
+              "stdev_ms": 2.8678,
+              "samples_ms": [
+                51.8603,
+                56.3701,
+                58.7795
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 23.2296,
+              "min_ms": 18.98,
+              "max_ms": 28.8346,
+              "stdev_ms": 4.0358,
+              "samples_ms": [
+                18.98,
+                28.8346,
+                23.2296
+              ]
+            }
+          }
+        },
+        {
+          "kind": "serialization",
+          "profile": "html",
+          "units": 10000,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 86.4502,
+              "min_ms": 76.3091,
+              "max_ms": 90.978,
+              "stdev_ms": 6.133,
+              "samples_ms": [
+                86.4502,
+                76.3091,
+                90.978
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 110.5941,
+              "min_ms": 109.5636,
+              "max_ms": 122.8106,
+              "stdev_ms": 6.0165,
+              "samples_ms": [
+                122.8106,
+                110.5941,
+                109.5636
+              ]
+            }
+          }
+        },
+        {
+          "kind": "tag_name_lookup",
+          "profile": "svg",
+          "units": 100,
+          "repetitions": 3,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 0.6243,
+              "min_ms": 0.1917,
+              "max_ms": 0.6564,
+              "stdev_ms": 0.2119,
+              "samples_ms": [
+                0.1917,
+                0.6243,
+                0.6564
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 0.5904,
+              "min_ms": 0.1287,
+              "max_ms": 0.6097,
+              "stdev_ms": 0.2223,
+              "samples_ms": [
+                0.1287,
+                0.5904,
+                0.6097
+              ]
+            }
+          }
+        },
+        {
+          "kind": "attribute_access",
+          "profile": "svg",
+          "units": 100,
+          "repetitions": 50000,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 31.0659,
+              "min_ms": 23.0291,
+              "max_ms": 34.6619,
+              "stdev_ms": 4.863,
+              "samples_ms": [
+                23.0291,
+                31.0659,
+                34.6619
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 23.454,
+              "min_ms": 16.0096,
+              "max_ms": 30.2546,
+              "stdev_ms": 5.8175,
+              "samples_ms": [
+                23.454,
+                30.2546,
+                16.0096
+              ]
+            }
+          }
+        },
+        {
+          "kind": "serialization",
+          "profile": "svg",
+          "units": 100,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 1.4875,
+              "min_ms": 0.7927,
+              "max_ms": 3.2274,
+              "stdev_ms": 1.024,
+              "samples_ms": [
+                0.7927,
+                1.4875,
+                3.2274
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 1.5778,
+              "min_ms": 0.8313,
+              "max_ms": 1.8562,
+              "stdev_ms": 0.4327,
+              "samples_ms": [
+                1.8562,
+                1.5778,
+                0.8313
+              ]
+            }
+          }
+        },
+        {
+          "kind": "tag_name_lookup",
+          "profile": "svg",
+          "units": 1000,
+          "repetitions": 3,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 4.4042,
+              "min_ms": 3.9389,
+              "max_ms": 6.0629,
+              "stdev_ms": 0.9116,
+              "samples_ms": [
+                6.0629,
+                3.9389,
+                4.4042
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 3.2473,
+              "min_ms": 3.2141,
+              "max_ms": 3.3276,
+              "stdev_ms": 0.0477,
+              "samples_ms": [
+                3.2141,
+                3.3276,
+                3.2473
+              ]
+            }
+          }
+        },
+        {
+          "kind": "attribute_access",
+          "profile": "svg",
+          "units": 1000,
+          "repetitions": 50000,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 30.3168,
+              "min_ms": 29.3638,
+              "max_ms": 34.4356,
+              "stdev_ms": 2.2009,
+              "samples_ms": [
+                30.3168,
+                29.3638,
+                34.4356
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 18.2733,
+              "min_ms": 12.5471,
+              "max_ms": 28.1412,
+              "stdev_ms": 6.4407,
+              "samples_ms": [
+                12.5471,
+                28.1412,
+                18.2733
+              ]
+            }
+          }
+        },
+        {
+          "kind": "serialization",
+          "profile": "svg",
+          "units": 1000,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 11.5981,
+              "min_ms": 11.277,
+              "max_ms": 14.0447,
+              "stdev_ms": 1.236,
+              "samples_ms": [
+                14.0447,
+                11.5981,
+                11.277
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 10.831,
+              "min_ms": 10.1599,
+              "max_ms": 13.2714,
+              "stdev_ms": 1.337,
+              "samples_ms": [
+                10.1599,
+                10.831,
+                13.2714
+              ]
+            }
+          }
+        },
+        {
+          "kind": "tag_name_lookup",
+          "profile": "svg",
+          "units": 10000,
+          "repetitions": 3,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 51.235,
+              "min_ms": 42.7129,
+              "max_ms": 54.8506,
+              "stdev_ms": 5.0884,
+              "samples_ms": [
+                54.8506,
+                42.7129,
+                51.235
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 21.8852,
+              "min_ms": 19.8099,
+              "max_ms": 23.7563,
+              "stdev_ms": 1.6119,
+              "samples_ms": [
+                21.8852,
+                19.8099,
+                23.7563
+              ]
+            }
+          }
+        },
+        {
+          "kind": "attribute_access",
+          "profile": "svg",
+          "units": 10000,
+          "repetitions": 50000,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 43.8232,
+              "min_ms": 21.3592,
+              "max_ms": 50.1911,
+              "stdev_ms": 12.3669,
+              "samples_ms": [
+                43.8232,
+                21.3592,
+                50.1911
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 41.5814,
+              "min_ms": 38.8081,
+              "max_ms": 51.2835,
+              "stdev_ms": 5.3485,
+              "samples_ms": [
+                38.8081,
+                41.5814,
+                51.2835
+              ]
+            }
+          }
+        },
+        {
+          "kind": "serialization",
+          "profile": "svg",
+          "units": 10000,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 127.6927,
+              "min_ms": 113.3994,
+              "max_ms": 133.2366,
+              "stdev_ms": 8.357,
+              "samples_ms": [
+                127.6927,
+                133.2366,
+                113.3994
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 123.6734,
+              "min_ms": 107.0381,
+              "max_ms": 126.3806,
+              "stdev_ms": 8.5518,
+              "samples_ms": [
+                107.0381,
+                123.6734,
+                126.3806
+              ]
+            }
+          }
+        },
+        {
+          "kind": "tag_name_lookup",
+          "profile": "mathml",
+          "units": 100,
+          "repetitions": 3,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 1.3497,
+              "min_ms": 1.0343,
+              "max_ms": 1.8315,
+              "stdev_ms": 0.3278,
+              "samples_ms": [
+                1.0343,
+                1.8315,
+                1.3497
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 1.487,
+              "min_ms": 0.3321,
+              "max_ms": 1.5471,
+              "stdev_ms": 0.5591,
+              "samples_ms": [
+                0.3321,
+                1.5471,
+                1.487
+              ]
+            }
+          }
+        },
+        {
+          "kind": "attribute_access",
+          "profile": "mathml",
+          "units": 100,
+          "repetitions": 50000,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 38.6076,
+              "min_ms": 17.5715,
+              "max_ms": 45.4399,
+              "stdev_ms": 11.8596,
+              "samples_ms": [
+                38.6076,
+                17.5715,
+                45.4399
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 19.615,
+              "min_ms": 16.0677,
+              "max_ms": 26.7558,
+              "stdev_ms": 4.4448,
+              "samples_ms": [
+                19.615,
+                26.7558,
+                16.0677
+              ]
+            }
+          }
+        },
+        {
+          "kind": "serialization",
+          "profile": "mathml",
+          "units": 100,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 2.1461,
+              "min_ms": 1.7656,
+              "max_ms": 2.2703,
+              "stdev_ms": 0.2147,
+              "samples_ms": [
+                1.7656,
+                2.1461,
+                2.2703
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 2.4193,
+              "min_ms": 1.3439,
+              "max_ms": 2.521,
+              "stdev_ms": 0.5325,
+              "samples_ms": [
+                1.3439,
+                2.4193,
+                2.521
+              ]
+            }
+          }
+        },
+        {
+          "kind": "tag_name_lookup",
+          "profile": "mathml",
+          "units": 1000,
+          "repetitions": 3,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 10.898,
+              "min_ms": 4.5206,
+              "max_ms": 15.6608,
+              "stdev_ms": 4.5638,
+              "samples_ms": [
+                15.6608,
+                4.5206,
+                10.898
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 3.9509,
+              "min_ms": 3.1262,
+              "max_ms": 10.2024,
+              "stdev_ms": 3.1594,
+              "samples_ms": [
+                3.1262,
+                10.2024,
+                3.9509
+              ]
+            }
+          }
+        },
+        {
+          "kind": "attribute_access",
+          "profile": "mathml",
+          "units": 1000,
+          "repetitions": 50000,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 33.2306,
+              "min_ms": 19.965,
+              "max_ms": 62.1962,
+              "stdev_ms": 17.6335,
+              "samples_ms": [
+                62.1962,
+                19.965,
+                33.2306
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 18.6417,
+              "min_ms": 16.7251,
+              "max_ms": 30.5463,
+              "stdev_ms": 6.1139,
+              "samples_ms": [
+                18.6417,
+                30.5463,
+                16.7251
+              ]
+            }
+          }
+        },
+        {
+          "kind": "serialization",
+          "profile": "mathml",
+          "units": 1000,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 20.8388,
+              "min_ms": 17.9909,
+              "max_ms": 23.9328,
+              "stdev_ms": 2.4265,
+              "samples_ms": [
+                23.9328,
+                17.9909,
+                20.8388
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 21.3216,
+              "min_ms": 15.2141,
+              "max_ms": 24.7879,
+              "stdev_ms": 3.9577,
+              "samples_ms": [
+                21.3216,
+                24.7879,
+                15.2141
+              ]
+            }
+          }
+        },
+        {
+          "kind": "tag_name_lookup",
+          "profile": "mathml",
+          "units": 10000,
+          "repetitions": 3,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 68.0869,
+              "min_ms": 58.4826,
+              "max_ms": 85.2574,
+              "stdev_ms": 11.0753,
+              "samples_ms": [
+                85.2574,
+                58.4826,
+                68.0869
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 39.7968,
+              "min_ms": 38.1121,
+              "max_ms": 50.9765,
+              "stdev_ms": 5.7088,
+              "samples_ms": [
+                50.9765,
+                38.1121,
+                39.7968
+              ]
+            }
+          }
+        },
+        {
+          "kind": "attribute_access",
+          "profile": "mathml",
+          "units": 10000,
+          "repetitions": 50000,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 54.8118,
+              "min_ms": 45.1913,
+              "max_ms": 58.7801,
+              "stdev_ms": 5.7053,
+              "samples_ms": [
+                58.7801,
+                45.1913,
+                54.8118
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 37.1988,
+              "min_ms": 24.9574,
+              "max_ms": 37.3742,
+              "stdev_ms": 5.8125,
+              "samples_ms": [
+                37.3742,
+                24.9574,
+                37.1988
+              ]
+            }
+          }
+        },
+        {
+          "kind": "serialization",
+          "profile": "mathml",
+          "units": 10000,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 109.4222,
+              "min_ms": 91.1942,
+              "max_ms": 158.9019,
+              "stdev_ms": 28.6062,
+              "samples_ms": [
+                158.9019,
+                91.1942,
+                109.4222
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 198.8725,
+              "min_ms": 159.239,
+              "max_ms": 222.943,
+              "stdev_ms": 26.2645,
+              "samples_ms": [
+                198.8725,
+                159.239,
+                222.943
+              ]
+            }
+          }
+        },
+        {
+          "kind": "tag_name_lookup",
+          "profile": "mixed",
+          "units": 100,
+          "repetitions": 3,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 1.9805,
+              "min_ms": 1.6342,
+              "max_ms": 2.3511,
+              "stdev_ms": 0.2928,
+              "samples_ms": [
+                2.3511,
+                1.6342,
+                1.9805
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 2.1041,
+              "min_ms": 0.5485,
+              "max_ms": 2.6032,
+              "stdev_ms": 0.875,
+              "samples_ms": [
+                0.5485,
+                2.1041,
+                2.6032
+              ]
+            }
+          }
+        },
+        {
+          "kind": "attribute_access",
+          "profile": "mixed",
+          "units": 100,
+          "repetitions": 50000,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 30.4652,
+              "min_ms": 26.2247,
+              "max_ms": 42.6508,
+              "stdev_ms": 6.9625,
+              "samples_ms": [
+                42.6508,
+                26.2247,
+                30.4652
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 23.0631,
+              "min_ms": 18.1819,
+              "max_ms": 26.5932,
+              "stdev_ms": 3.4486,
+              "samples_ms": [
+                23.0631,
+                26.5932,
+                18.1819
+              ]
+            }
+          }
+        },
+        {
+          "kind": "serialization",
+          "profile": "mixed",
+          "units": 100,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 4.1183,
+              "min_ms": 3.468,
+              "max_ms": 4.58,
+              "stdev_ms": 0.4561,
+              "samples_ms": [
+                4.1183,
+                3.468,
+                4.58
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 4.2413,
+              "min_ms": 3.5524,
+              "max_ms": 7.5469,
+              "stdev_ms": 1.7435,
+              "samples_ms": [
+                7.5469,
+                3.5524,
+                4.2413
+              ]
+            }
+          }
+        },
+        {
+          "kind": "tag_name_lookup",
+          "profile": "mixed",
+          "units": 1000,
+          "repetitions": 3,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 15.3015,
+              "min_ms": 8.578,
+              "max_ms": 47.1237,
+              "stdev_ms": 16.8115,
+              "samples_ms": [
+                15.3015,
+                8.578,
+                47.1237
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 13.4209,
+              "min_ms": 9.13,
+              "max_ms": 14.7355,
+              "stdev_ms": 2.3936,
+              "samples_ms": [
+                14.7355,
+                9.13,
+                13.4209
+              ]
+            }
+          }
+        },
+        {
+          "kind": "attribute_access",
+          "profile": "mixed",
+          "units": 1000,
+          "repetitions": 50000,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 44.1599,
+              "min_ms": 18.3718,
+              "max_ms": 87.8817,
+              "stdev_ms": 28.6904,
+              "samples_ms": [
+                44.1599,
+                18.3718,
+                87.8817
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 26.5386,
+              "min_ms": 21.1366,
+              "max_ms": 31.9647,
+              "stdev_ms": 4.4206,
+              "samples_ms": [
+                21.1366,
+                31.9647,
+                26.5386
+              ]
+            }
+          }
+        },
+        {
+          "kind": "serialization",
+          "profile": "mixed",
+          "units": 1000,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 35.0153,
+              "min_ms": 19.5404,
+              "max_ms": 68.1142,
+              "stdev_ms": 20.2606,
+              "samples_ms": [
+                35.0153,
+                19.5404,
+                68.1142
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 34.2274,
+              "min_ms": 33.6003,
+              "max_ms": 34.5406,
+              "stdev_ms": 0.3909,
+              "samples_ms": [
+                33.6003,
+                34.2274,
+                34.5406
+              ]
+            }
+          }
+        },
+        {
+          "kind": "tag_name_lookup",
+          "profile": "mixed",
+          "units": 10000,
+          "repetitions": 3,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 80.1448,
+              "min_ms": 78.0418,
+              "max_ms": 81.4404,
+              "stdev_ms": 1.4004,
+              "samples_ms": [
+                81.4404,
+                78.0418,
+                80.1448
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 50.1279,
+              "min_ms": 37.0314,
+              "max_ms": 53.107,
+              "stdev_ms": 6.9827,
+              "samples_ms": [
+                37.0314,
+                53.107,
+                50.1279
+              ]
+            }
+          }
+        },
+        {
+          "kind": "attribute_access",
+          "profile": "mixed",
+          "units": 10000,
+          "repetitions": 50000,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 50.6344,
+              "min_ms": 47.4073,
+              "max_ms": 53.2472,
+              "stdev_ms": 2.3885,
+              "samples_ms": [
+                50.6344,
+                53.2472,
+                47.4073
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 28.8558,
+              "min_ms": 27.917,
+              "max_ms": 30.1822,
+              "stdev_ms": 0.9293,
+              "samples_ms": [
+                27.917,
+                28.8558,
+                30.1822
+              ]
+            }
+          }
+        },
+        {
+          "kind": "serialization",
+          "profile": "mixed",
+          "units": 10000,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 234.0004,
+              "min_ms": 220.4114,
+              "max_ms": 281.8095,
+              "stdev_ms": 26.3314,
+              "samples_ms": [
+                220.4114,
+                234.0004,
+                281.8095
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 210.9974,
+              "min_ms": 202.4804,
+              "max_ms": 215.287,
+              "stdev_ms": 5.3224,
+              "samples_ms": [
+                215.287,
+                202.4804,
+                210.9974
+              ]
+            }
+          }
+        },
+        {
+          "kind": "tag_name_lookup",
+          "profile": "attribute_heavy",
+          "units": 100,
+          "repetitions": 3,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 0.2916,
+              "min_ms": 0.0622,
+              "max_ms": 0.4798,
+              "stdev_ms": 0.1708,
+              "samples_ms": [
+                0.2916,
+                0.4798,
+                0.0622
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 0.1025,
+              "min_ms": 0.0739,
+              "max_ms": 0.1112,
+              "stdev_ms": 0.0159,
+              "samples_ms": [
+                0.1025,
+                0.1112,
+                0.0739
+              ]
+            }
+          }
+        },
+        {
+          "kind": "attribute_access",
+          "profile": "attribute_heavy",
+          "units": 100,
+          "repetitions": 50000,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 63.529,
+              "min_ms": 61.7567,
+              "max_ms": 85.3577,
+              "stdev_ms": 10.7323,
+              "samples_ms": [
+                61.7567,
+                85.3577,
+                63.529
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 30.2149,
+              "min_ms": 28.4386,
+              "max_ms": 47.4724,
+              "stdev_ms": 8.5846,
+              "samples_ms": [
+                28.4386,
+                47.4724,
+                30.2149
+              ]
+            }
+          }
+        },
+        {
+          "kind": "serialization",
+          "profile": "attribute_heavy",
+          "units": 100,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 2.9277,
+              "min_ms": 2.5585,
+              "max_ms": 4.7132,
+              "stdev_ms": 0.9408,
+              "samples_ms": [
+                2.9277,
+                4.7132,
+                2.5585
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 2.8501,
+              "min_ms": 2.1827,
+              "max_ms": 5.0898,
+              "stdev_ms": 1.2433,
+              "samples_ms": [
+                2.8501,
+                5.0898,
+                2.1827
+              ]
+            }
+          }
+        },
+        {
+          "kind": "tag_name_lookup",
+          "profile": "attribute_heavy",
+          "units": 1000,
+          "repetitions": 3,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 0.7597,
+              "min_ms": 0.3374,
+              "max_ms": 1.2203,
+              "stdev_ms": 0.3606,
+              "samples_ms": [
+                0.7597,
+                1.2203,
+                0.3374
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 0.958,
+              "min_ms": 0.3855,
+              "max_ms": 1.2385,
+              "stdev_ms": 0.3549,
+              "samples_ms": [
+                1.2385,
+                0.958,
+                0.3855
+              ]
+            }
+          }
+        },
+        {
+          "kind": "attribute_access",
+          "profile": "attribute_heavy",
+          "units": 1000,
+          "repetitions": 50000,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 67.6529,
+              "min_ms": 53.7162,
+              "max_ms": 103.201,
+              "stdev_ms": 20.8344,
+              "samples_ms": [
+                103.201,
+                53.7162,
+                67.6529
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 33.6909,
+              "min_ms": 27.4715,
+              "max_ms": 37.2766,
+              "stdev_ms": 4.0508,
+              "samples_ms": [
+                37.2766,
+                33.6909,
+                27.4715
+              ]
+            }
+          }
+        },
+        {
+          "kind": "serialization",
+          "profile": "attribute_heavy",
+          "units": 1000,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 24.5292,
+              "min_ms": 21.7549,
+              "max_ms": 36.7505,
+              "stdev_ms": 6.5143,
+              "samples_ms": [
+                36.7505,
+                24.5292,
+                21.7549
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 25.7814,
+              "min_ms": 25.1357,
+              "max_ms": 28.7872,
+              "stdev_ms": 1.5911,
+              "samples_ms": [
+                28.7872,
+                25.1357,
+                25.7814
+              ]
+            }
+          }
+        },
+        {
+          "kind": "tag_name_lookup",
+          "profile": "attribute_heavy",
+          "units": 10000,
+          "repetitions": 3,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 3.7729,
+              "min_ms": 2.9673,
+              "max_ms": 4.7527,
+              "stdev_ms": 0.73,
+              "samples_ms": [
+                3.7729,
+                2.9673,
+                4.7527
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 2.4725,
+              "min_ms": 2.2195,
+              "max_ms": 3.1134,
+              "stdev_ms": 0.3762,
+              "samples_ms": [
+                2.2195,
+                2.4725,
+                3.1134
+              ]
+            }
+          }
+        },
+        {
+          "kind": "attribute_access",
+          "profile": "attribute_heavy",
+          "units": 10000,
+          "repetitions": 50000,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 66.1874,
+              "min_ms": 60.4038,
+              "max_ms": 80.7874,
+              "stdev_ms": 8.5771,
+              "samples_ms": [
+                60.4038,
+                66.1874,
+                80.7874
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 29.0198,
+              "min_ms": 18.0458,
+              "max_ms": 41.083,
+              "stdev_ms": 9.4084,
+              "samples_ms": [
+                18.0458,
+                29.0198,
+                41.083
+              ]
+            }
+          }
+        },
+        {
+          "kind": "serialization",
+          "profile": "attribute_heavy",
+          "units": 10000,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 253.4881,
+              "min_ms": 164.8642,
+              "max_ms": 354.3881,
+              "stdev_ms": 77.4269,
+              "samples_ms": [
+                253.4881,
+                164.8642,
+                354.3881
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 185.0606,
+              "min_ms": 155.9538,
+              "max_ms": 274.865,
+              "stdev_ms": 50.6095,
+              "samples_ms": [
+                185.0606,
+                155.9538,
+                274.865
+              ]
+            }
+          }
+        },
+        {
+          "kind": "tag_name_lookup",
+          "profile": "attribute_free",
+          "units": 100,
+          "repetitions": 3,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 0.1009,
+              "min_ms": 0.0923,
+              "max_ms": 0.1089,
+              "stdev_ms": 0.0068,
+              "samples_ms": [
+                0.1009,
+                0.1089,
+                0.0923
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 0.1099,
+              "min_ms": 0.0995,
+              "max_ms": 0.1127,
+              "stdev_ms": 0.0057,
+              "samples_ms": [
+                0.1127,
+                0.0995,
+                0.1099
+              ]
+            }
+          }
+        },
+        {
+          "kind": "attribute_access",
+          "profile": "attribute_free",
+          "units": 100,
+          "repetitions": 50000,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 8.3304,
+              "min_ms": 8.0291,
+              "max_ms": 33.7336,
+              "stdev_ms": 12.0468,
+              "samples_ms": [
+                8.3304,
+                33.7336,
+                8.0291
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 9.6057,
+              "min_ms": 6.9393,
+              "max_ms": 17.4709,
+              "stdev_ms": 4.4707,
+              "samples_ms": [
+                17.4709,
+                9.6057,
+                6.9393
+              ]
+            }
+          }
+        },
+        {
+          "kind": "serialization",
+          "profile": "attribute_free",
+          "units": 100,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 0.8223,
+              "min_ms": 0.4497,
+              "max_ms": 1,
+              "stdev_ms": 0.2293,
+              "samples_ms": [
+                0.4497,
+                1,
+                0.8223
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 0.5915,
+              "min_ms": 0.4608,
+              "max_ms": 0.8613,
+              "stdev_ms": 0.1667,
+              "samples_ms": [
+                0.8613,
+                0.4608,
+                0.5915
+              ]
+            }
+          }
+        },
+        {
+          "kind": "tag_name_lookup",
+          "profile": "attribute_free",
+          "units": 1000,
+          "repetitions": 3,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 0.864,
+              "min_ms": 0.8432,
+              "max_ms": 0.95,
+              "stdev_ms": 0.0463,
+              "samples_ms": [
+                0.95,
+                0.864,
+                0.8432
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 0.9423,
+              "min_ms": 0.8326,
+              "max_ms": 1.5358,
+              "stdev_ms": 0.3089,
+              "samples_ms": [
+                0.9423,
+                0.8326,
+                1.5358
+              ]
+            }
+          }
+        },
+        {
+          "kind": "attribute_access",
+          "profile": "attribute_free",
+          "units": 1000,
+          "repetitions": 50000,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 8.7004,
+              "min_ms": 8.4642,
+              "max_ms": 11.873,
+              "stdev_ms": 1.5542,
+              "samples_ms": [
+                8.7004,
+                8.4642,
+                11.873
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 6.4295,
+              "min_ms": 6.2336,
+              "max_ms": 6.8315,
+              "stdev_ms": 0.2489,
+              "samples_ms": [
+                6.2336,
+                6.4295,
+                6.8315
+              ]
+            }
+          }
+        },
+        {
+          "kind": "serialization",
+          "profile": "attribute_free",
+          "units": 1000,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 7.4093,
+              "min_ms": 6.2532,
+              "max_ms": 7.9291,
+              "stdev_ms": 0.7004,
+              "samples_ms": [
+                7.4093,
+                6.2532,
+                7.9291
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 3.7527,
+              "min_ms": 3.4137,
+              "max_ms": 3.9934,
+              "stdev_ms": 0.2378,
+              "samples_ms": [
+                3.4137,
+                3.9934,
+                3.7527
+              ]
+            }
+          }
+        },
+        {
+          "kind": "tag_name_lookup",
+          "profile": "attribute_free",
+          "units": 10000,
+          "repetitions": 3,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 17.4024,
+              "min_ms": 17.3521,
+              "max_ms": 20.2501,
+              "stdev_ms": 1.3544,
+              "samples_ms": [
+                20.2501,
+                17.3521,
+                17.4024
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 16.6518,
+              "min_ms": 16.4279,
+              "max_ms": 17.3764,
+              "stdev_ms": 0.4048,
+              "samples_ms": [
+                16.4279,
+                17.3764,
+                16.6518
+              ]
+            }
+          }
+        },
+        {
+          "kind": "attribute_access",
+          "profile": "attribute_free",
+          "units": 10000,
+          "repetitions": 50000,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 7.1919,
+              "min_ms": 6.7175,
+              "max_ms": 7.8812,
+              "stdev_ms": 0.4778,
+              "samples_ms": [
+                6.7175,
+                7.1919,
+                7.8812
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 9.4064,
+              "min_ms": 6.7645,
+              "max_ms": 9.818,
+              "stdev_ms": 1.3529,
+              "samples_ms": [
+                9.818,
+                9.4064,
+                6.7645
+              ]
+            }
+          }
+        },
+        {
+          "kind": "serialization",
+          "profile": "attribute_free",
+          "units": 10000,
+          "variants": {
+            "/tmp/dom032-baseline": {
+              "median_ms": 56.8232,
+              "min_ms": 54.5787,
+              "max_ms": 65.5989,
+              "stdev_ms": 4.7551,
+              "samples_ms": [
+                56.8232,
+                65.5989,
+                54.5787
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 47.3688,
+              "min_ms": 43.3073,
+              "max_ms": 60.6363,
+              "stdev_ms": 7.3998,
+              "samples_ms": [
+                47.3688,
+                60.6363,
+                43.3073
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  "memory": {
+    "method": "Separate serial Node processes with --expose-gc; three runs for each of six profiles at 1000 and 10000 repeated units. Heap is sampled immediately after parse and after dropping the document and forcing GC.",
+    "baseline": {
+      "node": "v26.15.0",
+      "platform": "linux",
+      "arch": "x64",
+      "kernel": "7.0.0-1021-aws",
+      "flags": [
+        "--expose-gc"
+      ],
+      "worktree": "/tmp/dom032-baseline",
+      "runs": 3,
+      "results": [
+        {
+          "profile": "html",
+          "elements": 1000,
+          "input_bytes": 39793,
+          "transient_heap_delta_bytes": {
+            "median": 3529976,
+            "min": 2231520,
+            "max": 3551288,
+            "values": [
+              2231520,
+              3529976,
+              3551288
+            ]
+          },
+          "post_gc_retained_heap_delta_bytes": {
+            "median": 8384,
+            "min": -8328,
+            "max": 243608,
+            "values": [
+              243608,
+              -8328,
+              8384
+            ]
+          },
+          "rss_peak_bytes": {
+            "median": 71241728,
+            "min": 70995968,
+            "max": 73207808,
+            "values": [
+              70995968,
+              71241728,
+              73207808
+            ]
+          },
+          "rss_post_gc_bytes": {
+            "median": 71241728,
+            "min": 71217152,
+            "max": 73994240,
+            "values": [
+              71217152,
+              71241728,
+              73994240
+            ]
+          }
+        },
+        {
+          "profile": "html",
+          "elements": 10000,
+          "input_bytes": 417793,
+          "transient_heap_delta_bytes": {
+            "median": 32907064,
+            "min": 19232896,
+            "max": 33309776,
+            "values": [
+              19232896,
+              32907064,
+              33309776
+            ]
+          },
+          "post_gc_retained_heap_delta_bytes": {
+            "median": 90944,
+            "min": 29984,
+            "max": 768624,
+            "values": [
+              768624,
+              29984,
+              90944
+            ]
+          },
+          "rss_peak_bytes": {
+            "median": 121167872,
+            "min": 114601984,
+            "max": 123097088,
+            "values": [
+              114601984,
+              121167872,
+              123097088
+            ]
+          },
+          "rss_post_gc_bytes": {
+            "median": 121262080,
+            "min": 112381952,
+            "max": 123101184,
+            "values": [
+              112381952,
+              121262080,
+              123101184
+            ]
+          }
+        },
+        {
+          "profile": "svg",
+          "elements": 1000,
+          "input_bytes": 110901,
+          "transient_heap_delta_bytes": {
+            "median": 3422920,
+            "min": 3326440,
+            "max": 3572936,
+            "values": [
+              3572936,
+              3422920,
+              3326440
+            ]
+          },
+          "post_gc_retained_heap_delta_bytes": {
+            "median": -19248,
+            "min": -50104,
+            "max": -112,
+            "values": [
+              -19248,
+              -112,
+              -50104
+            ]
+          },
+          "rss_peak_bytes": {
+            "median": 128036864,
+            "min": 124891136,
+            "max": 128167936,
+            "values": [
+              124891136,
+              128036864,
+              128167936
+            ]
+          },
+          "rss_post_gc_bytes": {
+            "median": 128167936,
+            "min": 125022208,
+            "max": 128167936,
+            "values": [
+              125022208,
+              128167936,
+              128167936
+            ]
+          }
+        },
+        {
+          "profile": "svg",
+          "elements": 10000,
+          "input_bytes": 1118901,
+          "transient_heap_delta_bytes": {
+            "median": 32479024,
+            "min": 31695160,
+            "max": 34580568,
+            "values": [
+              34580568,
+              32479024,
+              31695160
+            ]
+          },
+          "post_gc_retained_heap_delta_bytes": {
+            "median": 77672,
+            "min": 49872,
+            "max": 316696,
+            "values": [
+              316696,
+              77672,
+              49872
+            ]
+          },
+          "rss_peak_bytes": {
+            "median": 145526784,
+            "min": 143974400,
+            "max": 147615744,
+            "values": [
+              147615744,
+              145526784,
+              143974400
+            ]
+          },
+          "rss_post_gc_bytes": {
+            "median": 145387520,
+            "min": 144023552,
+            "max": 145526784,
+            "values": [
+              145526784,
+              145387520,
+              144023552
+            ]
+          }
+        },
+        {
+          "profile": "mathml",
+          "elements": 1000,
+          "input_bytes": 47818,
+          "transient_heap_delta_bytes": {
+            "median": 5537288,
+            "min": 5466400,
+            "max": 5644208,
+            "values": [
+              5644208,
+              5537288,
+              5466400
+            ]
+          },
+          "post_gc_retained_heap_delta_bytes": {
+            "median": 39480,
+            "min": 32448,
+            "max": 59496,
+            "values": [
+              59496,
+              32448,
+              39480
+            ]
+          },
+          "rss_peak_bytes": {
+            "median": 142901248,
+            "min": 142901248,
+            "max": 142901248,
+            "values": [
+              142901248,
+              142901248,
+              142901248
+            ]
+          },
+          "rss_post_gc_bytes": {
+            "median": 142901248,
+            "min": 142901248,
+            "max": 143032320,
+            "values": [
+              142901248,
+              142901248,
+              143032320
+            ]
+          }
+        },
+        {
+          "profile": "mathml",
+          "elements": 10000,
+          "input_bytes": 497818,
+          "transient_heap_delta_bytes": {
+            "median": 33149888,
+            "min": 32610576,
+            "max": 36716568,
+            "values": [
+              36716568,
+              32610576,
+              33149888
+            ]
+          },
+          "post_gc_retained_heap_delta_bytes": {
+            "median": 79944,
+            "min": 59528,
+            "max": 1603408,
+            "values": [
+              1603408,
+              59528,
+              79944
+            ]
+          },
+          "rss_peak_bytes": {
+            "median": 145727488,
+            "min": 145653760,
+            "max": 149131264,
+            "values": [
+              149131264,
+              145727488,
+              145653760
+            ]
+          },
+          "rss_post_gc_bytes": {
+            "median": 145027072,
+            "min": 144973824,
+            "max": 145104896,
+            "values": [
+              145104896,
+              145027072,
+              144973824
+            ]
+          }
+        },
+        {
+          "profile": "mixed",
+          "elements": 1000,
+          "input_bytes": 169793,
+          "transient_heap_delta_bytes": {
+            "median": 10243640,
+            "min": 9826080,
+            "max": 10350608,
+            "values": [
+              10350608,
+              10243640,
+              9826080
+            ]
+          },
+          "post_gc_retained_heap_delta_bytes": {
+            "median": 34992,
+            "min": 13552,
+            "max": 64544,
+            "values": [
+              34992,
+              64544,
+              13552
+            ]
+          },
+          "rss_peak_bytes": {
+            "median": 146104320,
+            "min": 144830464,
+            "max": 146104320,
+            "values": [
+              144830464,
+              146104320,
+              146104320
+            ]
+          },
+          "rss_post_gc_bytes": {
+            "median": 146104320,
+            "min": 144531456,
+            "max": 146104320,
+            "values": [
+              144531456,
+              146104320,
+              146104320
+            ]
+          }
+        },
+        {
+          "profile": "mixed",
+          "elements": 10000,
+          "input_bytes": 1717793,
+          "transient_heap_delta_bytes": {
+            "median": 56188720,
+            "min": 55831840,
+            "max": 57536592,
+            "values": [
+              57536592,
+              56188720,
+              55831840
+            ]
+          },
+          "post_gc_retained_heap_delta_bytes": {
+            "median": 43640,
+            "min": 42176,
+            "max": 67632,
+            "values": [
+              42176,
+              67632,
+              43640
+            ]
+          },
+          "rss_peak_bytes": {
+            "median": 172474368,
+            "min": 171638784,
+            "max": 173408256,
+            "values": [
+              172474368,
+              171638784,
+              173408256
+            ]
+          },
+          "rss_post_gc_bytes": {
+            "median": 171704320,
+            "min": 171048960,
+            "max": 173477888,
+            "values": [
+              171048960,
+              171704320,
+              173477888
+            ]
+          }
+        },
+        {
+          "profile": "attribute_heavy",
+          "elements": 1000,
+          "input_bytes": 208583,
+          "transient_heap_delta_bytes": {
+            "median": 4128880,
+            "min": 4126216,
+            "max": 4341776,
+            "values": [
+              4341776,
+              4126216,
+              4128880
+            ]
+          },
+          "post_gc_retained_heap_delta_bytes": {
+            "median": 32400,
+            "min": 29736,
+            "max": 56736,
+            "values": [
+              56736,
+              29736,
+              32400
+            ]
+          },
+          "rss_peak_bytes": {
+            "median": 171757568,
+            "min": 171409408,
+            "max": 172851200,
+            "values": [
+              171757568,
+              171409408,
+              172851200
+            ]
+          },
+          "rss_post_gc_bytes": {
+            "median": 171409408,
+            "min": 171278336,
+            "max": 172851200,
+            "values": [
+              171278336,
+              171409408,
+              172851200
+            ]
+          }
+        },
+        {
+          "profile": "attribute_heavy",
+          "elements": 10000,
+          "input_bytes": 2215583,
+          "transient_heap_delta_bytes": {
+            "median": 22351480,
+            "min": 22293856,
+            "max": 24493864,
+            "values": [
+              24493864,
+              22351480,
+              22293856
+            ]
+          },
+          "post_gc_retained_heap_delta_bytes": {
+            "median": 45760,
+            "min": 40736,
+            "max": 64928,
+            "values": [
+              40736,
+              64928,
+              45760
+            ]
+          },
+          "rss_peak_bytes": {
+            "median": 177623040,
+            "min": 175505408,
+            "max": 179490816,
+            "values": [
+              179490816,
+              177623040,
+              175505408
+            ]
+          },
+          "rss_post_gc_bytes": {
+            "median": 177360896,
+            "min": 175525888,
+            "max": 177549312,
+            "values": [
+              177360896,
+              177549312,
+              175525888
+            ]
+          }
+        },
+        {
+          "profile": "attribute_free",
+          "elements": 1000,
+          "input_bytes": 24013,
+          "transient_heap_delta_bytes": {
+            "median": 2663464,
+            "min": 2635064,
+            "max": 2703408,
+            "values": [
+              2703408,
+              2663464,
+              2635064
+            ]
+          },
+          "post_gc_retained_heap_delta_bytes": {
+            "median": 27848,
+            "min": 13272,
+            "max": 32344,
+            "values": [
+              32344,
+              27848,
+              13272
+            ]
+          },
+          "rss_peak_bytes": {
+            "median": 174882816,
+            "min": 174751744,
+            "max": 174882816,
+            "values": [
+              174751744,
+              174882816,
+              174882816
+            ]
+          },
+          "rss_post_gc_bytes": {
+            "median": 174882816,
+            "min": 174882816,
+            "max": 174882816,
+            "values": [
+              174882816,
+              174882816,
+              174882816
+            ]
+          }
+        },
+        {
+          "profile": "attribute_free",
+          "elements": 10000,
+          "input_bytes": 240013,
+          "transient_heap_delta_bytes": {
+            "median": 25125880,
+            "min": 24617136,
+            "max": 25242032,
+            "values": [
+              25125880,
+              25242032,
+              24617136
+            ]
+          },
+          "post_gc_retained_heap_delta_bytes": {
+            "median": 20376,
+            "min": 13456,
+            "max": 42536,
+            "values": [
+              13456,
+              42536,
+              20376
+            ]
+          },
+          "rss_peak_bytes": {
+            "median": 172871680,
+            "min": 172871680,
+            "max": 173334528,
+            "values": [
+              173334528,
+              172871680,
+              172871680
+            ]
+          },
+          "rss_post_gc_bytes": {
+            "median": 172871680,
+            "min": 172871680,
+            "max": 172871680,
+            "values": [
+              172871680,
+              172871680,
+              172871680
+            ]
+          }
+        }
+      ]
+    },
+    "candidate": {
+      "node": "v26.15.0",
+      "platform": "linux",
+      "arch": "x64",
+      "kernel": "7.0.0-1021-aws",
+      "flags": [
+        "--expose-gc"
+      ],
+      "worktree": "/home/ubuntu/Dev/CoCreateJS/modules/utils",
+      "runs": 3,
+      "results": [
+        {
+          "profile": "html",
+          "elements": 1000,
+          "input_bytes": 39793,
+          "transient_heap_delta_bytes": {
+            "median": 2907816,
+            "min": 2013056,
+            "max": 2947488,
+            "values": [
+              2013056,
+              2947488,
+              2907816
+            ]
+          },
+          "post_gc_retained_heap_delta_bytes": {
+            "median": 53760,
+            "min": 2384,
+            "max": 258416,
+            "values": [
+              258416,
+              53760,
+              2384
+            ]
+          },
+          "rss_peak_bytes": {
+            "median": 72400896,
+            "min": 71168000,
+            "max": 74792960,
+            "values": [
+              71168000,
+              74792960,
+              72400896
+            ]
+          },
+          "rss_post_gc_bytes": {
+            "median": 72138752,
+            "min": 71430144,
+            "max": 72663040,
+            "values": [
+              71430144,
+              72138752,
+              72663040
+            ]
+          }
+        },
+        {
+          "profile": "html",
+          "elements": 10000,
+          "input_bytes": 417793,
+          "transient_heap_delta_bytes": {
+            "median": 21086848,
+            "min": 20548376,
+            "max": 28087136,
+            "values": [
+              21086848,
+              20548376,
+              28087136
+            ]
+          },
+          "post_gc_retained_heap_delta_bytes": {
+            "median": 90528,
+            "min": 64856,
+            "max": 750592,
+            "values": [
+              750592,
+              64856,
+              90528
+            ]
+          },
+          "rss_peak_bytes": {
+            "median": 111226880,
+            "min": 108486656,
+            "max": 121282560,
+            "values": [
+              108486656,
+              111226880,
+              121282560
+            ]
+          },
+          "rss_post_gc_bytes": {
+            "median": 111321088,
+            "min": 106377216,
+            "max": 121298944,
+            "values": [
+              106377216,
+              111321088,
+              121298944
+            ]
+          }
+        },
+        {
+          "profile": "svg",
+          "elements": 1000,
+          "input_bytes": 110901,
+          "transient_heap_delta_bytes": {
+            "median": 3178248,
+            "min": 3171888,
+            "max": 3447680,
+            "values": [
+              3447680,
+              3171888,
+              3178248
+            ]
+          },
+          "post_gc_retained_heap_delta_bytes": {
+            "median": 18056,
+            "min": -54936,
+            "max": 67912,
+            "values": [
+              -54936,
+              67912,
+              18056
+            ]
+          },
+          "rss_peak_bytes": {
+            "median": 121573376,
+            "min": 120307712,
+            "max": 123146240,
+            "values": [
+              121573376,
+              123146240,
+              120307712
+            ]
+          },
+          "rss_post_gc_bytes": {
+            "median": 121835520,
+            "min": 120307712,
+            "max": 123670528,
+            "values": [
+              121835520,
+              123670528,
+              120307712
+            ]
+          }
+        },
+        {
+          "profile": "svg",
+          "elements": 10000,
+          "input_bytes": 1118901,
+          "transient_heap_delta_bytes": {
+            "median": 31856768,
+            "min": 30944984,
+            "max": 33544120,
+            "values": [
+              33544120,
+              31856768,
+              30944984
+            ]
+          },
+          "post_gc_retained_heap_delta_bytes": {
+            "median": 91864,
+            "min": 58880,
+            "max": 325976,
+            "values": [
+              325976,
+              91864,
+              58880
+            ]
+          },
+          "rss_peak_bytes": {
+            "median": 141533184,
+            "min": 139636736,
+            "max": 141606912,
+            "values": [
+              141533184,
+              141606912,
+              139636736
+            ]
+          },
+          "rss_post_gc_bytes": {
+            "median": 139649024,
+            "min": 139247616,
+            "max": 141737984,
+            "values": [
+              139247616,
+              141737984,
+              139649024
+            ]
+          }
+        },
+        {
+          "profile": "mathml",
+          "elements": 1000,
+          "input_bytes": 47818,
+          "transient_heap_delta_bytes": {
+            "median": 4906800,
+            "min": 4899928,
+            "max": 4977328,
+            "values": [
+              4906800,
+              4977328,
+              4899928
+            ]
+          },
+          "post_gc_retained_heap_delta_bytes": {
+            "median": 38168,
+            "min": 5784,
+            "max": 60032,
+            "values": [
+              60032,
+              5784,
+              38168
+            ]
+          },
+          "rss_peak_bytes": {
+            "median": 138526720,
+            "min": 138526720,
+            "max": 141017088,
+            "values": [
+              138526720,
+              138526720,
+              141017088
+            ]
+          },
+          "rss_post_gc_bytes": {
+            "median": 138526720,
+            "min": 138526720,
+            "max": 141017088,
+            "values": [
+              138526720,
+              138526720,
+              141017088
+            ]
+          }
+        },
+        {
+          "profile": "mathml",
+          "elements": 10000,
+          "input_bytes": 497818,
+          "transient_heap_delta_bytes": {
+            "median": 28960024,
+            "min": 28459480,
+            "max": 32254752,
+            "values": [
+              32254752,
+              28459480,
+              28960024
+            ]
+          },
+          "post_gc_retained_heap_delta_bytes": {
+            "median": 84512,
+            "min": 65840,
+            "max": 1584976,
+            "values": [
+              1584976,
+              65840,
+              84512
+            ]
+          },
+          "rss_peak_bytes": {
+            "median": 147869696,
+            "min": 145735680,
+            "max": 148250624,
+            "values": [
+              148250624,
+              147869696,
+              145735680
+            ]
+          },
+          "rss_post_gc_bytes": {
+            "median": 145240064,
+            "min": 144330752,
+            "max": 147337216,
+            "values": [
+              144330752,
+              147337216,
+              145240064
+            ]
+          }
+        },
+        {
+          "profile": "mixed",
+          "elements": 1000,
+          "input_bytes": 169793,
+          "transient_heap_delta_bytes": {
+            "median": 9351176,
+            "min": 8605376,
+            "max": 9368088,
+            "values": [
+              9351176,
+              9368088,
+              8605376
+            ]
+          },
+          "post_gc_retained_heap_delta_bytes": {
+            "median": 6688,
+            "min": -463520,
+            "max": 34816,
+            "values": [
+              -463520,
+              34816,
+              6688
+            ]
+          },
+          "rss_peak_bytes": {
+            "median": 141791232,
+            "min": 141791232,
+            "max": 142372864,
+            "values": [
+              142372864,
+              141791232,
+              141791232
+            ]
+          },
+          "rss_post_gc_bytes": {
+            "median": 141791232,
+            "min": 141791232,
+            "max": 141791232,
+            "values": [
+              141791232,
+              141791232,
+              141791232
+            ]
+          }
+        },
+        {
+          "profile": "mixed",
+          "elements": 10000,
+          "input_bytes": 1717793,
+          "transient_heap_delta_bytes": {
+            "median": 47633736,
+            "min": 46878816,
+            "max": 49068400,
+            "values": [
+              49068400,
+              47633736,
+              46878816
+            ]
+          },
+          "post_gc_retained_heap_delta_bytes": {
+            "median": 59976,
+            "min": 59512,
+            "max": 83928,
+            "values": [
+              59976,
+              83928,
+              59512
+            ]
+          },
+          "rss_peak_bytes": {
+            "median": 176824320,
+            "min": 175230976,
+            "max": 176988160,
+            "values": [
+              175230976,
+              176824320,
+              176988160
+            ]
+          },
+          "rss_post_gc_bytes": {
+            "median": 176680960,
+            "min": 173649920,
+            "max": 176955392,
+            "values": [
+              173649920,
+              176680960,
+              176955392
+            ]
+          }
+        },
+        {
+          "profile": "attribute_heavy",
+          "elements": 1000,
+          "input_bytes": 208583,
+          "transient_heap_delta_bytes": {
+            "median": 3604464,
+            "min": 3597448,
+            "max": 3812280,
+            "values": [
+              3812280,
+              3604464,
+              3597448
+            ]
+          },
+          "post_gc_retained_heap_delta_bytes": {
+            "median": 29768,
+            "min": 25104,
+            "max": 47256,
+            "values": [
+              47256,
+              29768,
+              25104
+            ]
+          },
+          "rss_peak_bytes": {
+            "median": 174772224,
+            "min": 174772224,
+            "max": 175235072,
+            "values": [
+              175235072,
+              174772224,
+              174772224
+            ]
+          },
+          "rss_post_gc_bytes": {
+            "median": 174772224,
+            "min": 174772224,
+            "max": 174772224,
+            "values": [
+              174772224,
+              174772224,
+              174772224
+            ]
+          }
+        },
+        {
+          "profile": "attribute_heavy",
+          "elements": 10000,
+          "input_bytes": 2215583,
+          "transient_heap_delta_bytes": {
+            "median": 19411728,
+            "min": 19178368,
+            "max": 21635952,
+            "values": [
+              21635952,
+              19178368,
+              19411728
+            ]
+          },
+          "post_gc_retained_heap_delta_bytes": {
+            "median": 54312,
+            "min": 43624,
+            "max": 70616,
+            "values": [
+              43624,
+              70616,
+              54312
+            ]
+          },
+          "rss_peak_bytes": {
+            "median": 183771136,
+            "min": 182001664,
+            "max": 184365056,
+            "values": [
+              183771136,
+              184365056,
+              182001664
+            ]
+          },
+          "rss_post_gc_bytes": {
+            "median": 184365056,
+            "min": 182001664,
+            "max": 184365056,
+            "values": [
+              184365056,
+              184365056,
+              182001664
+            ]
+          }
+        },
+        {
+          "profile": "attribute_free",
+          "elements": 1000,
+          "input_bytes": 24013,
+          "transient_heap_delta_bytes": {
+            "median": 2257624,
+            "min": 2248536,
+            "max": 2257928,
+            "values": [
+              2257928,
+              2248536,
+              2257624
+            ]
+          },
+          "post_gc_retained_heap_delta_bytes": {
+            "median": 8160,
+            "min": 0,
+            "max": 29184,
+            "values": [
+              29184,
+              0,
+              8160
+            ]
+          },
+          "rss_peak_bytes": {
+            "median": 179785728,
+            "min": 179785728,
+            "max": 179785728,
+            "values": [
+              179785728,
+              179785728,
+              179785728
+            ]
+          },
+          "rss_post_gc_bytes": {
+            "median": 179785728,
+            "min": 179785728,
+            "max": 179785728,
+            "values": [
+              179785728,
+              179785728,
+              179785728
+            ]
+          }
+        },
+        {
+          "profile": "attribute_free",
+          "elements": 10000,
+          "input_bytes": 240013,
+          "transient_heap_delta_bytes": {
+            "median": 20588288,
+            "min": 19760912,
+            "max": 20981152,
+            "values": [
+              20981152,
+              20588288,
+              19760912
+            ]
+          },
+          "post_gc_retained_heap_delta_bytes": {
+            "median": 25864,
+            "min": 13416,
+            "max": 64536,
+            "values": [
+              13416,
+              64536,
+              25864
+            ]
+          },
+          "rss_peak_bytes": {
+            "median": 178442240,
+            "min": 177156096,
+            "max": 181096448,
+            "values": [
+              181096448,
+              177156096,
+              178442240
+            ]
+          },
+          "rss_post_gc_bytes": {
+            "median": 179097600,
+            "min": 177156096,
+            "max": 180596736,
+            "values": [
+              180596736,
+              177156096,
+              179097600
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "full_utils": {
+    "baseline": {
+      "tests": 644,
+      "suites": 0,
+      "passed": 516,
+      "failed": 127,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 1,
+      "duration_ms": 9840.611421
+    },
+    "candidate": {
+      "tests": 652,
+      "suites": 0,
+      "passed": 528,
+      "failed": 123,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 1,
+      "duration_ms": 8939.001597
+    },
+    "baseline_failure_names": [
+      "File Server reference: XML host replacement",
+      "File client reference: MIME charset text/plain;charset=\"windows-1252\"",
+      "File client reference: MIME charset text/plain;charset=invalid",
+      "File client reference: MIME charset text/plain;charset=windows-1252",
+      "File client reference: MIME charset text/plain;charset=windows-1252",
+      "File client reference: MIME parameters",
+      "File client reference: Office MIME text fallback",
+      "File client reference: PDF",
+      "File client reference: SVG",
+      "File client reference: UTF-16 BE BOM",
+      "File client reference: UTF-16 LE BOM",
+      "File client reference: UTF-8 BOM",
+      "File client reference: audio",
+      "File client reference: blob passthrough",
+      "File client reference: image",
+      "File client reference: legacy Office binary string",
+      "File client reference: plain text",
+      "File client reference: video",
+      "File upload reference: .3g2",
+      "File upload reference: .3gp",
+      "File upload reference: .7z",
+      "File upload reference: .aac",
+      "File upload reference: .abw",
+      "File upload reference: .apk",
+      "File upload reference: .apng",
+      "File upload reference: .arc",
+      "File upload reference: .avi",
+      "File upload reference: .avif",
+      "File upload reference: .azw",
+      "File upload reference: .bin",
+      "File upload reference: .bmp",
+      "File upload reference: .bz",
+      "File upload reference: .bz2",
+      "File upload reference: .csh",
+      "File upload reference: .css",
+      "File upload reference: .csv",
+      "File upload reference: .doc",
+      "File upload reference: .docx",
+      "File upload reference: .eot",
+      "File upload reference: .epub",
+      "File upload reference: .flac",
+      "File upload reference: .gif",
+      "File upload reference: .glb",
+      "File upload reference: .gltf",
+      "File upload reference: .gz",
+      "File upload reference: .heic",
+      "File upload reference: .heif",
+      "File upload reference: .htm",
+      "File upload reference: .html",
+      "File upload reference: .ico",
+      "File upload reference: .ics",
+      "File upload reference: .jar",
+      "File upload reference: .jpeg",
+      "File upload reference: .jpg",
+      "File upload reference: .js",
+      "File upload reference: .json",
+      "File upload reference: .jsonld",
+      "File upload reference: .m4a",
+      "File upload reference: .m4v",
+      "File upload reference: .map",
+      "File upload reference: .markdown",
+      "File upload reference: .md",
+      "File upload reference: .mid",
+      "File upload reference: .midi",
+      "File upload reference: .mjs",
+      "File upload reference: .mov",
+      "File upload reference: .mp3",
+      "File upload reference: .mp4",
+      "File upload reference: .mpeg",
+      "File upload reference: .mpg",
+      "File upload reference: .mpkg",
+      "File upload reference: .odp",
+      "File upload reference: .ods",
+      "File upload reference: .odt",
+      "File upload reference: .oga",
+      "File upload reference: .ogg",
+      "File upload reference: .ogv",
+      "File upload reference: .ogx",
+      "File upload reference: .opus",
+      "File upload reference: .otf",
+      "File upload reference: .pdf",
+      "File upload reference: .png",
+      "File upload reference: .ppt",
+      "File upload reference: .pptx",
+      "File upload reference: .rar",
+      "File upload reference: .rtf",
+      "File upload reference: .sh",
+      "File upload reference: .svg",
+      "File upload reference: .swf",
+      "File upload reference: .tar",
+      "File upload reference: .tif",
+      "File upload reference: .tiff",
+      "File upload reference: .toml",
+      "File upload reference: .ts",
+      "File upload reference: .ttf",
+      "File upload reference: .txt",
+      "File upload reference: .vsd",
+      "File upload reference: .wasm",
+      "File upload reference: .wav",
+      "File upload reference: .weba",
+      "File upload reference: .webm",
+      "File upload reference: .webmanifest",
+      "File upload reference: .webp",
+      "File upload reference: .woff",
+      "File upload reference: .woff2",
+      "File upload reference: .xhtml",
+      "File upload reference: .xls",
+      "File upload reference: .xlsx",
+      "File upload reference: .xml",
+      "File upload reference: .xul",
+      "File upload reference: .yaml",
+      "File upload reference: .yml",
+      "File upload reference: .zip",
+      "File upload reference: .zst",
+      "URL Uploader reference: fetch response, raw Base64, metadata, and server envelope",
+      "allows Render to provide its nested-scope value lookup",
+      "awaited dispatch resolves a UUID-correlated listener result",
+      "escapes final string values without corrupting nested path evaluation",
+      "expression subscriptions match the emitted name from the payload and dispatch asynchronously",
+      "native filesystem writes and HTTP responses preserve the same binary file bytes",
+      "non-awaited listener failures use runtime error handling without escaping",
+      "registry has one record per MIME type and one MIME association per extension",
+      "registry preserves every original MIME mapping in both directions",
+      "replies without a usable request UUID are never selected",
+      "resolves data and AST placeholders without a node",
+      "resolves nested curly values from the innermost expression outward",
+      "shared MIME map exactly matches the File server reference lookup"
+    ],
+    "candidate_failure_names": [
+      "File Server reference: XML host replacement",
+      "File client reference: MIME charset text/plain;charset=\"windows-1252\"",
+      "File client reference: MIME charset text/plain;charset=invalid",
+      "File client reference: MIME charset text/plain;charset=windows-1252",
+      "File client reference: MIME charset text/plain;charset=windows-1252",
+      "File client reference: MIME parameters",
+      "File client reference: Office MIME text fallback",
+      "File client reference: PDF",
+      "File client reference: SVG",
+      "File client reference: UTF-16 BE BOM",
+      "File client reference: UTF-16 LE BOM",
+      "File client reference: UTF-8 BOM",
+      "File client reference: audio",
+      "File client reference: blob passthrough",
+      "File client reference: image",
+      "File client reference: legacy Office binary string",
+      "File client reference: plain text",
+      "File client reference: video",
+      "File upload reference: .3g2",
+      "File upload reference: .3gp",
+      "File upload reference: .7z",
+      "File upload reference: .aac",
+      "File upload reference: .abw",
+      "File upload reference: .apk",
+      "File upload reference: .apng",
+      "File upload reference: .arc",
+      "File upload reference: .avi",
+      "File upload reference: .avif",
+      "File upload reference: .azw",
+      "File upload reference: .bin",
+      "File upload reference: .bmp",
+      "File upload reference: .bz",
+      "File upload reference: .bz2",
+      "File upload reference: .csh",
+      "File upload reference: .css",
+      "File upload reference: .csv",
+      "File upload reference: .doc",
+      "File upload reference: .docx",
+      "File upload reference: .eot",
+      "File upload reference: .epub",
+      "File upload reference: .flac",
+      "File upload reference: .gif",
+      "File upload reference: .glb",
+      "File upload reference: .gltf",
+      "File upload reference: .gz",
+      "File upload reference: .heic",
+      "File upload reference: .heif",
+      "File upload reference: .htm",
+      "File upload reference: .html",
+      "File upload reference: .ico",
+      "File upload reference: .ics",
+      "File upload reference: .jar",
+      "File upload reference: .jpeg",
+      "File upload reference: .jpg",
+      "File upload reference: .js",
+      "File upload reference: .json",
+      "File upload reference: .jsonld",
+      "File upload reference: .m4a",
+      "File upload reference: .m4v",
+      "File upload reference: .map",
+      "File upload reference: .markdown",
+      "File upload reference: .md",
+      "File upload reference: .mid",
+      "File upload reference: .midi",
+      "File upload reference: .mjs",
+      "File upload reference: .mov",
+      "File upload reference: .mp3",
+      "File upload reference: .mp4",
+      "File upload reference: .mpeg",
+      "File upload reference: .mpg",
+      "File upload reference: .mpkg",
+      "File upload reference: .odp",
+      "File upload reference: .ods",
+      "File upload reference: .odt",
+      "File upload reference: .oga",
+      "File upload reference: .ogg",
+      "File upload reference: .ogv",
+      "File upload reference: .ogx",
+      "File upload reference: .opus",
+      "File upload reference: .otf",
+      "File upload reference: .pdf",
+      "File upload reference: .png",
+      "File upload reference: .ppt",
+      "File upload reference: .pptx",
+      "File upload reference: .rar",
+      "File upload reference: .rtf",
+      "File upload reference: .sh",
+      "File upload reference: .svg",
+      "File upload reference: .swf",
+      "File upload reference: .tar",
+      "File upload reference: .tif",
+      "File upload reference: .tiff",
+      "File upload reference: .toml",
+      "File upload reference: .ts",
+      "File upload reference: .ttf",
+      "File upload reference: .txt",
+      "File upload reference: .vsd",
+      "File upload reference: .wasm",
+      "File upload reference: .wav",
+      "File upload reference: .weba",
+      "File upload reference: .webm",
+      "File upload reference: .webmanifest",
+      "File upload reference: .webp",
+      "File upload reference: .woff",
+      "File upload reference: .woff2",
+      "File upload reference: .xhtml",
+      "File upload reference: .xls",
+      "File upload reference: .xlsx",
+      "File upload reference: .xml",
+      "File upload reference: .xul",
+      "File upload reference: .yaml",
+      "File upload reference: .yml",
+      "File upload reference: .zip",
+      "File upload reference: .zst",
+      "URL Uploader reference: fetch response, raw Base64, metadata, and server envelope",
+      "allows Render to provide its nested-scope value lookup",
+      "escapes final string values without corrupting nested path evaluation",
+      "native filesystem writes and HTTP responses preserve the same binary file bytes",
+      "registry has one record per MIME type and one MIME association per extension",
+      "registry preserves every original MIME mapping in both directions",
+      "resolves data and AST placeholders without a node",
+      "resolves nested curly values from the innermost expression outward",
+      "shared MIME map exactly matches the File server reference lookup"
+    ],
+    "candidate_only_failures": [],
+    "baseline_only_failures": [
+      "awaited dispatch resolves a UUID-correlated listener result",
+      "expression subscriptions match the emitted name from the payload and dispatch asynchronously",
+      "non-awaited listener failures use runtime error handling without escaping",
+      "replies without a usable request UUID are never selected"
+    ],
+    "reference_environment": {
+      "file_checkout": "/home/ubuntu/Dev/CoCreateJS/modules/file",
+      "file_revision": "582c26c9af02719e2e21dde0f73974be0bfc71cf",
+      "candidate_reference_paths": {
+        "client": "/tmp/dom01.5-suite-references/client.js",
+        "client_resolves_to": "/home/ubuntu/Dev/CoCreateJS/modules/file/src/client/index.js",
+        "server": "/tmp/dom01.5-suite-references/server.js",
+        "server_resolves_to": "/home/ubuntu/Dev/CoCreateJS/modules/file/src/client/node/index.js",
+        "url": "/tmp/dom01.5-suite-references/url.js",
+        "url_available": false
+      }
+    }
+  },
+  "focused_suites": {
+    "dom_htmlscanner_namespace_serializer_mutation": {
+      "tests": 126,
+      "suites": 0,
+      "passed": 125,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 1,
+      "duration_ms": 4268.535377
+    },
+    "namespace_test_file": {
+      "tests": 9,
+      "passed": 9,
+      "failed": 0,
+      "command": "node --test test/htmlNamespaceSemantics.test.js"
+    }
+  },
+  "render": {
+    "baseline_server_suite": {
+      "tests": 24,
+      "suites": 0,
+      "passed": 24,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 1100.606044
+    },
+    "candidate_server_suite": {
+      "tests": 24,
+      "suites": 0,
+      "passed": 24,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 1273.770763
+    },
+    "workloads": [
+      {
+        "workload": "plain_mixed_200",
+        "input_bytes_including_resolved_fragments": 17212,
+        "output_bytes": 17212,
+        "output_shape": {
+          "nodes": 1005,
+          "elements": 604
+        },
+        "trials": 10,
+        "warmups": 3,
+        "output_hash_equal": true,
+        "output_hashes": {
+          "original_dev": "b0ec283d43107b6fe9d515855d3fc626a2749e0c1cb730d6c8e68768f691cb29",
+          "DOM03_2": "b0ec283d43107b6fe9d515855d3fc626a2749e0c1cb730d6c8e68768f691cb29"
+        },
+        "timings": {
+          "original_dev": {
+            "median_ms": 3.84197400000005,
+            "min_ms": 3.3600850000000264,
+            "max_ms": 4.565487999999959,
+            "mean_ms": 3.8168576000000085,
+            "stdev_ms": 0.37977273384543897
+          },
+          "DOM03_2": {
+            "median_ms": 72.44590300000004,
+            "min_ms": 58.21325999999999,
+            "max_ms": 85.86259099999995,
+            "mean_ms": 71.42754300000001,
+            "stdev_ms": 7.271730583155618
+          }
+        }
+      },
+      {
+        "workload": "recursive_includes",
+        "input_bytes_including_resolved_fragments": 5836,
+        "output_bytes": 5964,
+        "output_shape": {
+          "nodes": 53,
+          "elements": 36
+        },
+        "trials": 10,
+        "warmups": 3,
+        "output_hash_equal": true,
+        "output_hashes": {
+          "original_dev": "f8556e8801351b34df4c2cbc97f112622c4936fd83d3c11354ca6e0150ed189f",
+          "DOM03_2": "f8556e8801351b34df4c2cbc97f112622c4936fd83d3c11354ca6e0150ed189f"
+        },
+        "timings": {
+          "original_dev": {
+            "median_ms": 2.5488390000000436,
+            "min_ms": 1.497579000000087,
+            "max_ms": 2.8140740000001188,
+            "mean_ms": 2.12596180000005,
+            "stdev_ms": 0.5378549757642066
+          },
+          "DOM03_2": {
+            "median_ms": 10.279487999999901,
+            "min_ms": 9.687455999999884,
+            "max_ms": 11.432290000000194,
+            "mean_ms": 10.245675200000028,
+            "stdev_ms": 0.51623251741886
+          }
+        }
+      },
+      {
+        "workload": "database_array",
+        "input_bytes_including_resolved_fragments": 7357,
+        "output_bytes": 284,
+        "output_shape": {
+          "nodes": 11,
+          "elements": 8
+        },
+        "trials": 10,
+        "warmups": 3,
+        "output_hash_equal": true,
+        "output_hashes": {
+          "original_dev": "36fc072e992a037427e7b279174058745b5a85ef07c5e8c8f9be2fd6a645d4ec",
+          "DOM03_2": "36fc072e992a037427e7b279174058745b5a85ef07c5e8c8f9be2fd6a645d4ec"
+        },
+        "timings": {
+          "original_dev": {
+            "median_ms": 1.349645999999666,
+            "min_ms": 0.6322129999998651,
+            "max_ms": 2.5051290000001245,
+            "mean_ms": 1.1942998999999872,
+            "stdev_ms": 0.5276963867446084
+          },
+          "DOM03_2": {
+            "median_ms": 2.4602270000000317,
+            "min_ms": 2.2886939999998503,
+            "max_ms": 3.8322729999999865,
+            "mean_ms": 2.5916917999999898,
+            "stdev_ms": 0.43419007261221115
+          }
+        }
+      },
+      {
+        "workload": "state_translation_replace",
+        "input_bytes_including_resolved_fragments": 144,
+        "output_bytes": 144,
+        "output_shape": {
+          "nodes": 10,
+          "elements": 6
+        },
+        "trials": 10,
+        "warmups": 3,
+        "output_hash_equal": true,
+        "output_hashes": {
+          "original_dev": "af91e1c85b4e627fc405d6d4b5bd15d196f3e1d024d141019e382f33eb7e1e4d",
+          "DOM03_2": "af91e1c85b4e627fc405d6d4b5bd15d196f3e1d024d141019e382f33eb7e1e4d"
+        },
+        "timings": {
+          "original_dev": {
+            "median_ms": 0.7170630000000529,
+            "min_ms": 0.3473260000000664,
+            "max_ms": 1.0005189999997128,
+            "mean_ms": 0.6622505999999703,
+            "stdev_ms": 0.18914331530674092
+          },
+          "DOM03_2": {
+            "median_ms": 1.9245970000001762,
+            "min_ms": 1.8330149999997047,
+            "max_ms": 2.832304000000022,
+            "mean_ms": 2.019568600000002,
+            "stdev_ms": 0.2782100356706214
+          }
+        }
+      },
+      {
+        "workload": "stylesheet_head",
+        "input_bytes_including_resolved_fragments": 3165,
+        "output_bytes": 2429,
+        "output_shape": {
+          "nodes": 129,
+          "elements": 95
+        },
+        "trials": 10,
+        "warmups": 3,
+        "output_hash_equal": true,
+        "output_hashes": {
+          "original_dev": "5da554a290ff691d0ddde63c0a39d500ebe49819c0f6926614de4ca0334bd65e",
+          "DOM03_2": "5da554a290ff691d0ddde63c0a39d500ebe49819c0f6926614de4ca0334bd65e"
+        },
+        "timings": {
+          "original_dev": {
+            "median_ms": 4.963475000000017,
+            "min_ms": 4.356433999999808,
+            "max_ms": 5.486914999999954,
+            "mean_ms": 4.928611699999919,
+            "stdev_ms": 0.3219536931435952
+          },
+          "DOM03_2": {
+            "median_ms": 25.220244999999977,
+            "min_ms": 20.685758000000078,
+            "max_ms": 47.511333999999806,
+            "mean_ms": 26.919957999999998,
+            "stdev_ms": 7.938957165380229
+          }
+        }
+      }
+    ]
+  },
+  "validation": {
+    "syntax_checks": [
+      "node --check src/modules/html/html-parser.js",
+      "node --check src/modules/html/html-scanner.js",
+      "node --check bench/html-namespace-semantics.js",
+      "node --check bench/html-namespace-memory.js",
+      "node --check test/htmlNamespaceSemantics.test.js"
+    ],
+    "git_diff_check": true
+  }
+}

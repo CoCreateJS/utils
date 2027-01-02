@@ -22,6 +22,14 @@ export const HTML_VOID_ELEMENTS = new Set([
 const RAW_TEXT_ELEMENTS = new Set(["script", "style"]);
 const RCDATA_ELEMENTS = new Set(["textarea", "title"]);
 const HTML_SPACE = /[\t\n\f\r ]/;
+const ASCII_UPPERCASE = /[A-Z]/;
+const NON_ASCII = /[^\x00-\x7f]/;
+const ASCII_UPPERCASE_GLOBAL = /[A-Z]/g;
+const asciiLower = value => {
+  const string = String(value);
+  if (!ASCII_UPPERCASE.test(string)) return string;
+  return NON_ASCII.test(string) ? string.replace(ASCII_UPPERCASE_GLOBAL, character => String.fromCharCode(character.charCodeAt(0) + 32)) : string.toLowerCase();
+};
 const ATTACH_CHILD = Symbol("attach child");
 const INSERT_CHILD = Symbol("insert child at index");
 const DETACH_CHILD = Symbol("detach child");
@@ -37,6 +45,40 @@ const SVG_NAMESPACE = "http://www.w3.org/2000/svg";
 const MATHML_NAMESPACE = "http://www.w3.org/1998/Math/MathML";
 const XML_NAMESPACE = "http://www.w3.org/XML/1998/namespace";
 const XMLNS_NAMESPACE = "http://www.w3.org/2000/xmlns/";
+const XLINK_NAMESPACE = "http://www.w3.org/1999/xlink";
+const SVG_ELEMENT_ADJUSTMENTS = Object.freeze(Object.assign(Object.create(null), {
+  altglyph: "altGlyph", altglyphdef: "altGlyphDef", altglyphitem: "altGlyphItem",
+  animatecolor: "animateColor", animatemotion: "animateMotion", animatetransform: "animateTransform",
+  clippath: "clipPath", feblend: "feBlend", fecolormatrix: "feColorMatrix", fecomponenttransfer: "feComponentTransfer",
+  fecomposite: "feComposite", feconvolvematrix: "feConvolveMatrix", fediffuselighting: "feDiffuseLighting",
+  fedisplacementmap: "feDisplacementMap", fedistantlight: "feDistantLight", fedropshadow: "feDropShadow",
+  feflood: "feFlood", fefunca: "feFuncA", fefuncb: "feFuncB", fefuncg: "feFuncG", fefuncr: "feFuncR",
+  fegaussianblur: "feGaussianBlur", feimage: "feImage", femerge: "feMerge", femergenode: "feMergeNode",
+  femorphology: "feMorphology", feoffset: "feOffset", fepointlight: "fePointLight", fespecularlighting: "feSpecularLighting",
+  fespotlight: "feSpotLight", fetile: "feTile", feturbulence: "feTurbulence", foreignobject: "foreignObject",
+  glyphref: "glyphRef", lineargradient: "linearGradient", radialgradient: "radialGradient", textpath: "textPath"
+}));
+const SVG_ATTRIBUTE_ADJUSTMENTS = Object.freeze(Object.assign(Object.create(null), {
+  attributename: "attributeName", attributetype: "attributeType", basefrequency: "baseFrequency", baseprofile: "baseProfile",
+  calcmode: "calcMode", clippathunits: "clipPathUnits", diffuseconstant: "diffuseConstant", edgemode: "edgeMode",
+  filterunits: "filterUnits", glyphref: "glyphRef", gradienttransform: "gradientTransform", gradientunits: "gradientUnits",
+  kernelmatrix: "kernelMatrix", kernelunitlength: "kernelUnitLength",
+  keypoints: "keyPoints", keysplines: "keySplines", keytimes: "keyTimes", lengthadjust: "lengthAdjust",
+  limitingconeangle: "limitingConeAngle", markerheight: "markerHeight", markerunits: "markerUnits", markerwidth: "markerWidth",
+  maskcontentunits: "maskContentUnits", maskunits: "maskUnits", numoctaves: "numOctaves", pathlength: "pathLength",
+  patterncontentunits: "patternContentUnits", patterntransform: "patternTransform", patternunits: "patternUnits",
+  pointsatx: "pointsAtX", pointsaty: "pointsAtY", pointsatz: "pointsAtZ", preservealpha: "preserveAlpha",
+  preserveaspectratio: "preserveAspectRatio", primitiveunits: "primitiveUnits", refx: "refX", refy: "refY",
+  repeatcount: "repeatCount", repeatdur: "repeatDur", requiredextensions: "requiredExtensions", requiredfeatures: "requiredFeatures",
+  specularconstant: "specularConstant", specularexponent: "specularExponent", spreadmethod: "spreadMethod",
+  startoffset: "startOffset", stddeviation: "stdDeviation", stitchtiles: "stitchTiles", surfacescale: "surfaceScale",
+  systemlanguage: "systemLanguage", tablevalues: "tableValues", targetx: "targetX", targety: "targetY",
+  textlength: "textLength", viewbox: "viewBox", viewtarget: "viewTarget", xchannelselector: "xChannelSelector",
+  ychannelselector: "yChannelSelector", zoomandpan: "zoomAndPan"
+}));
+const MATHML_ATTRIBUTE_ADJUSTMENTS = Object.freeze(Object.assign(Object.create(null), { definitionurl: "definitionURL" }));
+const SVG_HTML_INTEGRATION_POINTS = new Set(["foreignObject", "desc", "title"]);
+const MATHML_TEXT_INTEGRATION_POINTS = new Set(["mi", "mo", "mn", "ms", "mtext"]);
 const SOURCE_ENCODED_CHARACTER_DATA = new WeakSet();
 const CHARACTER_DATA_STORAGE = new WeakMap();
 const ATTRIBUTE_STORAGE = new WeakMap();
@@ -157,14 +199,20 @@ export class HTMLNode {
   setInnerHTML(html) {
     if (this.nodeType !== NODE_TYPES.ELEMENT || this.isSelfClosing) return;
     const target = getTemplateContent(this) ?? this;
-    const fragment = parseHTML(String(html), { active: false, contextTagName: this.localName, contextNamespaceURI: this.namespaceURI });
+    const fragment = parseHTML(String(html), {
+      active: false, contextTagName: this.localName, contextNamespaceURI: this.namespaceURI,
+      contextEncoding: this.getAttribute("encoding")
+    });
     replaceChildrenInternal(target, internalChildNodes(fragment));
   }
   getOuterHTML() { return this.nodeType === NODE_TYPES.ELEMENT ? serializeHTML(this) : ""; }
   setOuterHTML(html) {
     if (this.nodeType !== NODE_TYPES.ELEMENT || !this.parentNode) return;
     const parent = this.parentNode;
-    const fragment = parseHTML(String(html), { active: false, contextTagName: parent.localName, contextNamespaceURI: parent.namespaceURI });
+    const fragment = parseHTML(String(html), {
+      active: false, contextTagName: parent.localName, contextNamespaceURI: parent.namespaceURI,
+      contextEncoding: parent.getAttribute("encoding")
+    });
     validateOuterReplacement(this, internalChildNodes(fragment));
     replaceNode(this, internalChildNodes(fragment));
   }
@@ -178,12 +226,11 @@ export class HTMLNode {
 
   getAttribute(name) {
     if (this.nodeType !== NODE_TYPES.ELEMENT || !name) return null;
-    const wanted = String(name).toLowerCase();
+    const wanted = this[FOREIGN_CONTENT] ? String(name) : asciiLower(name);
     const attributes = getElementAttributes(this);
-    for (const [attributeName, value] of attributes) {
-      if (attributeName.toLowerCase() === wanted) return isSourceEncodedAttribute(attributes, attributeName) ? decodeHtmlReferences(value) : value;
-    }
-    return null;
+    const value = attributes.get(wanted);
+    return value === undefined && !attributes.has(wanted) ? null :
+      isSourceEncodedAttribute(attributes, wanted) ? decodeHtmlReferences(value) : value;
   }
 
   async getAttributeAsync(name) {
@@ -199,30 +246,23 @@ export class HTMLNode {
 
   hasAttribute(name) {
     if (this.nodeType !== NODE_TYPES.ELEMENT || !name) return false;
-    const wanted = String(name).toLowerCase();
-    for (const attributeName of getElementAttributes(this).keys()) {
-      if (attributeName.toLowerCase() === wanted) return true;
-    }
-    return false;
+    const wanted = this[FOREIGN_CONTENT] ? String(name) : asciiLower(name);
+    return getElementAttributes(this).has(wanted);
   }
 
   setAttribute(name, value) {
     if (this.nodeType !== NODE_TYPES.ELEMENT || !name) return;
     const requestedName = String(name);
     const attributes = ensureElementAttributes(this);
-    const match = [...attributes.keys()].find(attributeName => attributeName.toLowerCase() === requestedName.toLowerCase());
-    const attributeName = match || (this[FOREIGN_CONTENT] ? requestedName : requestedName.toLowerCase());
+    const attributeName = this[FOREIGN_CONTENT] ? requestedName : asciiLower(requestedName);
     attributes.set(attributeName, String(value));
   }
 
   removeAttribute(name) {
     if (this.nodeType !== NODE_TYPES.ELEMENT || !name) return;
-    const wanted = String(name).toLowerCase();
+    const wanted = this[FOREIGN_CONTENT] ? String(name) : asciiLower(name);
     const attributes = ATTRIBUTE_STORAGE.get(this);
-    if (!attributes) return;
-    for (const attributeName of attributes.keys()) {
-      if (attributeName.toLowerCase() === wanted) attributes.delete(attributeName);
-    }
+    if (attributes) attributes.delete(wanted);
   }
 
   getRootNode(_options = undefined) {
@@ -252,7 +292,14 @@ export class HTMLNode {
     return compareNodes(this, other);
   }
   getElementById(id) { return findElements(this, element => element.getAttribute("id") === String(id))[0] ?? null; }
-  getElementsByTagName(name) { const wanted = String(name).toLowerCase(); return findElements(this, element => wanted === "*" || element.localName.toLowerCase() === wanted); }
+  getElementsByTagName(name) {
+    const wanted = String(name);
+    if (wanted === "*") return findElements(this, () => true);
+    const wantedHTML = asciiLower(wanted);
+    return findElements(this, element => element.namespaceURI === HTML_NAMESPACE
+      ? element.localName === wantedHTML || asciiLower(element.localName) === wantedHTML
+      : element.localName === wanted);
+  }
   getElementsByClassName(names) { const wanted = String(names).trim().split(/[\t\n\f\r ]+/).filter(Boolean); return findElements(this, element => { const classes = new Set((element.getAttribute("class") || "").split(/[\t\n\f\r ]+/)); return wanted.every(name => classes.has(name)); }); }
   getElementsByName(name) { const wanted = String(name); return findElements(this, element => element.getAttribute("name") === wanted); }
 
@@ -481,20 +528,26 @@ class HTMLAttr extends HTMLNode {
   #ownerDocument;
   #name;
   #detachedValue;
+  #namespaceURI;
+  #localName;
+  #prefix;
 
-  constructor(ownerElement, name, ownerDocument = ownerElement?.ownerDocument ?? null) {
+  constructor(ownerElement, name, ownerDocument = ownerElement?.ownerDocument ?? null, metadata = null) {
     super(NODE_TYPES.ATTRIBUTE, name, -1, -1, ownerDocument);
     this.#ownerElement = ownerElement;
     this.#ownerDocument = ownerDocument;
     this.#name = name;
     this.#detachedValue = "";
+    this.#namespaceURI = metadata?.namespaceURI ?? null;
+    this.#localName = metadata?.localName ?? name;
+    this.#prefix = metadata?.prefix ?? null;
   }
 
   get name() { return this.#name; }
   get nodeName() { return this.#name; }
-  get localName() { return this.#name; }
-  get prefix() { return null; }
-  get namespaceURI() { return null; }
+  get localName() { return this.#localName; }
+  get prefix() { return this.#prefix; }
+  get namespaceURI() { return this.#namespaceURI; }
   get value() {
     if (!this.#ownerElement) return this.#detachedValue;
     const attributes = ATTRIBUTE_STORAGE.get(this.#ownerElement);
@@ -532,6 +585,7 @@ class HTMLAttr extends HTMLNode {
 class HTMLAttributes extends Map {
   #sourceEncoded = new Set();
   #attributeObjects = null;
+  #metadata = null;
 
   set(name, value) {
     this.#sourceEncoded.delete(name);
@@ -542,6 +596,7 @@ class HTMLAttributes extends Map {
     if (!super.has(name)) return false;
     const sourceEncoded = this.isSourceEncoded(name);
     this.#sourceEncoded.delete(name);
+    this.#metadata?.delete(name);
     const value = sourceEncoded ? decodeHtmlReferences(super.get(name)) : super.get(name);
     const attribute = this.#attributeObjects?.get(name);
     if (attribute) {
@@ -557,6 +612,7 @@ class HTMLAttributes extends Map {
       this.#attributeObjects.clear();
     }
     this.#sourceEncoded.clear();
+    this.#metadata?.clear();
     super.clear();
   }
 
@@ -567,12 +623,19 @@ class HTMLAttributes extends Map {
 
   isSourceEncoded(name) { return this.#sourceEncoded.has(name); }
 
+  setMetadata(name, metadata) {
+    this.#metadata ??= new Map();
+    this.#metadata.set(name, metadata);
+  }
+
+  getMetadata(name) { return this.#metadata?.get(name) ?? null; }
+
   getAttributeObject(ownerElement, name) {
     if (!super.has(name)) return null;
     this.#attributeObjects ??= new Map();
     let attribute = this.#attributeObjects.get(name);
     if (!attribute) {
-      attribute = new HTMLAttr(ownerElement, name);
+      attribute = new HTMLAttr(ownerElement, name, ownerElement?.ownerDocument ?? null, this.getMetadata(name));
       this.#attributeObjects.set(name, attribute);
     }
     return attribute;
@@ -581,6 +644,8 @@ class HTMLAttributes extends Map {
 
 const EMPTY_ATTRIBUTES = Object.freeze({
   size: 0,
+  has() { return false; },
+  get() { return undefined; },
   *keys() {},
   *[Symbol.iterator]() {},
   getAttributeObject() { return null; }
@@ -987,7 +1052,7 @@ class Document extends HTMLNode {
     if (arguments.length === 0) throw new TypeError("Failed to execute 'createElement': 1 argument required");
     const name = String(tagName);
     if (!isXMLName(name)) throw domError("InvalidCharacterError", `Invalid element name: ${name}`);
-    const localName = name.toLowerCase();
+    const localName = asciiLower(name);
     return createElementNode({
       nodeName: localName.toUpperCase(), tagName: localName.toUpperCase(), localName,
       namespaceURI: HTML_NAMESPACE, ownerDocument: this, isHTML: true
@@ -1027,7 +1092,7 @@ class Document extends HTMLNode {
     if (arguments.length === 0) throw new TypeError("Failed to execute 'createAttribute': 1 argument required");
     const requestedName = String(name);
     if (!isXMLName(requestedName)) throw domError("InvalidCharacterError", `Invalid attribute name: ${requestedName}`);
-    return new HTMLAttr(null, requestedName.toLowerCase(), this);
+    return new HTMLAttr(null, asciiLower(requestedName), this);
   }
 
   importNode(node, deep = false) {
@@ -1154,7 +1219,11 @@ function setOwnerDocument(root, document) {
 }
 
 function cloneAttribute(attribute, ownerDocument) {
-  const clone = new HTMLAttr(null, attribute.name, ownerDocument);
+  const clone = new HTMLAttr(null, attribute.name, ownerDocument, {
+    namespaceURI: attribute.namespaceURI,
+    localName: attribute.localName,
+    prefix: attribute.prefix
+  });
   clone.value = attribute.value;
   return clone;
 }
@@ -1167,6 +1236,8 @@ function cloneElement(element, ownerDocument) {
     for (const [name, value] of originalAttributes) {
       if (originalAttributes.isSourceEncoded(name)) attributes[SET_SOURCE_ATTRIBUTE](name, value);
       else attributes.set(name, value);
+      const metadata = originalAttributes.getMetadata(name);
+      if (metadata) attributes.setMetadata(name, metadata);
     }
   }
   const clone = createElementNode({
@@ -1352,7 +1423,7 @@ function createElementNode({ nodeName, tagName, localName, namespaceURI, prefix 
   Object.defineProperty(element, "_namespaceURI", { value: namespaceURI, enumerable: false });
   Object.defineProperty(element, "_prefix", { value: prefix, enumerable: false });
   element[FOREIGN_CONTENT] = namespaceURI !== HTML_NAMESPACE;
-  element.isSelfClosing = isHTML && HTML_VOID_ELEMENTS.has(String(localName).toLowerCase());
+  element.isSelfClosing = isHTML && HTML_VOID_ELEMENTS.has(asciiLower(localName));
   setInternalAttributes(element, attributes);
   if (isHTML && localName === "template") initializeTemplateContent(element, ownerDocument);
   return element;
@@ -1425,23 +1496,24 @@ function findTagEnd(source, cursor) {
   return -1;
 }
 
-function parseOpenTag(source, start, preserveAttributeCase = false) {
+function parseOpenTag(source, start, parent, parentNamespace, contextTagName = "", contextEncoding = "") {
   let cursor = start + 1;
   const nameStart = cursor;
   while (cursor < source.length && !HTML_SPACE.test(source[cursor]) && source[cursor] !== "/" && source[cursor] !== ">") cursor++;
   if (cursor === nameStart) return null;
   const sourceName = source.slice(nameStart, cursor);
-  preserveAttributeCase ||= sourceName.toLowerCase() === "svg" || sourceName.toLowerCase() === "math";
+  const tokenName = asciiLower(sourceName);
+  const namespaceURI = parserChildNamespace(parent, parentNamespace, tokenName, contextTagName, contextEncoding);
   let attributes = null;
   let selfClosing = false;
 
   while (cursor < source.length) {
     while (cursor < source.length && HTML_SPACE.test(source[cursor])) cursor++;
     if (cursor >= source.length) return null;
-    if (source[cursor] === ">") return { sourceName, attributes, selfClosing, end: cursor + 1 };
+    if (source[cursor] === ">") return { sourceName, tokenName, namespaceURI, attributes, selfClosing, end: cursor + 1 };
     if (source[cursor] === "/" && source[cursor + 1] === ">") {
       selfClosing = true;
-      return { sourceName, attributes, selfClosing, end: cursor + 2 };
+      return { sourceName, tokenName, namespaceURI, attributes, selfClosing, end: cursor + 2 };
     }
 
     const attrStart = cursor;
@@ -1454,7 +1526,9 @@ function parseOpenTag(source, start, preserveAttributeCase = false) {
       continue;
     }
     const rawAttributeName = source.slice(attrStart, cursor);
-    const name = preserveAttributeCase ? rawAttributeName : rawAttributeName.toLowerCase();
+    const sourceAttributeName = asciiLower(rawAttributeName);
+    const name = namespaceURI === SVG_NAMESPACE ? SVG_ATTRIBUTE_ADJUSTMENTS[sourceAttributeName] ?? sourceAttributeName :
+      namespaceURI === MATHML_NAMESPACE ? MATHML_ATTRIBUTE_ADJUSTMENTS[sourceAttributeName] ?? sourceAttributeName : sourceAttributeName;
     while (cursor < source.length && HTML_SPACE.test(source[cursor])) cursor++;
     let value = "";
     if (source[cursor] === "=") {
@@ -1478,9 +1552,42 @@ function parseOpenTag(source, start, preserveAttributeCase = false) {
     if (!attributes?.has(name)) {
       attributes ??= new HTMLAttributes();
       attributes[SET_SOURCE_ATTRIBUTE](name, value);
+      const metadata = namespaceURI !== HTML_NAMESPACE && (name === "xmlns" || name.includes(":"))
+        ? foreignAttributeMetadata(name) : null;
+      if (metadata) attributes.setMetadata(name, metadata);
     }
   }
   return null;
+}
+
+function foreignAttributeMetadata(name) {
+  if (name === "xmlns") return { namespaceURI: XMLNS_NAMESPACE, localName: "xmlns", prefix: null };
+  const separator = name.indexOf(":");
+  if (separator === -1) return null;
+  const prefix = name.slice(0, separator);
+  const localName = name.slice(separator + 1);
+  const namespaceURI = prefix === "xlink" ? XLINK_NAMESPACE : prefix === "xml" ? XML_NAMESPACE : prefix === "xmlns" ? XMLNS_NAMESPACE : null;
+  return namespaceURI ? { namespaceURI, localName, prefix } : null;
+}
+
+function parserChildNamespace(parent, parentNamespace, childName, contextTagName = "", contextEncoding = "") {
+  if (parentNamespace === HTML_NAMESPACE) return childName === "svg" ? SVG_NAMESPACE : childName === "math" ? MATHML_NAMESPACE : HTML_NAMESPACE;
+  let namespace = parentNamespace;
+  const parentName = parent?.nodeType === NODE_TYPES.ELEMENT ? parent.localName : contextTagName;
+  if (namespace === SVG_NAMESPACE && SVG_HTML_INTEGRATION_POINTS.has(parentName)) namespace = HTML_NAMESPACE;
+  else if (namespace === MATHML_NAMESPACE) {
+    if (MATHML_TEXT_INTEGRATION_POINTS.has(parentName)) {
+      namespace = ["mglyph", "malignmark"].includes(childName) ? MATHML_NAMESPACE : HTML_NAMESPACE;
+    } else if (parentName === "annotation-xml") {
+      const encoding = (parent?.nodeType === NODE_TYPES.ELEMENT ? parent.getAttribute("encoding") : contextEncoding)?.toLowerCase();
+      if (encoding === "text/html" || encoding === "application/xhtml+xml") namespace = HTML_NAMESPACE;
+    }
+  }
+  if (namespace === HTML_NAMESPACE) {
+    if (childName === "svg") return SVG_NAMESPACE;
+    if (childName === "math") return MATHML_NAMESPACE;
+  }
+  return namespace;
 }
 
 function parseDoctype(source, start, end) {
@@ -1513,7 +1620,7 @@ function parseEndTag(source, start) {
   while (cursor < source.length && HTML_SPACE.test(source[cursor])) cursor++;
   const nameStart = cursor;
   while (cursor < source.length && !HTML_SPACE.test(source[cursor]) && source[cursor] !== ">" && source[cursor] !== "/") cursor++;
-  const name = source.slice(nameStart, cursor).toLowerCase();
+  const name = asciiLower(source.slice(nameStart, cursor));
   const end = findTagEnd(source, cursor);
   return { name, end: end === -1 ? source.length : end + 1 };
 }
@@ -1531,11 +1638,12 @@ export function parseHTML(input = "", options = {}) {
   const source = String(input ?? "");
   const selfClosingElements = new Set(HTML_VOID_ELEMENTS);
   if (options.selfClosingElements) {
-    for (const name of options.selfClosingElements) selfClosingElements.add(String(name).toLowerCase());
+    for (const name of options.selfClosingElements) selfClosingElements.add(asciiLower(name));
   }
   const document = new HTMLDocument(source, options.metadata ?? {}, options.active !== false);
-  if (options.contextTagName && (RAW_TEXT_ELEMENTS.has(String(options.contextTagName).toLowerCase()) || RCDATA_ELEMENTS.has(String(options.contextTagName).toLowerCase()))) {
-    const contextName = String(options.contextTagName).toLowerCase();
+  if ((options.contextNamespaceURI === undefined || options.contextNamespaceURI === HTML_NAMESPACE) && options.contextTagName &&
+      (RAW_TEXT_ELEMENTS.has(asciiLower(options.contextTagName)) || RCDATA_ELEMENTS.has(asciiLower(options.contextTagName)))) {
+    const contextName = asciiLower(options.contextTagName);
     const text = makeText(source, 0, source.length, false, RCDATA_ELEMENTS.has(contextName));
     append(document, text);
     return document;
@@ -1546,9 +1654,8 @@ export function parseHTML(input = "", options = {}) {
 
   while (cursor < source.length) {
     const parent = stack.at(-1);
-    const rawTag = parent.nodeType === NODE_TYPES.ELEMENT &&
-      (RAW_TEXT_ELEMENTS.has(parent.localName.toLowerCase()) || RCDATA_ELEMENTS.has(parent.localName.toLowerCase()))
-      ? parent.localName.toLowerCase() : null;
+    const rawTag = parent.nodeType === NODE_TYPES.ELEMENT && parent.namespaceURI === HTML_NAMESPACE &&
+      (RAW_TEXT_ELEMENTS.has(parent.localName) || RCDATA_ELEMENTS.has(parent.localName)) ? parent.localName : null;
 
     if (rawTag) {
       // Lower only ASCII letters so offsets remain aligned with the source;
@@ -1602,8 +1709,8 @@ export function parseHTML(input = "", options = {}) {
         for (let index = stack.length - 1; index > 0; index--) {
           const node = stack[index];
           const templateHost = node.nodeType === NODE_TYPES.DOCUMENT_FRAGMENT ? TEMPLATE_CONTENT_HOSTS.get(node) : null;
-          if ((node.nodeType === NODE_TYPES.ELEMENT && node.localName.toLowerCase() === closing.name) ||
-              (templateHost && templateHost.localName.toLowerCase() === closing.name)) {
+          if ((node.nodeType === NODE_TYPES.ELEMENT && asciiLower(node.localName) === closing.name) ||
+              (templateHost && asciiLower(templateHost.localName) === closing.name)) {
             for (let closingIndex = stack.length - 1; closingIndex >= index; closingIndex--) {
               const closingNode = stack[closingIndex];
               closingNode.sourceEnd = closingIndex === index ? closing.end : cursor;
@@ -1623,18 +1730,16 @@ export function parseHTML(input = "", options = {}) {
     const parentNamespace = parent.nodeType === NODE_TYPES.ELEMENT
       ? parent.namespaceURI : parent.nodeType === NODE_TYPES.DOCUMENT_FRAGMENT && TEMPLATE_CONTENT_HOSTS.has(parent)
         ? HTML_NAMESPACE : options.contextNamespaceURI === undefined ? HTML_NAMESPACE : options.contextNamespaceURI;
-    const parentIsForeign = parentNamespace !== HTML_NAMESPACE;
-    const opening = parseOpenTag(source, cursor, parentIsForeign);
+    const contextTagName = parent.nodeType === NODE_TYPES.DOCUMENT ? options.contextTagName ?? "" : "";
+    const opening = parseOpenTag(source, cursor, parent, parentNamespace, contextTagName, options.contextEncoding);
     if (opening) {
       const rawName = opening.sourceName;
-      const localName = rawName.toLowerCase();
-      const namespaceURI = parentNamespace === HTML_NAMESPACE
-        ? localName === "svg" ? SVG_NAMESPACE : localName === "math" ? MATHML_NAMESPACE : HTML_NAMESPACE
-        : parentNamespace;
-      const inForeignContent = parentIsForeign;
-      const nodeName = inForeignContent ? rawName : localName.toUpperCase();
-      const tagName = inForeignContent ? rawName : localName.toUpperCase();
-      const parsedLocalName = inForeignContent ? rawName : localName;
+      const tokenName = opening.tokenName;
+      const namespaceURI = opening.namespaceURI;
+      const parsedLocalName = namespaceURI === SVG_NAMESPACE ? SVG_ELEMENT_ADJUSTMENTS[tokenName] ?? tokenName :
+        namespaceURI === HTML_NAMESPACE || namespaceURI === MATHML_NAMESPACE ? tokenName : rawName;
+      const nodeName = namespaceURI === HTML_NAMESPACE ? parsedLocalName.toUpperCase() : parsedLocalName;
+      const tagName = nodeName;
       const element = createElementNode({
         nodeName, tagName, localName: parsedLocalName, namespaceURI,
         ownerDocument: parent.nodeType === NODE_TYPES.DOCUMENT ? parent : parent.ownerDocument,
@@ -1642,7 +1747,7 @@ export function parseHTML(input = "", options = {}) {
       });
       append(parent, element);
       cursor = opening.end;
-      element.isSelfClosing = Boolean(opening.selfClosing || selfClosingElements.has(localName));
+      element.isSelfClosing = Boolean(opening.selfClosing || (namespaceURI === HTML_NAMESPACE && selfClosingElements.has(tokenName)));
       if (!element.isSelfClosing) stack.push(getTemplateContent(element) ?? element);
       continue;
     }

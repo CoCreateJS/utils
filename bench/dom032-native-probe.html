@@ -1,0 +1,53 @@
+<!doctype html>
+<meta charset="utf-8">
+<body>
+<pre id="out"></pre>
+<script>
+try {
+  const HTML_NS = "http://www.w3.org/1999/xhtml";
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  const MATHML_NS = "http://www.w3.org/1998/Math/MathML";
+  const fixture = document.createElement("div");
+  fixture.innerHTML = "<HTML><CuStOm-Element DATA-X='1'></CuStOm-Element><SVG viewbox='0' preserveaspectratio='xMidYMid' gradientunits='userSpaceOnUse' markerwidth='4' xlink:href='#g' xml:lang='en' xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' CUSTOMATTR><LINEARGRADIENT><CLIPPATH><FEGAUSSIANBLUR></FEGAUSSIANBLUR></CLIPPATH><FOREIGNOBJECT><DIV></DIV></FOREIGNOBJECT></LINEARGRADIENT></SVG><MATH definitionurl='urn:test'><Mi></Mi><MN></MN><MO></MO><MROW><Mi></Mi></MROW><mtext><span></span><mglyph></mglyph></mtext><annotation-xml encoding='text/html'><div></div><svg><path></path></svg></annotation-xml></MATH></HTML>";
+  const elements = [...fixture.querySelectorAll("*")];
+  const svg = fixture.querySelector("svg");
+  const foreignObject = fixture.querySelector("foreignObject");
+  const mtext = fixture.querySelector("mtext");
+  const annotation = fixture.querySelector("annotation-xml");
+  const result = {
+    userAgent: navigator.userAgent,
+    parsedNames: elements.map(element => ({ nodeName: element.nodeName, tagName: element.tagName, localName: element.localName, namespaceURI: element.namespaceURI, prefix: element.prefix })),
+    svgAttributes: [...svg.attributes].map(attribute => ({ name: attribute.name, nodeName: attribute.nodeName, localName: attribute.localName, prefix: attribute.prefix, namespaceURI: attribute.namespaceURI, value: attribute.value })),
+    tagLookups: {
+      svg: fixture.getElementsByTagName("svg").length,
+      SVG: fixture.getElementsByTagName("SVG").length,
+      linearGradient: fixture.getElementsByTagName("linearGradient").length,
+      lineargradient: fixture.getElementsByTagName("lineargradient").length,
+      div: fixture.getElementsByTagName("DIV").length,
+      wildcard: fixture.getElementsByTagName("*").length
+    },
+    integrationPoints: {
+      foreignObject: [foreignObject.firstElementChild.localName, foreignObject.firstElementChild.namespaceURI],
+      mathText: [mtext.firstElementChild.namespaceURI, mtext.children[1].namespaceURI],
+      annotationXml: [annotation.firstElementChild.namespaceURI, annotation.children[1].firstElementChild.namespaceURI]
+    },
+    explicitCreation: Object.fromEntries(Object.entries({
+      html: document.createElement("My-X"),
+      htmlNamespace: document.createElementNS(HTML_NS, "DIV"),
+      svg: document.createElementNS(SVG_NS, "LinearGradient"),
+      math: document.createElementNS(MATHML_NS, "Mi"),
+      plain: document.createElementNS(null, "Widget")
+    }).map(([name, element]) => [name, { nodeName: element.nodeName, tagName: element.tagName, localName: element.localName, namespaceURI: element.namespaceURI, prefix: element.prefix }])),
+    foreignAttributeLookup: { viewBox: svg.getAttribute("viewBox"), lowercase: svg.getAttribute("viewbox"), uppercasePresent: svg.hasAttribute("VIEWBOX") },
+    foreignAttributeMutation: (() => {
+      svg.setAttribute("viewbox", "other");
+      return { names: [...svg.attributes].map(attribute => attribute.name), viewBox: svg.getAttribute("viewBox"), viewbox: svg.getAttribute("viewbox") };
+    })(),
+    serialization: fixture.innerHTML
+  };
+  document.getElementById("out").textContent = JSON.stringify(result);
+} catch (error) {
+  document.getElementById("out").textContent = JSON.stringify({ error: error.stack });
+}
+</script>
+</body>

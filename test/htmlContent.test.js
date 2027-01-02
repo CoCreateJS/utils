@@ -88,7 +88,7 @@ test("raw text, RCDATA, SVG and MathML fragments retain context behavior", () =>
   math.innerHTML = "<Mi>X</Mi>";
   assert.equal(svg.firstChild.localName, "linearGradient");
   assert.equal(svg.firstChild.attributes.getNamedItem("viewBox").name, "viewBox");
-  assert.equal(math.firstChild.localName, "Mi");
+  assert.equal(math.firstChild.localName, "mi");
 });
 
 test("deep text aggregation and outer serialization are iterative", () => {
