@@ -6,7 +6,7 @@ import { serializeHTML } from "../src/modules/html/html-serializer.js";
 test("innerHTML and textContent expose logical values and synchronously share the tree", () => {
   const root = parseHTML('<div id="x">Tom &amp; Jerry<!--skip--><b> &copy; &#x1F680;</b></div>').documentElement;
   const attrs = root.attributes;
-  assert.equal(root.innerHTML, 'Tom &amp; Jerry<!--skip--><b> &copy; &#x1F680;</b>');
+  assert.equal(root.innerHTML, 'Tom &amp; Jerry<!--skip--><b> © 🚀</b>');
   assert.equal(root.textContent, "Tom & Jerry © 🚀");
   const old = root.firstChild;
   root.innerHTML = '<i>A &amp; B</i>tail';
@@ -20,7 +20,7 @@ test("innerHTML and textContent expose logical values and synchronously share th
 test("entity decoding covers named and numeric references while preserving unknown text", () => {
   const root = parseHTML("<p>&amp; &copy; &#169; &#x1F680; &bogus; &#xZZ;</p>").documentElement;
   assert.equal(root.textContent, "& © © 🚀 &bogus; &#xZZ;");
-  assert.equal(root.innerHTML, "&amp; &copy; &#169; &#x1F680; &amp;bogus; &amp;#xZZ;");
+  assert.equal(root.innerHTML, "&amp; © © 🚀 &amp;bogus; &amp;#xZZ;");
 });
 
 test("textContent assignment is literal and empty assignment detaches old children", () => {
@@ -29,7 +29,7 @@ test("textContent assignment is literal and empty assignment detaches old childr
   root.textContent = "<strong>Tom & Jerry</strong>";
   assert.equal(root.childNodes.length, 1);
   assert.equal(root.firstChild.nodeType, NODE_TYPES.TEXT);
-  assert.equal(root.innerHTML, "&lt;strong>Tom &amp; Jerry&lt;/strong>");
+  assert.equal(root.innerHTML, "&lt;strong&gt;Tom &amp; Jerry&lt;/strong&gt;");
   assert.equal(old.parentNode, null);
   root.textContent = "";
   assert.equal(root.childNodes.length, 0);
@@ -83,7 +83,7 @@ test("raw text, RCDATA, SVG and MathML fragments retain context behavior", () =>
   assert.equal(script.innerHTML, "if (a < b) x = '&amp;';");
   textarea.innerHTML = "A &amp; B <b>";
   assert.equal(textarea.textContent, "A & B <b>");
-  assert.equal(textarea.innerHTML, "A &amp; B <b>");
+  assert.equal(textarea.innerHTML, "A &amp; B &lt;b&gt;");
   svg.innerHTML = "<linearGradient viewBox='0'></linearGradient>";
   math.innerHTML = "<Mi>X</Mi>";
   assert.equal(svg.firstChild.localName, "linearGradient");

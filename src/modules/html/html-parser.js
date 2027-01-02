@@ -236,7 +236,7 @@ export class HTMLNode {
     const attributes = getElementAttributes(this);
     const value = attributes.get(wanted);
     return value === undefined && !attributes.has(wanted) ? null :
-      isSourceEncodedAttribute(attributes, wanted) ? decodeHtmlReferences(value) : value;
+      isSourceEncodedAttribute(attributes, wanted) ? decodeHtmlReferences(value, { inAttribute: true }) : value;
   }
 
   async getAttributeAsync(name) {
@@ -247,7 +247,7 @@ export class HTMLNode {
     if (this.nodeType !== NODE_TYPES.ELEMENT) return {};
     const attributes = getElementAttributes(this);
     return Object.fromEntries(Array.from(attributes, ([name, value]) => [name,
-      isSourceEncodedAttribute(attributes, name) ? decodeHtmlReferences(value) : value]));
+      isSourceEncodedAttribute(attributes, name) ? decodeHtmlReferences(value, { inAttribute: true }) : value]));
   }
 
   hasAttribute(name) {
@@ -558,7 +558,7 @@ class HTMLAttr extends HTMLNode {
     if (!this.#ownerElement) return this.#detachedValue;
     const attributes = ATTRIBUTE_STORAGE.get(this.#ownerElement);
     const value = attributes.get(this.#name);
-    return attributes.isSourceEncoded(this.#name) ? decodeHtmlReferences(value) : value;
+    return attributes.isSourceEncoded(this.#name) ? decodeHtmlReferences(value, { inAttribute: true }) : value;
   }
   set value(value) {
     const stringValue = String(value);
@@ -603,7 +603,7 @@ class HTMLAttributes extends Map {
     const sourceEncoded = this.isSourceEncoded(name);
     this.#sourceEncoded.delete(name);
     this.#metadata?.delete(name);
-    const value = sourceEncoded ? decodeHtmlReferences(super.get(name)) : super.get(name);
+    const value = sourceEncoded ? decodeHtmlReferences(super.get(name), { inAttribute: true }) : super.get(name);
     const attribute = this.#attributeObjects?.get(name);
     if (attribute) {
       attribute.detach(value);
@@ -614,7 +614,8 @@ class HTMLAttributes extends Map {
 
   clear() {
     if (this.#attributeObjects) {
-      for (const [name, attribute] of this.#attributeObjects) attribute.detach(this.isSourceEncoded(name) ? decodeHtmlReferences(super.get(name)) : super.get(name));
+      for (const [name, attribute] of this.#attributeObjects) attribute.detach(this.isSourceEncoded(name)
+        ? decodeHtmlReferences(super.get(name), { inAttribute: true }) : super.get(name));
       this.#attributeObjects.clear();
     }
     this.#sourceEncoded.clear();
@@ -731,6 +732,11 @@ function setInternalAttributes(element, attributes) {
 
 export function isSourceEncodedCharacterData(node) {
   return SOURCE_ENCODED_CHARACTER_DATA.has(node);
+}
+
+export function isLegacyScannerNode(node) {
+  const ownerDocument = node?.nodeType === NODE_TYPES.DOCUMENT ? node : node?.ownerDocument;
+  return LEGACY_SCANNER_DOCUMENTS.has(ownerDocument);
 }
 
 export function isSourceEncodedAttribute(attributes, name) {

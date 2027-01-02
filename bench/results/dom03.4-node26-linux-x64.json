@@ -1,0 +1,2757 @@
+{
+  "checkpoint": "DOM03.4",
+  "baselineRevision": "3fd159ede919bd130d0052e6d5c7d76265826d8d",
+  "candidateBaseRevision": "3fd159ede919bd130d0052e6d5c7d76265826d8d",
+  "environment": {
+    "node": "v26.15.0",
+    "platform": "linux-x64",
+    "chromium": "Google Chrome for Testing 161.0.8219.4"
+  },
+  "namedReferenceDataset": {
+    "source": "https://html.spec.whatwg.org/entities.json",
+    "retrieved": "2027-01-02",
+    "sourceSha256": "d741d877ac77c4194c4ad526b5b4a19aef8dfe411ab840a466891cdbb9f362e6",
+    "sourceBytes": 145897,
+    "entryCount": 2231,
+    "semicolonTerminated": 2125,
+    "legacySemicolonless": 106,
+    "multiCodepointEntries": 93,
+    "maxNameLength": 32,
+    "generatedSourceBytes": 46111
+  },
+  "timingMethod": "Five samples per matrix operation with forced GC outside timed sections; raw samples included.",
+  "moduleInitializationAndMemory": {
+    "DOM03.3": {
+      "samples": [
+        {
+          "ms": 1.4271570000000011,
+          "b": 4377384,
+          "a": 4614928,
+          "retained": 4346088
+        },
+        {
+          "ms": 1.338866000000003,
+          "b": 4377384,
+          "a": 4614928,
+          "retained": 4346088
+        },
+        {
+          "ms": 1.7330030000000036,
+          "b": 4377384,
+          "a": 4614928,
+          "retained": 4346088
+        },
+        {
+          "ms": 1.4023770000000013,
+          "b": 4377384,
+          "a": 4614928,
+          "retained": 4346088
+        },
+        {
+          "ms": 1.227993000000005,
+          "b": 4377384,
+          "a": 4614928,
+          "retained": 4346088
+        },
+        {
+          "ms": 1.4941180000000003,
+          "b": 4377384,
+          "a": 4614928,
+          "retained": 4346088
+        },
+        {
+          "ms": 1.371216000000004,
+          "b": 4377384,
+          "a": 4614928,
+          "retained": 4346088
+        }
+      ],
+      "medianInitMs": 1.4023770000000013,
+      "medianPreGcHeapDeltaBytes": 237544,
+      "medianPostGcRetainedHeapDeltaBytes": -31296
+    },
+    "candidate": {
+      "samples": [
+        {
+          "ms": 7.773069,
+          "b": 4377456,
+          "a": 5363712,
+          "retained": 4686248
+        },
+        {
+          "ms": 7.518194000000001,
+          "b": 4377456,
+          "a": 5363712,
+          "retained": 4686248
+        },
+        {
+          "ms": 8.242267999999996,
+          "b": 4377456,
+          "a": 5363712,
+          "retained": 4686248
+        },
+        {
+          "ms": 8.609054999999998,
+          "b": 4377456,
+          "a": 5363712,
+          "retained": 4686248
+        },
+        {
+          "ms": 8.969590999999994,
+          "b": 4377456,
+          "a": 5363712,
+          "retained": 4686248
+        },
+        {
+          "ms": 7.927121,
+          "b": 4377456,
+          "a": 5363712,
+          "retained": 4686248
+        },
+        {
+          "ms": 9.147375000000004,
+          "b": 4377456,
+          "a": 5363712,
+          "retained": 4686248
+        }
+      ],
+      "medianInitMs": 8.242267999999996,
+      "medianPreGcHeapDeltaBytes": 986256,
+      "medianPostGcRetainedHeapDeltaBytes": 308792
+    }
+  },
+  "memorySampleNote": "preGcHeapDeltaBytes is a post-workload sampled heap delta, not a peak allocation profile; postGcRetainedHeapDeltaBytes is sampled after forced GC.",
+  "baseline": {
+    "runtime": "v26.15.0",
+    "platform": "linux-x64",
+    "gcExposed": true,
+    "staticReferenceDataBytes": 46111,
+    "rows": [
+      {
+        "case": "noReferences",
+        "elements": 100,
+        "sourceBytes": 3813,
+        "repetitions": 5,
+        "operationsMs": {
+          "decode": 0.03009,
+          "parse": 2.339615,
+          "attributeAccess": 0.104072,
+          "serialize": 0.673153,
+          "parseSerialize": 1.07172
+        },
+        "operationsSamplesMs": {
+          "decode": [
+            0.02254,
+            0.02262,
+            0.03009,
+            0.042601,
+            0.096082
+          ],
+          "parse": [
+            1.646062,
+            2.07076,
+            2.339615,
+            3.785033,
+            4.219441
+          ],
+          "attributeAccess": [
+            0.063762,
+            0.094891,
+            0.104072,
+            0.119232,
+            0.190643
+          ],
+          "serialize": [
+            0.428728,
+            0.647862,
+            0.673153,
+            0.735994,
+            1.012149
+          ],
+          "parseSerialize": [
+            1.002049,
+            1.011529,
+            1.07172,
+            1.145392,
+            1.245024
+          ]
+        },
+        "preGcHeapDeltaBytes": 376848,
+        "postGcRetainedHeapDeltaBytes": 191000
+      },
+      {
+        "case": "noReferences",
+        "elements": 1000,
+        "sourceBytes": 38013,
+        "repetitions": 5,
+        "operationsMs": {
+          "decode": 0.01602,
+          "parse": 8.315489,
+          "attributeAccess": 0.204634,
+          "serialize": 1.874796,
+          "parseSerialize": 10.040862
+        },
+        "operationsSamplesMs": {
+          "decode": [
+            0.01479,
+            0.01507,
+            0.01602,
+            0.027161,
+            0.035731
+          ],
+          "parse": [
+            6.560395,
+            7.490253,
+            8.315489,
+            10.644034,
+            16.930774
+          ],
+          "attributeAccess": [
+            0.193954,
+            0.197013,
+            0.204634,
+            0.217305,
+            0.235485
+          ],
+          "serialize": [
+            1.859896,
+            1.861506,
+            1.874796,
+            1.911616,
+            1.962508
+          ],
+          "parseSerialize": [
+            9.713766,
+            9.918349,
+            10.040862,
+            16.75379,
+            19.852209
+          ]
+        },
+        "preGcHeapDeltaBytes": 1925240,
+        "postGcRetainedHeapDeltaBytes": 14384
+      },
+      {
+        "case": "noReferences",
+        "elements": 10000,
+        "sourceBytes": 380013,
+        "repetitions": 5,
+        "operationsMs": {
+          "decode": 0.01792,
+          "parse": 54.609303,
+          "attributeAccess": 1.928367,
+          "serialize": 16.267461,
+          "parseSerialize": 82.147689
+        },
+        "operationsSamplesMs": {
+          "decode": [
+            0.01559,
+            0.01693,
+            0.01792,
+            0.01813,
+            0.01987
+          ],
+          "parse": [
+            52.798919,
+            53.066074,
+            54.609303,
+            58.340004,
+            59.149511
+          ],
+          "attributeAccess": [
+            1.432137,
+            1.857165,
+            1.928367,
+            1.964698,
+            2.250653
+          ],
+          "serialize": [
+            14.419065,
+            15.989106,
+            16.267461,
+            16.328192,
+            19.748088
+          ],
+          "parseSerialize": [
+            70.819913,
+            71.007537,
+            82.147689,
+            84.165958,
+            86.539633
+          ]
+        },
+        "preGcHeapDeltaBytes": 18274360,
+        "postGcRetainedHeapDeltaBytes": -685976
+      },
+      {
+        "case": "sparse",
+        "elements": 100,
+        "sourceBytes": 2813,
+        "repetitions": 5,
+        "operationsMs": {
+          "decode": 0.035761,
+          "parse": 0.962438,
+          "attributeAccess": 0.028631,
+          "serialize": 0.381537,
+          "parseSerialize": 1.278054
+        },
+        "operationsSamplesMs": {
+          "decode": [
+            0.034141,
+            0.035171,
+            0.035761,
+            0.03713,
+            0.038451
+          ],
+          "parse": [
+            0.927748,
+            0.944818,
+            0.962438,
+            0.976008,
+            1.381837
+          ],
+          "attributeAccess": [
+            0.02747,
+            0.028071,
+            0.028631,
+            0.029411,
+            0.03153
+          ],
+          "serialize": [
+            0.317996,
+            0.341227,
+            0.381537,
+            0.640892,
+            0.761705
+          ],
+          "parseSerialize": [
+            1.229423,
+            1.250024,
+            1.278054,
+            1.301825,
+            1.475228
+          ]
+        },
+        "preGcHeapDeltaBytes": 0,
+        "postGcRetainedHeapDeltaBytes": -6677536
+      },
+      {
+        "case": "sparse",
+        "elements": 1000,
+        "sourceBytes": 28013,
+        "repetitions": 5,
+        "operationsMs": {
+          "decode": 0.037291,
+          "parse": 5.431993,
+          "attributeAccess": 0.204904,
+          "serialize": 2.806433,
+          "parseSerialize": 9.707705
+        },
+        "operationsSamplesMs": {
+          "decode": [
+            0.035381,
+            0.03592,
+            0.037291,
+            0.03814,
+            0.039391
+          ],
+          "parse": [
+            5.008016,
+            5.174059,
+            5.431993,
+            5.443594,
+            5.852442
+          ],
+          "attributeAccess": [
+            0.199064,
+            0.201244,
+            0.204904,
+            0.219374,
+            0.228984
+          ],
+          "serialize": [
+            2.721952,
+            2.794473,
+            2.806433,
+            2.844654,
+            2.998568
+          ],
+          "parseSerialize": [
+            7.791118,
+            8.098445,
+            9.707705,
+            10.078462,
+            10.264286
+          ]
+        },
+        "preGcHeapDeltaBytes": 2271872,
+        "postGcRetainedHeapDeltaBytes": -49168
+      },
+      {
+        "case": "sparse",
+        "elements": 10000,
+        "sourceBytes": 280013,
+        "repetitions": 5,
+        "operationsMs": {
+          "decode": 0.036841,
+          "parse": 54.323448,
+          "attributeAccess": 2.021299,
+          "serialize": 24.275534,
+          "parseSerialize": 85.645737
+        },
+        "operationsSamplesMs": {
+          "decode": [
+            0.03673,
+            0.036801,
+            0.036841,
+            0.037881,
+            0.039111
+          ],
+          "parse": [
+            51.561665,
+            52.519473,
+            54.323448,
+            55.132523,
+            56.709593
+          ],
+          "attributeAccess": [
+            1.404217,
+            1.439008,
+            2.021299,
+            2.11337,
+            2.259173
+          ],
+          "serialize": [
+            21.164325,
+            22.053501,
+            24.275534,
+            25.176201,
+            26.927045
+          ],
+          "parseSerialize": [
+            81.903686,
+            84.72918,
+            85.645737,
+            87.809729,
+            96.222369
+          ]
+        },
+        "preGcHeapDeltaBytes": 22664616,
+        "postGcRetainedHeapDeltaBytes": -655920
+      },
+      {
+        "case": "heavyText",
+        "elements": 100,
+        "sourceBytes": 6013,
+        "repetitions": 5,
+        "operationsMs": {
+          "decode": 0.087202,
+          "parse": 0.978179,
+          "attributeAccess": 0.029531,
+          "serialize": 1.418857,
+          "parseSerialize": 2.000119
+        },
+        "operationsSamplesMs": {
+          "decode": [
+            0.057142,
+            0.074761,
+            0.087202,
+            0.093482,
+            0.124213
+          ],
+          "parse": [
+            0.956168,
+            0.963738,
+            0.978179,
+            1.03568,
+            1.091081
+          ],
+          "attributeAccess": [
+            0.02837,
+            0.028601,
+            0.029531,
+            0.049471,
+            0.059871
+          ],
+          "serialize": [
+            1.328846,
+            1.386276,
+            1.418857,
+            1.420177,
+            3.12942
+          ],
+          "parseSerialize": [
+            1.849925,
+            1.894536,
+            2.000119,
+            2.041469,
+            2.05307
+          ]
+        },
+        "preGcHeapDeltaBytes": 0,
+        "postGcRetainedHeapDeltaBytes": -6600864
+      },
+      {
+        "case": "heavyText",
+        "elements": 1000,
+        "sourceBytes": 60013,
+        "repetitions": 5,
+        "operationsMs": {
+          "decode": 0.056041,
+          "parse": 6.249089,
+          "attributeAccess": 0.197934,
+          "serialize": 7.115816,
+          "parseSerialize": 16.004876
+        },
+        "operationsSamplesMs": {
+          "decode": [
+            0.053101,
+            0.053221,
+            0.056041,
+            0.057301,
+            0.065322
+          ],
+          "parse": [
+            5.400733,
+            5.974204,
+            6.249089,
+            6.27708,
+            7.415942
+          ],
+          "attributeAccess": [
+            0.140812,
+            0.193334,
+            0.197934,
+            0.221804,
+            0.243714
+          ],
+          "serialize": [
+            6.722168,
+            6.776509,
+            7.115816,
+            7.726728,
+            8.716097
+          ],
+          "parseSerialize": [
+            12.824035,
+            13.799624,
+            16.004876,
+            16.874493,
+            17.439634
+          ]
+        },
+        "preGcHeapDeltaBytes": 6049672,
+        "postGcRetainedHeapDeltaBytes": -44824
+      },
+      {
+        "case": "heavyText",
+        "elements": 10000,
+        "sourceBytes": 600013,
+        "repetitions": 5,
+        "operationsMs": {
+          "decode": 0.057531,
+          "parse": 55.282857,
+          "attributeAccess": 2.11655,
+          "serialize": 69.874995,
+          "parseSerialize": 140.487526
+        },
+        "operationsSamplesMs": {
+          "decode": [
+            0.055221,
+            0.057191,
+            0.057531,
+            0.060502,
+            0.061621
+          ],
+          "parse": [
+            53.36274,
+            54.010082,
+            55.282857,
+            56.901748,
+            60.338414
+          ],
+          "attributeAccess": [
+            1.427327,
+            1.981538,
+            2.11655,
+            2.852315,
+            3.855364
+          ],
+          "serialize": [
+            67.99731,
+            68.218724,
+            69.874995,
+            71.054098,
+            76.521853
+          ],
+          "parseSerialize": [
+            136.782195,
+            138.08328,
+            140.487526,
+            142.652407,
+            146.889979
+          ]
+        },
+        "preGcHeapDeltaBytes": 33467032,
+        "postGcRetainedHeapDeltaBytes": -698640
+      },
+      {
+        "case": "heavyAttributes",
+        "elements": 100,
+        "sourceBytes": 6713,
+        "repetitions": 5,
+        "operationsMs": {
+          "decode": 0.054681,
+          "parse": 1.373136,
+          "attributeAccess": 0.991699,
+          "serialize": 1.56141,
+          "parseSerialize": 2.493888
+        },
+        "operationsSamplesMs": {
+          "decode": [
+            0.047231,
+            0.052361,
+            0.054681,
+            0.055101,
+            0.064741
+          ],
+          "parse": [
+            1.167232,
+            1.198883,
+            1.373136,
+            1.55349,
+            2.09925
+          ],
+          "attributeAccess": [
+            0.884387,
+            0.942818,
+            0.991699,
+            1.083721,
+            2.046289
+          ],
+          "serialize": [
+            1.524139,
+            1.56019,
+            1.56141,
+            1.57613,
+            1.59238
+          ],
+          "parseSerialize": [
+            2.421916,
+            2.489158,
+            2.493888,
+            2.548849,
+            2.707082
+          ]
+        },
+        "preGcHeapDeltaBytes": 0,
+        "postGcRetainedHeapDeltaBytes": -6869720
+      },
+      {
+        "case": "heavyAttributes",
+        "elements": 1000,
+        "sourceBytes": 67013,
+        "repetitions": 5,
+        "operationsMs": {
+          "decode": 0.049691,
+          "parse": 9.559662,
+          "attributeAccess": 7.276829,
+          "serialize": 8.523113,
+          "parseSerialize": 14.827903
+        },
+        "operationsSamplesMs": {
+          "decode": [
+            0.045991,
+            0.049681,
+            0.049691,
+            0.056231,
+            0.079921
+          ],
+          "parse": [
+            7.890131,
+            8.822439,
+            9.559662,
+            10.073893,
+            13.565919
+          ],
+          "attributeAccess": [
+            6.621396,
+            7.041005,
+            7.276829,
+            7.34592,
+            8.920761
+          ],
+          "serialize": [
+            8.184516,
+            8.282339,
+            8.523113,
+            9.111774,
+            11.606241
+          ],
+          "parseSerialize": [
+            14.427446,
+            14.562798,
+            14.827903,
+            14.882845,
+            14.891904
+          ]
+        },
+        "preGcHeapDeltaBytes": 6642248,
+        "postGcRetainedHeapDeltaBytes": -71560
+      },
+      {
+        "case": "heavyAttributes",
+        "elements": 10000,
+        "sourceBytes": 670013,
+        "repetitions": 5,
+        "operationsMs": {
+          "decode": 0.050191,
+          "parse": 77.490461,
+          "attributeAccess": 56.814517,
+          "serialize": 88.257847,
+          "parseSerialize": 195.733482
+        },
+        "operationsSamplesMs": {
+          "decode": [
+            0.048681,
+            0.050021,
+            0.050191,
+            0.053981,
+            0.058861
+          ],
+          "parse": [
+            74.018255,
+            77.439721,
+            77.490461,
+            78.915918,
+            80.303425
+          ],
+          "attributeAccess": [
+            50.163228,
+            51.883212,
+            56.814517,
+            58.893106,
+            87.108755
+          ],
+          "serialize": [
+            80.330136,
+            82.209802,
+            88.257847,
+            89.022222,
+            94.936585
+          ],
+          "parseSerialize": [
+            188.198327,
+            194.59444,
+            195.733482,
+            204.352917,
+            213.690005
+          ]
+        },
+        "preGcHeapDeltaBytes": 18935256,
+        "postGcRetainedHeapDeltaBytes": -1064632
+      },
+      {
+        "case": "mixed",
+        "elements": 100,
+        "sourceBytes": 5413,
+        "repetitions": 5,
+        "operationsMs": {
+          "decode": 0.050121,
+          "parse": 1.295774,
+          "attributeAccess": 0.054331,
+          "serialize": 1.165282,
+          "parseSerialize": 2.320035
+        },
+        "operationsSamplesMs": {
+          "decode": [
+            0.047001,
+            0.048601,
+            0.050121,
+            0.050431,
+            0.051601
+          ],
+          "parse": [
+            1.231433,
+            1.290745,
+            1.295774,
+            1.299495,
+            1.303775
+          ],
+          "attributeAccess": [
+            0.051421,
+            0.051951,
+            0.054331,
+            0.055552,
+            0.057151
+          ],
+          "serialize": [
+            0.861946,
+            1.118962,
+            1.165282,
+            1.778144,
+            5.125148
+          ],
+          "parseSerialize": [
+            2.177681,
+            2.299494,
+            2.320035,
+            2.447447,
+            2.880685
+          ]
+        },
+        "preGcHeapDeltaBytes": 0,
+        "postGcRetainedHeapDeltaBytes": -10672264
+      },
+      {
+        "case": "mixed",
+        "elements": 1000,
+        "sourceBytes": 54013,
+        "repetitions": 5,
+        "operationsMs": {
+          "decode": 0.049881,
+          "parse": 7.412232,
+          "attributeAccess": 0.433489,
+          "serialize": 8.748848,
+          "parseSerialize": 14.497767
+        },
+        "operationsSamplesMs": {
+          "decode": [
+            0.032081,
+            0.048141,
+            0.049881,
+            0.050151,
+            0.064601
+          ],
+          "parse": [
+            6.919233,
+            6.985354,
+            7.412232,
+            7.86981,
+            8.043294
+          ],
+          "attributeAccess": [
+            0.366257,
+            0.423708,
+            0.433489,
+            0.434998,
+            0.441779
+          ],
+          "serialize": [
+            6.008295,
+            6.449764,
+            8.748848,
+            9.43037,
+            10.44512
+          ],
+          "parseSerialize": [
+            13.958506,
+            14.395545,
+            14.497767,
+            15.442635,
+            17.991204
+          ]
+        },
+        "preGcHeapDeltaBytes": 5281648,
+        "postGcRetainedHeapDeltaBytes": -20976
+      },
+      {
+        "case": "mixed",
+        "elements": 10000,
+        "sourceBytes": 540013,
+        "repetitions": 5,
+        "operationsMs": {
+          "decode": 0.049771,
+          "parse": 60.843243,
+          "attributeAccess": 2.301393,
+          "serialize": 53.437522,
+          "parseSerialize": 123.776606
+        },
+        "operationsSamplesMs": {
+          "decode": [
+            0.048741,
+            0.049591,
+            0.049771,
+            0.051181,
+            0.073511
+          ],
+          "parse": [
+            56.420769,
+            58.521929,
+            60.843243,
+            60.859124,
+            61.118659
+          ],
+          "attributeAccess": [
+            1.995218,
+            2.0908,
+            2.301393,
+            2.330574,
+            2.796213
+          ],
+          "serialize": [
+            52.84031,
+            53.427282,
+            53.437522,
+            55.575282,
+            57.54644
+          ],
+          "parseSerialize": [
+            119.529915,
+            123.200445,
+            123.776606,
+            129.052007,
+            139.527938
+          ]
+        },
+        "preGcHeapDeltaBytes": 24340736,
+        "postGcRetainedHeapDeltaBytes": -665472
+      },
+      {
+        "case": "unknownMalformed",
+        "elements": 100,
+        "sourceBytes": 6613,
+        "repetitions": 5,
+        "operationsMs": {
+          "decode": 0.068061,
+          "parse": 0.937208,
+          "attributeAccess": 0.03086,
+          "serialize": 0.859637,
+          "parseSerialize": 1.791094
+        },
+        "operationsSamplesMs": {
+          "decode": [
+            0.044101,
+            0.044631,
+            0.068061,
+            0.076172,
+            0.085321
+          ],
+          "parse": [
+            0.714494,
+            0.760154,
+            0.937208,
+            0.938898,
+            0.975739
+          ],
+          "attributeAccess": [
+            0.024791,
+            0.025991,
+            0.03086,
+            0.031451,
+            0.031741
+          ],
+          "serialize": [
+            0.682893,
+            0.827626,
+            0.859637,
+            0.861086,
+            0.949218
+          ],
+          "parseSerialize": [
+            1.753094,
+            1.761594,
+            1.791094,
+            1.801524,
+            1.846315
+          ]
+        },
+        "preGcHeapDeltaBytes": 0,
+        "postGcRetainedHeapDeltaBytes": -6862152
+      },
+      {
+        "case": "unknownMalformed",
+        "elements": 1000,
+        "sourceBytes": 66013,
+        "repetitions": 5,
+        "operationsMs": {
+          "decode": 0.045341,
+          "parse": 5.23106,
+          "attributeAccess": 0.218804,
+          "serialize": 6.432843,
+          "parseSerialize": 13.260884
+        },
+        "operationsSamplesMs": {
+          "decode": [
+            0.041681,
+            0.043271,
+            0.045341,
+            0.047761,
+            0.051521
+          ],
+          "parse": [
+            5.217489,
+            5.22443,
+            5.23106,
+            6.186768,
+            7.245929
+          ],
+          "attributeAccess": [
+            0.157353,
+            0.195404,
+            0.218804,
+            0.222414,
+            0.254645
+          ],
+          "serialize": [
+            5.947264,
+            6.387502,
+            6.432843,
+            6.454013,
+            6.785169
+          ],
+          "parseSerialize": [
+            12.141022,
+            12.944598,
+            13.260884,
+            13.295485,
+            14.291463
+          ]
+        },
+        "preGcHeapDeltaBytes": 5779672,
+        "postGcRetainedHeapDeltaBytes": -70696
+      },
+      {
+        "case": "unknownMalformed",
+        "elements": 10000,
+        "sourceBytes": 660013,
+        "repetitions": 5,
+        "operationsMs": {
+          "decode": 0.047201,
+          "parse": 57.742944,
+          "attributeAccess": 2.194772,
+          "serialize": 64.804269,
+          "parseSerialize": 131.479974
+        },
+        "operationsSamplesMs": {
+          "decode": [
+            0.044421,
+            0.045151,
+            0.047201,
+            0.047211,
+            0.048051
+          ],
+          "parse": [
+            52.520794,
+            57.091451,
+            57.742944,
+            60.246582,
+            60.739571
+          ],
+          "attributeAccess": [
+            1.663412,
+            2.128511,
+            2.194772,
+            2.265483,
+            3.262482
+          ],
+          "serialize": [
+            61.483035,
+            63.123177,
+            64.804269,
+            66.94371,
+            68.750154
+          ],
+          "parseSerialize": [
+            129.283402,
+            130.656069,
+            131.479974,
+            134.904761,
+            157.526731
+          ]
+        },
+        "preGcHeapDeltaBytes": 30570424,
+        "postGcRetainedHeapDeltaBytes": -704768
+      },
+      {
+        "case": "rcdataHeavy",
+        "elements": 100,
+        "sourceBytes": 10013,
+        "repetitions": 5,
+        "operationsMs": {
+          "decode": 0.03682,
+          "parse": 2.586219,
+          "attributeAccess": 0.02848,
+          "serialize": 1.182712,
+          "parseSerialize": 3.216442
+        },
+        "operationsSamplesMs": {
+          "decode": [
+            0.035411,
+            0.036011,
+            0.03682,
+            0.03749,
+            0.077951
+          ],
+          "parse": [
+            2.281473,
+            2.293294,
+            2.586219,
+            2.62455,
+            4.164679
+          ],
+          "attributeAccess": [
+            0.02597,
+            0.028401,
+            0.02848,
+            0.028531,
+            0.030471
+          ],
+          "serialize": [
+            1.029819,
+            1.133762,
+            1.182712,
+            1.219503,
+            1.239114
+          ],
+          "parseSerialize": [
+            3.120709,
+            3.192541,
+            3.216442,
+            3.337783,
+            3.568508
+          ]
+        },
+        "preGcHeapDeltaBytes": 0,
+        "postGcRetainedHeapDeltaBytes": -6951880
+      },
+      {
+        "case": "rcdataHeavy",
+        "elements": 1000,
+        "sourceBytes": 100013,
+        "repetitions": 5,
+        "operationsMs": {
+          "decode": 0.035401,
+          "parse": 17.805729,
+          "attributeAccess": 0.212904,
+          "serialize": 9.926359,
+          "parseSerialize": 24.878694
+        },
+        "operationsSamplesMs": {
+          "decode": [
+            0.03426,
+            0.034511,
+            0.035401,
+            0.03612,
+            0.03728
+          ],
+          "parse": [
+            15.522776,
+            15.927973,
+            17.805729,
+            20.306416,
+            21.130313
+          ],
+          "attributeAccess": [
+            0.206614,
+            0.211494,
+            0.212904,
+            0.234554,
+            0.240115
+          ],
+          "serialize": [
+            9.542972,
+            9.814737,
+            9.926359,
+            10.033862,
+            10.758935
+          ],
+          "parseSerialize": [
+            23.300284,
+            24.006887,
+            24.878694,
+            25.18954,
+            27.236219
+          ]
+        },
+        "preGcHeapDeltaBytes": 9353920,
+        "postGcRetainedHeapDeltaBytes": -184192
+      },
+      {
+        "case": "rcdataHeavy",
+        "elements": 10000,
+        "sourceBytes": 1000013,
+        "repetitions": 5,
+        "operationsMs": {
+          "decode": 0.039051,
+          "parse": 190.827796,
+          "attributeAccess": 2.0593,
+          "serialize": 103.907899,
+          "parseSerialize": 332.129058
+        },
+        "operationsSamplesMs": {
+          "decode": [
+            0.036691,
+            0.037181,
+            0.039051,
+            0.03925,
+            0.075291
+          ],
+          "parse": [
+            188.486761,
+            188.604413,
+            190.827796,
+            192.503827,
+            196.676847
+          ],
+          "attributeAccess": [
+            1.665662,
+            1.685092,
+            2.0593,
+            2.070929,
+            2.165462
+          ],
+          "serialize": [
+            101.517434,
+            102.277719,
+            103.907899,
+            105.120033,
+            118.218292
+          ],
+          "parseSerialize": [
+            313.083065,
+            314.97561,
+            332.129058,
+            334.663186,
+            346.377498
+          ]
+        },
+        "preGcHeapDeltaBytes": 28414056,
+        "postGcRetainedHeapDeltaBytes": -1933552
+      },
+      {
+        "case": "rawTextHeavy",
+        "elements": 100,
+        "sourceBytes": 9713,
+        "repetitions": 5,
+        "operationsMs": {
+          "decode": 0.036371,
+          "parse": 2.287574,
+          "attributeAccess": 0.03217,
+          "serialize": 0.960178,
+          "parseSerialize": 2.598439
+        },
+        "operationsSamplesMs": {
+          "decode": [
+            0.034681,
+            0.03564,
+            0.036371,
+            0.039671,
+            0.042511
+          ],
+          "parse": [
+            2.217322,
+            2.249083,
+            2.287574,
+            2.287824,
+            2.303844
+          ],
+          "attributeAccess": [
+            0.03051,
+            0.03086,
+            0.03217,
+            0.032551,
+            0.034211
+          ],
+          "serialize": [
+            0.443688,
+            0.950938,
+            0.960178,
+            0.990278,
+            1.04156
+          ],
+          "parseSerialize": [
+            2.536198,
+            2.548058,
+            2.598439,
+            2.604899,
+            3.098419
+          ]
+        },
+        "preGcHeapDeltaBytes": 0,
+        "postGcRetainedHeapDeltaBytes": -19251568
+      },
+      {
+        "case": "rawTextHeavy",
+        "elements": 1000,
+        "sourceBytes": 97013,
+        "repetitions": 5,
+        "operationsMs": {
+          "decode": 0.039421,
+          "parse": 15.145688,
+          "attributeAccess": 0.211734,
+          "serialize": 5.147748,
+          "parseSerialize": 24.073609
+        },
+        "operationsSamplesMs": {
+          "decode": [
+            0.03595,
+            0.038351,
+            0.039421,
+            0.03976,
+            0.041141
+          ],
+          "parse": [
+            14.446085,
+            15.113968,
+            15.145688,
+            15.210919,
+            16.262539
+          ],
+          "attributeAccess": [
+            0.154753,
+            0.209524,
+            0.211734,
+            0.212024,
+            0.242154
+          ],
+          "serialize": [
+            3.66449,
+            5.019946,
+            5.147748,
+            5.304701,
+            5.514915
+          ],
+          "parseSerialize": [
+            19.338939,
+            19.502072,
+            24.073609,
+            26.003106,
+            26.082356
+          ]
+        },
+        "preGcHeapDeltaBytes": 5162328,
+        "postGcRetainedHeapDeltaBytes": -178752
+      },
+      {
+        "case": "rawTextHeavy",
+        "elements": 10000,
+        "sourceBytes": 970013,
+        "repetitions": 5,
+        "operationsMs": {
+          "decode": 0.04033,
+          "parse": 189.840856,
+          "attributeAccess": 2.133121,
+          "serialize": 39.932561,
+          "parseSerialize": 229.036123
+        },
+        "operationsSamplesMs": {
+          "decode": [
+            0.03825,
+            0.040051,
+            0.04033,
+            0.048411,
+            0.081181
+          ],
+          "parse": [
+            180.830905,
+            186.592374,
+            189.840856,
+            190.100691,
+            196.372341
+          ],
+          "attributeAccess": [
+            1.625031,
+            1.960138,
+            2.133121,
+            2.212042,
+            3.806372
+          ],
+          "serialize": [
+            38.222628,
+            39.002243,
+            39.932561,
+            46.572117,
+            49.051805
+          ],
+          "parseSerialize": [
+            212.498078,
+            221.332626,
+            229.036123,
+            231.148393,
+            234.265163
+          ]
+        },
+        "preGcHeapDeltaBytes": 35328624,
+        "postGcRetainedHeapDeltaBytes": -1927768
+      }
+    ]
+  },
+  "candidate": {
+    "runtime": "v26.15.0",
+    "platform": "linux-x64",
+    "gcExposed": true,
+    "staticReferenceDataBytes": 46111,
+    "rows": [
+      {
+        "case": "noReferences",
+        "elements": 100,
+        "sourceBytes": 3813,
+        "repetitions": 5,
+        "operationsMs": {
+          "decode": 0.017921,
+          "parse": 3.68284,
+          "attributeAccess": 0.108452,
+          "serialize": 0.744244,
+          "parseSerialize": 2.158841
+        },
+        "operationsSamplesMs": {
+          "decode": [
+            0.01262,
+            0.013311,
+            0.017921,
+            0.021311,
+            0.033721
+          ],
+          "parse": [
+            2.187952,
+            2.247152,
+            3.68284,
+            3.743481,
+            3.792952
+          ],
+          "attributeAccess": [
+            0.076161,
+            0.087892,
+            0.108452,
+            0.122273,
+            0.125873
+          ],
+          "serialize": [
+            0.424048,
+            0.469209,
+            0.744244,
+            0.830226,
+            1.03089
+          ],
+          "parseSerialize": [
+            1.232724,
+            1.435377,
+            2.158841,
+            2.370616,
+            3.350304
+          ]
+        },
+        "preGcHeapDeltaBytes": 393656,
+        "postGcRetainedHeapDeltaBytes": 201336
+      },
+      {
+        "case": "noReferences",
+        "elements": 1000,
+        "sourceBytes": 38013,
+        "repetitions": 5,
+        "operationsMs": {
+          "decode": 0.01096,
+          "parse": 6.993103,
+          "attributeAccess": 0.215574,
+          "serialize": 4.72853,
+          "parseSerialize": 12.217962
+        },
+        "operationsSamplesMs": {
+          "decode": [
+            0.01053,
+            0.010551,
+            0.01096,
+            0.011191,
+            0.01197
+          ],
+          "parse": [
+            6.069845,
+            6.901741,
+            6.993103,
+            7.278338,
+            8.010742
+          ],
+          "attributeAccess": [
+            0.213584,
+            0.215424,
+            0.215574,
+            0.219414,
+            0.273256
+          ],
+          "serialize": [
+            2.460007,
+            4.358912,
+            4.72853,
+            5.735639,
+            8.707955
+          ],
+          "parseSerialize": [
+            7.708887,
+            10.118472,
+            12.217962,
+            12.6217,
+            15.132807
+          ]
+        },
+        "preGcHeapDeltaBytes": 2023496,
+        "postGcRetainedHeapDeltaBytes": 25744
+      },
+      {
+        "case": "noReferences",
+        "elements": 10000,
+        "sourceBytes": 380013,
+        "repetitions": 5,
+        "operationsMs": {
+          "decode": 0.00878,
+          "parse": 58.843558,
+          "attributeAccess": 2.12166,
+          "serialize": 16.500463,
+          "parseSerialize": 88.895708
+        },
+        "operationsSamplesMs": {
+          "decode": [
+            0.00744,
+            0.00808,
+            0.00878,
+            0.00959,
+            0.0098
+          ],
+          "parse": [
+            56.782088,
+            57.237927,
+            58.843558,
+            66.730988,
+            73.072938
+          ],
+          "attributeAccess": [
+            1.617831,
+            2.031619,
+            2.12166,
+            2.14668,
+            4.116418
+          ],
+          "serialize": [
+            15.82111,
+            15.853421,
+            16.500463,
+            16.88628,
+            25.394862
+          ],
+          "parseSerialize": [
+            74.551806,
+            76.726868,
+            88.895708,
+            89.667714,
+            94.506555
+          ]
+        },
+        "preGcHeapDeltaBytes": 18545848,
+        "postGcRetainedHeapDeltaBytes": -676616
+      },
+      {
+        "case": "sparse",
+        "elements": 100,
+        "sourceBytes": 2813,
+        "repetitions": 5,
+        "operationsMs": {
+          "decode": 0.083001,
+          "parse": 0.989919,
+          "attributeAccess": 0.026081,
+          "serialize": 0.934367,
+          "parseSerialize": 1.340636
+        },
+        "operationsSamplesMs": {
+          "decode": [
+            0.078781,
+            0.079972,
+            0.083001,
+            0.097462,
+            0.108532
+          ],
+          "parse": [
+            0.940987,
+            0.961578,
+            0.989919,
+            0.991579,
+            1.008009
+          ],
+          "attributeAccess": [
+            0.02569,
+            0.02607,
+            0.026081,
+            0.027371,
+            0.058361
+          ],
+          "serialize": [
+            0.604902,
+            0.859096,
+            0.934367,
+            0.943008,
+            2.301924
+          ],
+          "parseSerialize": [
+            1.03872,
+            1.326135,
+            1.340636,
+            1.344716,
+            1.348116
+          ]
+        },
+        "preGcHeapDeltaBytes": 0,
+        "postGcRetainedHeapDeltaBytes": -6676544
+      },
+      {
+        "case": "sparse",
+        "elements": 1000,
+        "sourceBytes": 28013,
+        "repetitions": 5,
+        "operationsMs": {
+          "decode": 0.01742,
+          "parse": 5.945233,
+          "attributeAccess": 0.227054,
+          "serialize": 3.810733,
+          "parseSerialize": 10.190164
+        },
+        "operationsSamplesMs": {
+          "decode": [
+            0.01735,
+            0.017401,
+            0.01742,
+            0.018811,
+            0.0219
+          ],
+          "parse": [
+            5.461633,
+            5.867821,
+            5.945233,
+            6.276439,
+            7.178567
+          ],
+          "attributeAccess": [
+            0.168684,
+            0.215064,
+            0.227054,
+            0.238244,
+            0.250734
+          ],
+          "serialize": [
+            3.710651,
+            3.772852,
+            3.810733,
+            3.862364,
+            4.19705
+          ],
+          "parseSerialize": [
+            8.260697,
+            8.40665,
+            10.190164,
+            11.502439,
+            11.686422
+          ]
+        },
+        "preGcHeapDeltaBytes": 2634072,
+        "postGcRetainedHeapDeltaBytes": -59336
+      },
+      {
+        "case": "sparse",
+        "elements": 10000,
+        "sourceBytes": 280013,
+        "repetitions": 5,
+        "operationsMs": {
+          "decode": 0.01877,
+          "parse": 61.241234,
+          "attributeAccess": 3.058248,
+          "serialize": 25.008915,
+          "parseSerialize": 87.673726
+        },
+        "operationsSamplesMs": {
+          "decode": [
+            0.01426,
+            0.01824,
+            0.01877,
+            0.01973,
+            0.023201
+          ],
+          "parse": [
+            53.6766,
+            58.767436,
+            61.241234,
+            61.406476,
+            65.660308
+          ],
+          "attributeAccess": [
+            1.781354,
+            2.172441,
+            3.058248,
+            3.252002,
+            4.378494
+          ],
+          "serialize": [
+            24.224951,
+            24.457435,
+            25.008915,
+            26.170387,
+            26.85825
+          ],
+          "parseSerialize": [
+            83.788732,
+            84.297341,
+            87.673726,
+            89.420889,
+            89.886838
+          ]
+        },
+        "preGcHeapDeltaBytes": 26334424,
+        "postGcRetainedHeapDeltaBytes": -655920
+      },
+      {
+        "case": "heavyText",
+        "elements": 100,
+        "sourceBytes": 6013,
+        "repetitions": 5,
+        "operationsMs": {
+          "decode": 0.076441,
+          "parse": 0.995839,
+          "attributeAccess": 0.035061,
+          "serialize": 1.023469,
+          "parseSerialize": 1.845005
+        },
+        "operationsSamplesMs": {
+          "decode": [
+            0.047481,
+            0.053661,
+            0.076441,
+            0.076842,
+            0.098532
+          ],
+          "parse": [
+            0.961548,
+            0.973028,
+            0.995839,
+            1.002539,
+            1.03387
+          ],
+          "attributeAccess": [
+            0.02776,
+            0.03085,
+            0.035061,
+            0.03763,
+            0.041451
+          ],
+          "serialize": [
+            0.842516,
+            1.02059,
+            1.023469,
+            1.201163,
+            1.306595
+          ],
+          "parseSerialize": [
+            1.781584,
+            1.840085,
+            1.845005,
+            1.894596,
+            1.903826
+          ]
+        },
+        "preGcHeapDeltaBytes": 0,
+        "postGcRetainedHeapDeltaBytes": -6585368
+      },
+      {
+        "case": "heavyText",
+        "elements": 1000,
+        "sourceBytes": 60013,
+        "repetitions": 5,
+        "operationsMs": {
+          "decode": 0.02664,
+          "parse": 5.212379,
+          "attributeAccess": 0.211554,
+          "serialize": 6.404841,
+          "parseSerialize": 9.739715
+        },
+        "operationsSamplesMs": {
+          "decode": [
+            0.02407,
+            0.024761,
+            0.02664,
+            0.027491,
+            0.03054
+          ],
+          "parse": [
+            5.014495,
+            5.029065,
+            5.212379,
+            5.992204,
+            6.049245
+          ],
+          "attributeAccess": [
+            0.203744,
+            0.208654,
+            0.211554,
+            0.242084,
+            0.262565
+          ],
+          "serialize": [
+            5.130377,
+            5.151318,
+            6.404841,
+            7.177947,
+            13.356754
+          ],
+          "parseSerialize": [
+            8.860978,
+            9.637133,
+            9.739715,
+            10.534089,
+            12.967966
+          ]
+        },
+        "preGcHeapDeltaBytes": 3155536,
+        "postGcRetainedHeapDeltaBytes": -51536
+      },
+      {
+        "case": "heavyText",
+        "elements": 10000,
+        "sourceBytes": 600013,
+        "repetitions": 5,
+        "operationsMs": {
+          "decode": 0.02262,
+          "parse": 62.435476,
+          "attributeAccess": 2.6359,
+          "serialize": 44.404963,
+          "parseSerialize": 103.435545
+        },
+        "operationsSamplesMs": {
+          "decode": [
+            0.021201,
+            0.02128,
+            0.02262,
+            0.02348,
+            0.0249
+          ],
+          "parse": [
+            55.174178,
+            58.699445,
+            62.435476,
+            63.853773,
+            69.685784
+          ],
+          "attributeAccess": [
+            2.074969,
+            2.279573,
+            2.6359,
+            2.900795,
+            2.981907
+          ],
+          "serialize": [
+            40.134113,
+            43.327264,
+            44.404963,
+            46.506723,
+            47.977381
+          ],
+          "parseSerialize": [
+            101.519159,
+            103.424155,
+            103.435545,
+            105.239069,
+            106.722888
+          ]
+        },
+        "preGcHeapDeltaBytes": 31067864,
+        "postGcRetainedHeapDeltaBytes": -698640
+      },
+      {
+        "case": "heavyAttributes",
+        "elements": 100,
+        "sourceBytes": 6713,
+        "repetitions": 5,
+        "operationsMs": {
+          "decode": 0.02357,
+          "parse": 1.461677,
+          "attributeAccess": 0.49456,
+          "serialize": 1.169882,
+          "parseSerialize": 1.943027
+        },
+        "operationsSamplesMs": {
+          "decode": [
+            0.017691,
+            0.02318,
+            0.02357,
+            0.02643,
+            0.051171
+          ],
+          "parse": [
+            1.181942,
+            1.312355,
+            1.461677,
+            2.330005,
+            2.455317
+          ],
+          "attributeAccess": [
+            0.470669,
+            0.490709,
+            0.49456,
+            0.51998,
+            0.55369
+          ],
+          "serialize": [
+            1.086881,
+            1.143332,
+            1.169882,
+            1.178382,
+            1.186093
+          ],
+          "parseSerialize": [
+            1.532079,
+            1.930117,
+            1.943027,
+            1.994988,
+            2.220802
+          ]
+        },
+        "preGcHeapDeltaBytes": 0,
+        "postGcRetainedHeapDeltaBytes": -6866688
+      },
+      {
+        "case": "heavyAttributes",
+        "elements": 1000,
+        "sourceBytes": 67013,
+        "repetitions": 5,
+        "operationsMs": {
+          "decode": 0.02531,
+          "parse": 9.413429,
+          "attributeAccess": 3.833183,
+          "serialize": 6.262229,
+          "parseSerialize": 13.854373
+        },
+        "operationsSamplesMs": {
+          "decode": [
+            0.023411,
+            0.023491,
+            0.02531,
+            0.02715,
+            0.031201
+          ],
+          "parse": [
+            7.770408,
+            8.012543,
+            9.413429,
+            10.410528,
+            12.319454
+          ],
+          "attributeAccess": [
+            3.414815,
+            3.534997,
+            3.833183,
+            3.945165,
+            4.991285
+          ],
+          "serialize": [
+            5.707009,
+            6.104766,
+            6.262229,
+            6.395811,
+            7.292589
+          ],
+          "parseSerialize": [
+            12.591019,
+            13.467726,
+            13.854373,
+            14.181289,
+            17.155165
+          ]
+        },
+        "preGcHeapDeltaBytes": 3854424,
+        "postGcRetainedHeapDeltaBytes": -64792
+      },
+      {
+        "case": "heavyAttributes",
+        "elements": 10000,
+        "sourceBytes": 670013,
+        "repetitions": 5,
+        "operationsMs": {
+          "decode": 0.029961,
+          "parse": 78.44938,
+          "attributeAccess": 30.721864,
+          "serialize": 54.154608,
+          "parseSerialize": 155.09105
+        },
+        "operationsSamplesMs": {
+          "decode": [
+            0.02487,
+            0.027251,
+            0.029961,
+            0.03094,
+            0.032781
+          ],
+          "parse": [
+            74.839661,
+            76.042975,
+            78.44938,
+            80.457638,
+            80.809886
+          ],
+          "attributeAccess": [
+            30.068172,
+            30.320586,
+            30.721864,
+            30.860266,
+            34.317872
+          ],
+          "serialize": [
+            51.58083,
+            53.852303,
+            54.154608,
+            56.448782,
+            59.770015
+          ],
+          "parseSerialize": [
+            150.095463,
+            151.381546,
+            155.09105,
+            156.808913,
+            174.321046
+          ]
+        },
+        "preGcHeapDeltaBytes": 14087720,
+        "postGcRetainedHeapDeltaBytes": -1059016
+      },
+      {
+        "case": "mixed",
+        "elements": 100,
+        "sourceBytes": 5413,
+        "repetitions": 5,
+        "operationsMs": {
+          "decode": 0.058471,
+          "parse": 1.56287,
+          "attributeAccess": 0.061302,
+          "serialize": 0.985519,
+          "parseSerialize": 2.456117
+        },
+        "operationsSamplesMs": {
+          "decode": [
+            0.053321,
+            0.054281,
+            0.058471,
+            0.061401,
+            0.062152
+          ],
+          "parse": [
+            1.337876,
+            1.55544,
+            1.56287,
+            1.622591,
+            2.673501
+          ],
+          "attributeAccess": [
+            0.059132,
+            0.060002,
+            0.061302,
+            0.064011,
+            1.732763
+          ],
+          "serialize": [
+            0.760604,
+            0.943698,
+            0.985519,
+            1.05858,
+            1.488018
+          ],
+          "parseSerialize": [
+            2.284713,
+            2.321374,
+            2.456117,
+            2.573589,
+            2.792653
+          ]
+        },
+        "preGcHeapDeltaBytes": 0,
+        "postGcRetainedHeapDeltaBytes": -10695104
+      },
+      {
+        "case": "mixed",
+        "elements": 1000,
+        "sourceBytes": 54013,
+        "repetitions": 5,
+        "operationsMs": {
+          "decode": 0.03943,
+          "parse": 8.699375,
+          "attributeAccess": 0.451318,
+          "serialize": 9.339018,
+          "parseSerialize": 13.708931
+        },
+        "operationsSamplesMs": {
+          "decode": [
+            0.034401,
+            0.03617,
+            0.03943,
+            0.045221,
+            0.063871
+          ],
+          "parse": [
+            7.920121,
+            8.118474,
+            8.699375,
+            9.281256,
+            10.357247
+          ],
+          "attributeAccess": [
+            0.299296,
+            0.447239,
+            0.451318,
+            0.473909,
+            0.646492
+          ],
+          "serialize": [
+            5.362862,
+            7.213968,
+            9.339018,
+            9.398938,
+            9.428749
+          ],
+          "parseSerialize": [
+            12.863434,
+            13.030878,
+            13.708931,
+            15.078027,
+            15.831391
+          ]
+        },
+        "preGcHeapDeltaBytes": 3174320,
+        "postGcRetainedHeapDeltaBytes": -31752
+      },
+      {
+        "case": "mixed",
+        "elements": 10000,
+        "sourceBytes": 540013,
+        "repetitions": 5,
+        "operationsMs": {
+          "decode": 0.03434,
+          "parse": 65.989715,
+          "attributeAccess": 2.699352,
+          "serialize": 48.334919,
+          "parseSerialize": 112.363737
+        },
+        "operationsSamplesMs": {
+          "decode": [
+            0.03215,
+            0.033091,
+            0.03434,
+            0.037711,
+            0.038061
+          ],
+          "parse": [
+            59.446711,
+            65.037797,
+            65.989715,
+            68.217977,
+            70.675854
+          ],
+          "attributeAccess": [
+            2.283213,
+            2.534598,
+            2.699352,
+            3.065399,
+            4.146809
+          ],
+          "serialize": [
+            47.604785,
+            47.639946,
+            48.334919,
+            48.600034,
+            50.419689
+          ],
+          "parseSerialize": [
+            100.798637,
+            111.143544,
+            112.363737,
+            120.950621,
+            131.707995
+          ]
+        },
+        "preGcHeapDeltaBytes": 30300760,
+        "postGcRetainedHeapDeltaBytes": -659408
+      },
+      {
+        "case": "unknownMalformed",
+        "elements": 100,
+        "sourceBytes": 6613,
+        "repetitions": 5,
+        "operationsMs": {
+          "decode": 0.048551,
+          "parse": 0.998809,
+          "attributeAccess": 0.042281,
+          "serialize": 0.906917,
+          "parseSerialize": 1.878345
+        },
+        "operationsSamplesMs": {
+          "decode": [
+            0.046681,
+            0.047801,
+            0.048551,
+            0.049621,
+            0.051431
+          ],
+          "parse": [
+            0.978609,
+            0.997909,
+            0.998809,
+            1.001059,
+            1.02878
+          ],
+          "attributeAccess": [
+            0.037021,
+            0.039241,
+            0.042281,
+            0.042601,
+            0.243225
+          ],
+          "serialize": [
+            0.870047,
+            0.889377,
+            0.906917,
+            0.911877,
+            0.948518
+          ],
+          "parseSerialize": [
+            1.867275,
+            1.875425,
+            1.878345,
+            1.891736,
+            1.898796
+          ]
+        },
+        "preGcHeapDeltaBytes": 0,
+        "postGcRetainedHeapDeltaBytes": -6862224
+      },
+      {
+        "case": "unknownMalformed",
+        "elements": 1000,
+        "sourceBytes": 66013,
+        "repetitions": 5,
+        "operationsMs": {
+          "decode": 0.044841,
+          "parse": 5.999114,
+          "attributeAccess": 0.233605,
+          "serialize": 6.615396,
+          "parseSerialize": 15.77524
+        },
+        "operationsSamplesMs": {
+          "decode": [
+            0.043691,
+            0.044511,
+            0.044841,
+            0.04711,
+            0.051981
+          ],
+          "parse": [
+            5.663188,
+            5.754669,
+            5.999114,
+            7.270249,
+            7.280578
+          ],
+          "attributeAccess": [
+            0.181963,
+            0.228315,
+            0.233605,
+            0.281126,
+            0.293496
+          ],
+          "serialize": [
+            6.066006,
+            6.408502,
+            6.615396,
+            6.892721,
+            7.910871
+          ],
+          "parseSerialize": [
+            11.824335,
+            15.570916,
+            15.77524,
+            15.77759,
+            24.642629
+          ]
+        },
+        "preGcHeapDeltaBytes": 3270576,
+        "postGcRetainedHeapDeltaBytes": -70696
+      },
+      {
+        "case": "unknownMalformed",
+        "elements": 10000,
+        "sourceBytes": 660013,
+        "repetitions": 5,
+        "operationsMs": {
+          "decode": 0.04131,
+          "parse": 57.899361,
+          "attributeAccess": 2.64397,
+          "serialize": 62.515189,
+          "parseSerialize": 125.636879
+        },
+        "operationsSamplesMs": {
+          "decode": [
+            0.040711,
+            0.041191,
+            0.04131,
+            0.051971,
+            0.063441
+          ],
+          "parse": [
+            56.473444,
+            56.76315,
+            57.899361,
+            60.919579,
+            61.902798
+          ],
+          "attributeAccess": [
+            2.152881,
+            2.537749,
+            2.64397,
+            2.661611,
+            3.204981
+          ],
+          "serialize": [
+            57.461673,
+            61.399558,
+            62.515189,
+            71.800836,
+            72.764994
+          ],
+          "parseSerialize": [
+            117.881932,
+            124.549929,
+            125.636879,
+            127.270551,
+            131.794547
+          ]
+        },
+        "preGcHeapDeltaBytes": 32450488,
+        "postGcRetainedHeapDeltaBytes": -704768
+      },
+      {
+        "case": "rcdataHeavy",
+        "elements": 100,
+        "sourceBytes": 10013,
+        "repetitions": 5,
+        "operationsMs": {
+          "decode": 0.027321,
+          "parse": 2.320344,
+          "attributeAccess": 0.03434,
+          "serialize": 1.229613,
+          "parseSerialize": 3.17484
+        },
+        "operationsSamplesMs": {
+          "decode": [
+            0.024611,
+            0.02656,
+            0.027321,
+            0.02748,
+            0.02836
+          ],
+          "parse": [
+            1.736683,
+            2.181251,
+            2.320344,
+            3.244992,
+            3.69778
+          ],
+          "attributeAccess": [
+            0.02546,
+            0.030541,
+            0.03434,
+            0.034921,
+            0.050951
+          ],
+          "serialize": [
+            0.959688,
+            1.210013,
+            1.229613,
+            1.229663,
+            1.231173
+          ],
+          "parseSerialize": [
+            3.034858,
+            3.10537,
+            3.17484,
+            3.18571,
+            3.220971
+          ]
+        },
+        "preGcHeapDeltaBytes": 0,
+        "postGcRetainedHeapDeltaBytes": -6958440
+      },
+      {
+        "case": "rcdataHeavy",
+        "elements": 1000,
+        "sourceBytes": 100013,
+        "repetitions": 5,
+        "operationsMs": {
+          "decode": 0.023771,
+          "parse": 20.680884,
+          "attributeAccess": 0.250235,
+          "serialize": 10.173004,
+          "parseSerialize": 26.335611
+        },
+        "operationsSamplesMs": {
+          "decode": [
+            0.02258,
+            0.02322,
+            0.023771,
+            0.02423,
+            0.027181
+          ],
+          "parse": [
+            15.379272,
+            15.640517,
+            20.680884,
+            20.772596,
+            21.119181
+          ],
+          "attributeAccess": [
+            0.229535,
+            0.239995,
+            0.250235,
+            0.251595,
+            0.325327
+          ],
+          "serialize": [
+            9.4981,
+            10.082942,
+            10.173004,
+            10.431768,
+            10.971478
+          ],
+          "parseSerialize": [
+            25.613127,
+            26.225279,
+            26.335611,
+            27.738048,
+            28.827608
+          ]
+        },
+        "preGcHeapDeltaBytes": 7253536,
+        "postGcRetainedHeapDeltaBytes": -177568
+      },
+      {
+        "case": "rcdataHeavy",
+        "elements": 10000,
+        "sourceBytes": 1000013,
+        "repetitions": 5,
+        "operationsMs": {
+          "decode": 0.02468,
+          "parse": 197.1846,
+          "attributeAccess": 2.261233,
+          "serialize": 113.796905,
+          "parseSerialize": 404.559054
+        },
+        "operationsSamplesMs": {
+          "decode": [
+            0.02301,
+            0.0242,
+            0.02468,
+            0.026721,
+            0.029671
+          ],
+          "parse": [
+            183.142993,
+            188.25348,
+            197.1846,
+            200.430302,
+            215.996868
+          ],
+          "attributeAccess": [
+            1.780493,
+            1.866896,
+            2.261233,
+            2.364655,
+            3.622879
+          ],
+          "serialize": [
+            111.211705,
+            113.700652,
+            113.796905,
+            115.052378,
+            133.05928
+          ],
+          "parseSerialize": [
+            338.189572,
+            397.867377,
+            404.559054,
+            418.55969,
+            614.968437
+          ]
+        },
+        "preGcHeapDeltaBytes": 40792832,
+        "postGcRetainedHeapDeltaBytes": -1933552
+      },
+      {
+        "case": "rawTextHeavy",
+        "elements": 100,
+        "sourceBytes": 9713,
+        "repetitions": 5,
+        "operationsMs": {
+          "decode": 0.02597,
+          "parse": 2.425286,
+          "attributeAccess": 0.03728,
+          "serialize": 0.541641,
+          "parseSerialize": 2.809853
+        },
+        "operationsSamplesMs": {
+          "decode": [
+            0.022101,
+            0.022301,
+            0.02597,
+            0.026591,
+            0.033531
+          ],
+          "parse": [
+            1.950287,
+            2.410656,
+            2.425286,
+            2.505047,
+            2.543509
+          ],
+          "attributeAccess": [
+            0.03359,
+            0.035501,
+            0.03728,
+            0.037461,
+            0.038751
+          ],
+          "serialize": [
+            0.493189,
+            0.53022,
+            0.541641,
+            0.723644,
+            0.981428
+          ],
+          "parseSerialize": [
+            2.298864,
+            2.664281,
+            2.809853,
+            3.182431,
+            3.385365
+          ]
+        },
+        "preGcHeapDeltaBytes": 0,
+        "postGcRetainedHeapDeltaBytes": -19251872
+      },
+      {
+        "case": "rawTextHeavy",
+        "elements": 1000,
+        "sourceBytes": 97013,
+        "repetitions": 5,
+        "operationsMs": {
+          "decode": 0.023091,
+          "parse": 17.31563,
+          "attributeAccess": 0.289476,
+          "serialize": 4.998935,
+          "parseSerialize": 20.510051
+        },
+        "operationsSamplesMs": {
+          "decode": [
+            0.02206,
+            0.02222,
+            0.023091,
+            0.02312,
+            0.054661
+          ],
+          "parse": [
+            15.042687,
+            15.612358,
+            17.31563,
+            17.404432,
+            19.39856
+          ],
+          "attributeAccess": [
+            0.262605,
+            0.277825,
+            0.289476,
+            0.294296,
+            0.308045
+          ],
+          "serialize": [
+            4.7131,
+            4.805851,
+            4.998935,
+            5.027206,
+            5.700289
+          ],
+          "parseSerialize": [
+            19.058784,
+            20.361458,
+            20.510051,
+            21.044022,
+            21.885938
+          ]
+        },
+        "preGcHeapDeltaBytes": 5162888,
+        "postGcRetainedHeapDeltaBytes": -178176
+      },
+      {
+        "case": "rawTextHeavy",
+        "elements": 10000,
+        "sourceBytes": 970013,
+        "repetitions": 5,
+        "operationsMs": {
+          "decode": 0.02973,
+          "parse": 222.543051,
+          "attributeAccess": 4.277862,
+          "serialize": 43.089163,
+          "parseSerialize": 228.859221
+        },
+        "operationsSamplesMs": {
+          "decode": [
+            0.021091,
+            0.029671,
+            0.02973,
+            0.030461,
+            0.032921
+          ],
+          "parse": [
+            191.928536,
+            194.430883,
+            222.543051,
+            285.623355,
+            296.544993
+          ],
+          "attributeAccess": [
+            3.193661,
+            3.581758,
+            4.277862,
+            5.295331,
+            5.587817
+          ],
+          "serialize": [
+            40.192458,
+            41.441682,
+            43.089163,
+            45.598531,
+            48.761041
+          ],
+          "parseSerialize": [
+            214.249212,
+            226.140509,
+            228.859221,
+            250.400662,
+            257.947006
+          ]
+        },
+        "preGcHeapDeltaBytes": 35852864,
+        "postGcRetainedHeapDeltaBytes": -1927768
+      }
+    ]
+  },
+  "renderWorkloads": [
+    {
+      "workload": "plain_mixed_200",
+      "hashes": {
+        "original_dev": "b0ec283d43107b6fe9d515855d3fc626a2749e0c1cb730d6c8e68768f691cb29",
+        "DOM03_2": "b0ec283d43107b6fe9d515855d3fc626a2749e0c1cb730d6c8e68768f691cb29"
+      },
+      "outputHashEqual": true
+    },
+    {
+      "workload": "recursive_includes",
+      "hashes": {
+        "original_dev": "f8556e8801351b34df4c2cbc97f112622c4936fd83d3c11354ca6e0150ed189f",
+        "DOM03_2": "f8556e8801351b34df4c2cbc97f112622c4936fd83d3c11354ca6e0150ed189f"
+      },
+      "outputHashEqual": true
+    },
+    {
+      "workload": "database_array",
+      "hashes": {
+        "original_dev": "36fc072e992a037427e7b279174058745b5a85ef07c5e8c8f9be2fd6a645d4ec",
+        "DOM03_2": "36fc072e992a037427e7b279174058745b5a85ef07c5e8c8f9be2fd6a645d4ec"
+      },
+      "outputHashEqual": true
+    },
+    {
+      "workload": "state_translation_replace",
+      "hashes": {
+        "original_dev": "af91e1c85b4e627fc405d6d4b5bd15d196f3e1d024d141019e382f33eb7e1e4d",
+        "DOM03_2": "af91e1c85b4e627fc405d6d4b5bd15d196f3e1d024d141019e382f33eb7e1e4d"
+      },
+      "outputHashEqual": true
+    },
+    {
+      "workload": "stylesheet_head",
+      "hashes": {
+        "original_dev": "5da554a290ff691d0ddde63c0a39d500ebe49819c0f6926614de4ca0334bd65e",
+        "DOM03_2": "5da554a290ff691d0ddde63c0a39d500ebe49819c0f6926614de4ca0334bd65e"
+      },
+      "outputHashEqual": true
+    }
+  ],
+  "repeatedSerialize10k": {
+    "baselineSamplesMs": [
+      14.1,
+      14.4,
+      16.4,
+      18.7,
+      19.7,
+      22.6,
+      23.5,
+      24.1,
+      25.3
+    ],
+    "candidateSamplesMs": [
+      13.7,
+      14.5,
+      14.5,
+      15,
+      19.1,
+      19.6,
+      19.8,
+      20.6,
+      21.9
+    ],
+    "baselineMedianMs": 19.7,
+    "candidateMedianMs": 19.1
+  },
+  "repeatedAttributeAccess": {
+    "elements": 10000,
+    "warmups": 7,
+    "trials": 9,
+    "baselineSamplesMs": [
+      47.86,
+      48.13,
+      49.15,
+      49.83,
+      50.29,
+      51.13,
+      51.33,
+      51.36,
+      55.44
+    ],
+    "candidateSamplesMs": [
+      49.7,
+      50.28,
+      51.04,
+      52.15,
+      53.49,
+      53.77,
+      57.77,
+      67.26,
+      69.21
+    ],
+    "baselineMedianMs": 50.29,
+    "candidateMedianMs": 53.49
+  },
+  "fullUtilsComparison": {
+    "baseline": {
+      "passed": 541,
+      "failed": 247,
+      "todo": 1
+    },
+    "candidate": {
+      "passed": 550,
+      "failed": 247,
+      "todo": 1
+    },
+    "failureNameSetsEqual": true,
+    "candidateOnlyFailures": 0
+  },
+  "focusedDomSuites": {
+    "tests": 147,
+    "passed": 146,
+    "failed": 0,
+    "todo": 1
+  },
+  "renderServerSuite": {
+    "passed": 24,
+    "failed": 0
+  }
+}

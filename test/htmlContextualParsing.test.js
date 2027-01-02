@@ -176,8 +176,8 @@ test("raw-text and RCDATA contexts preserve literal data, decoding, identity, an
   assert.equal(style.innerHTML, "a<b{content:'&amp;'}");
   assert.equal(title.textContent, "A&<b>B</b>");
   assert.equal(textarea.textContent, "A&<b>B</b>");
-  assert.equal(title.innerHTML, "A&amp;<b>B</b>");
-  assert.equal(textarea.innerHTML, "A&amp;<b>B</b>");
+  assert.equal(title.innerHTML, "A&amp;&lt;b&gt;B&lt;/b&gt;");
+  assert.equal(textarea.innerHTML, "A&amp;&lt;b&gt;B&lt;/b&gt;");
 });
 
 test("templates retain separate inert content and contextual table and foreign parsing", () => {

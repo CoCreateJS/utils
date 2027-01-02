@@ -56,13 +56,13 @@ test("serializes doctypes, public/system identifiers, empty documents, and empty
   assert.equal(serializeHTML(parseHTML("")), "");
 });
 
-test("quotes and escapes attributes while preserving source entity spellings", () => {
+test("serializes native attributes with logical values and preserves legacy source spellings", () => {
   const document = parseHTML(`<div quoted='a "double" quote' entity="&amp; &lt;" angle='a < b' disabled empty="" data.expression="a > b" render-query=".card > [data-x]"></div>`);
   const element = document.documentElement;
-  assert.equal(serializeHTML(element), `<div quoted='a "double" quote' entity="&amp; &lt;" angle="a < b" disabled="" empty="" data.expression="a > b" render-query=".card > [data-x]"></div>`);
+  assert.equal(serializeHTML(element), `<div quoted="a &quot;double&quot; quote" entity="&amp; &lt;" angle="a &lt; b" disabled="" empty="" data.expression="a &gt; b" render-query=".card &gt; [data-x]"></div>`);
   element.setAttribute("data-new", `literal & < "quote"`);
   element.setAttribute("entity", "logical &amp;");
-  assert.equal(serializeHTML(element), `<div quoted='a "double" quote' entity="logical &amp;amp;" angle="a < b" disabled="" empty="" data.expression="a > b" render-query=".card > [data-x]" data-new='literal &amp; < "quote"'></div>`);
+  assert.equal(serializeHTML(element), `<div quoted="a &quot;double&quot; quote" entity="logical &amp;amp;" angle="a &lt; b" disabled="" empty="" data.expression="a &gt; b" render-query=".card &gt; [data-x]" data-new="literal &amp; &lt; &quot;quote&quot;"></div>`);
 });
 
 test("serializes text data with source-aware entity handling and normal text escaping", () => {
@@ -71,8 +71,8 @@ test("serializes text data with source-aware entity handling and normal text esc
   const text = paragraph.firstChild;
   assert.equal(serializeHTML(text), "source &amp; entity");
   text.data = `<strong>literal</strong> &amp; λ`;
-  assert.equal(serializeHTML(text), "&lt;strong>literal&lt;/strong> &amp;amp; λ");
-  assert.equal(serializeHTML(paragraph), "<p>&lt;strong>literal&lt;/strong> &amp;amp; λ</p>");
+  assert.equal(serializeHTML(text), "&lt;strong&gt;literal&lt;/strong&gt; &amp;amp; λ");
+  assert.equal(serializeHTML(paragraph), "<p>&lt;strong&gt;literal&lt;/strong&gt; &amp;amp; λ</p>");
   assert.equal(text.nodeType, NODE_TYPES.TEXT);
 });
 
@@ -84,12 +84,12 @@ test("serializes updated comment data from the same comment node", () => {
   assert.equal(document.firstChild, comment);
 });
 
-test("preserves raw-text and parsed RCDATA while escaping updated RCDATA", () => {
+test("preserves raw-text and serializes logical RCDATA with native escaping", () => {
   const document = parseHTML('<script>if (a < b) x("&amp;");</script><style>.x::before{content:"<ok>"}</style><title>A <b>title</b> &amp; more</title><textarea><i>literal</i> &amp;</textarea>');
-  assert.equal(serializeHTML(document), '<script>if (a < b) x("&amp;");</script><style>.x::before{content:"<ok>"}</style><title>A <b>title</b> &amp; more</title><textarea><i>literal</i> &amp;</textarea>');
+  assert.equal(serializeHTML(document), '<script>if (a < b) x("&amp;");</script><style>.x::before{content:"<ok>"}</style><title>A &lt;b&gt;title&lt;/b&gt; &amp; more</title><textarea>&lt;i&gt;literal&lt;/i&gt; &amp;</textarea>');
   const textarea = document.childNodes[3];
   textarea.firstChild.data = "<i>new</i> &amp;";
-  assert.equal(serializeHTML(textarea), "<textarea>&lt;i>new&lt;/i> &amp;amp;</textarea>");
+  assert.equal(serializeHTML(textarea), "<textarea>&lt;i&gt;new&lt;/i&gt; &amp;amp;</textarea>");
 });
 
 test("serializes templates, SVG, MathML, void elements, and CoCreate attributes", () => {

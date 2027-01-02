@@ -1,5 +1,5 @@
-import { HTML_VOID_ELEMENTS, NODE_TYPES, getInternalAttributes, getRawCharacterData, getTemplateContent, isSourceEncodedAttribute, isSourceEncodedCharacterData } from "./html-parser.js";
-import { isKnownHtmlReference } from "./entities.js";
+import { HTML_VOID_ELEMENTS, NODE_TYPES, getInternalAttributes, getRawCharacterData, getTemplateContent, isLegacyScannerNode, isSourceEncodedAttribute, isSourceEncodedCharacterData } from "./html-parser.js";
+import { decodeHtmlReferences, getHtmlReferenceEnd } from "./entities.js";
 
 const RAW_TEXT_ELEMENTS = new Set(["script", "style"]);
 const RCDATA_ELEMENTS = new Set(["textarea", "title"]);
@@ -7,41 +7,31 @@ const ATTRIBUTE_NAME = /^[^\t\n\f\r "'<>/=]+$/;
 const ELEMENT_NAME = /^[A-Za-z][A-Za-z0-9:._-]*$/;
 const CLOSE_TAG_MARKER = "\u0000";
 
-function entityReferenceEnd(value, ampersandIndex) {
-  let cursor = ampersandIndex + 1;
-  if (value[cursor] === "#") {
-    cursor++;
-    const hex = value[cursor] === "x" || value[cursor] === "X";
-    if (hex) cursor++;
-    const digitStart = cursor;
-    while (cursor < value.length && (hex ? /[0-9a-fA-F]/ : /[0-9]/).test(value[cursor])) cursor++;
-    if (cursor === digitStart) return -1;
-  } else {
-    if (!/[A-Za-z]/.test(value[cursor] || "")) return -1;
-    cursor++;
-    while (cursor < value.length && /[A-Za-z0-9]/.test(value[cursor])) cursor++;
-  }
-  if (value[cursor] === ";") cursor++;
-  return cursor;
-}
-
-function escapeContext(value, sourceEncoded, allowLessThan, quote = "") {
+function escapeContext(value, preserveSourceReferences, allowLessThan, quote = "", legacyScanner = false) {
   let chunks = null;
   let last = 0;
   for (let index = 0; index < value.length; index++) {
     const character = value[index];
     if (character === "&") {
-      const entityEnd = sourceEncoded ? entityReferenceEnd(value, index) : -1;
-      if (entityEnd !== -1 && isKnownHtmlReference(value.slice(index, entityEnd))) {
+      const entityEnd = preserveSourceReferences ? getHtmlReferenceEnd(value, index) : -1;
+      if (entityEnd !== -1) {
         index = entityEnd - 1;
         continue;
       }
       chunks ??= [];
       chunks.push(value.slice(last, index), "&amp;");
       last = index + 1;
+    } else if (!legacyScanner && character === "\u00a0") {
+      chunks ??= [];
+      chunks.push(value.slice(last, index), "&nbsp;");
+      last = index + 1;
     } else if (character === "<" && !allowLessThan) {
       chunks ??= [];
       chunks.push(value.slice(last, index), "&lt;");
+      last = index + 1;
+    } else if (!legacyScanner && character === ">") {
+      chunks ??= [];
+      chunks.push(value.slice(last, index), "&gt;");
       last = index + 1;
     } else if (quote && character === quote) {
       chunks ??= [];
@@ -95,11 +85,15 @@ export function serializeHTML(node) {
 /** Serialize an iterable of top-level persistent nodes in source order. */
 export function serializeNodes(nodes) {
   const stack = [];
-  appendNodes(stack, Array.from(nodes));
-  return serializeStack(stack);
+  const roots = Array.from(nodes);
+  appendNodes(stack, roots);
+  const firstRoot = roots[0];
+  const ownerDocument = firstRoot?.nodeType === NODE_TYPES.DOCUMENT ? firstRoot : firstRoot?.ownerDocument;
+  const oneDocument = roots.every(node => (node?.nodeType === NODE_TYPES.DOCUMENT ? node : node?.ownerDocument) === ownerDocument);
+  return serializeStack(stack, oneDocument && firstRoot ? isLegacyScannerNode(firstRoot) : null);
 }
 
-function serializeStack(stack) {
+function serializeStack(stack, legacyScannerContext = null) {
   const output = [];
 
   while (stack.length) {
@@ -122,12 +116,15 @@ function serializeStack(stack) {
       if (typeof name !== "string" || !ELEMENT_NAME.test(name)) throw new TypeError(`Invalid element name: ${name}`);
       output.push("<", name);
       const attributes = getInternalAttributes(node, false);
+      const legacyScanner = legacyScannerContext ?? isLegacyScannerNode(node);
       for (const [attributeName, rawValue] of attributes) {
         if (!ATTRIBUTE_NAME.test(attributeName)) throw new TypeError(`Invalid attribute name: ${attributeName}`);
-        const value = String(rawValue ?? "");
-        const quote = preferredAttributeQuote(value);
+        const sourceEncoded = isSourceEncodedAttribute(attributes, attributeName);
+        const value = sourceEncoded && legacyScanner ? String(rawValue ?? "") : sourceEncoded
+          ? decodeHtmlReferences(rawValue, { inAttribute: true }) : String(rawValue ?? "");
+        const quote = legacyScanner ? preferredAttributeQuote(value) : '"';
         output.push(" ", attributeName, "=", quote,
-          escapeContext(value, isSourceEncodedAttribute(attributes, attributeName), true, quote), quote);
+          escapeContext(value, sourceEncoded && legacyScanner, legacyScanner, quote, legacyScanner), quote);
       }
       const htmlVoid = HTML_VOID_ELEMENTS.has(name.toLowerCase());
       output.push(node.isSelfClosing && !htmlVoid ? "/>" : ">");
@@ -139,9 +136,11 @@ function serializeStack(stack) {
     } else if (node.nodeType === NODE_TYPES.TEXT) {
       const parentName = node.parentNode?.localName?.toLowerCase() || "";
       const sourceEncoded = isSourceEncodedCharacterData(node);
-      const value = sourceEncoded ? getRawCharacterData(node) : node.data;
+      const legacyScanner = legacyScannerContext ?? isLegacyScannerNode(node);
+      const value = sourceEncoded && legacyScanner ? getRawCharacterData(node) : node.data;
       if (RAW_TEXT_ELEMENTS.has(parentName)) output.push(value);
-      else output.push(escapeContext(value, sourceEncoded, RCDATA_ELEMENTS.has(parentName) && sourceEncoded));
+      else output.push(escapeContext(value, sourceEncoded && legacyScanner,
+        RCDATA_ELEMENTS.has(parentName) && sourceEncoded && legacyScanner, "", legacyScanner));
     } else if (node.nodeType === NODE_TYPES.COMMENT) {
       output.push("<!--", node.data, "-->");
     } else {
@@ -158,5 +157,5 @@ export function serializeChildren(element) {
   const parent = getTemplateContent(element) ?? element;
   const stack = [];
   appendChildren(stack, parent);
-  return serializeStack(stack);
+  return serializeStack(stack, isLegacyScannerNode(element));
 }
