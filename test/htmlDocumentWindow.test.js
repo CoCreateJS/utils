@@ -96,7 +96,7 @@ test('node relationships cover identity, equality, order, and detached roots', (
   const document = parseHTML('<main><p id="x">a</p><p id="y">b</p></main>');
   const main = document.documentElement;
   const [first, second] = main.children;
-  assert.equal(first.contains(first), false);
+  assert.equal(first.contains(first), true);
   assert.equal(main.contains(first), true);
   assert.equal(first.isSameNode(first), true);
   assert.equal(first.isSameNode(second), false);

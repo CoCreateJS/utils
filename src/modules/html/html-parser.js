@@ -45,6 +45,8 @@ const ATTRIBUTE_COLLECTION_OWNERS = new WeakMap();
 const TEMPLATE_CONTENTS = new WeakMap();
 const TEMPLATE_CONTENT_HOSTS = new WeakMap();
 const TEMPLATE_CONTENT_OWNER_DOCUMENTS = new WeakMap();
+const NODE_COMPARISON_ORDER = new WeakMap();
+let nextNodeComparisonOrder = 1;
 const EMPTY_DOCUMENT_METADATA = Object.freeze({});
 
 /** One persistent object per parsed node, with no secondary public wrapper. */
@@ -230,9 +232,10 @@ export class HTMLNode {
   }
 
   contains(other) {
+    if (arguments.length === 0) throw new TypeError("Failed to execute 'contains' on 'Node': 1 argument required, but only 0 present.");
     if (other == null) return false;
     if (!(other instanceof HTMLNode)) throw new TypeError("contains expects a Node");
-    if (other === this) return false;
+    if (other === this) return true;
     for (let node = other.parentNode; node; node = node.parentNode) if (node === this) return true;
     return false;
   }
@@ -1264,14 +1267,27 @@ function nodesEqual(left, right) {
   return (!ac && !bc) || Boolean(ac && bc && nodesEqual(ac, bc));
 }
 
-function compareNodes(left, right) {
+function comparisonDirection(left, right) {
+  const orderFor = node => {
+    let order = NODE_COMPARISON_ORDER.get(node);
+    if (order === undefined) {
+      order = nextNodeComparisonOrder++;
+      NODE_COMPARISON_ORDER.set(node, order);
+    }
+    return order;
+  };
+  const PRECEDING = 2, FOLLOWING = 4;
+  return orderFor(left) < orderFor(right) ? FOLLOWING : PRECEDING;
+}
+
+function disconnectedPosition(left, right) {
+  const DISCONNECTED = 1, SPECIFIC = 32;
+  return DISCONNECTED | SPECIFIC | comparisonDirection(left, right);
+}
+
+function compareConnectedTreeNodes(left, right) {
   if (left === right) return 0;
-  const DISCONNECTED = 1, PRECEDING = 2, FOLLOWING = 4, CONTAINS = 8, CONTAINED_BY = 16, SPECIFIC = 32;
-  const rootOf = node => { while (node?.parentNode) node = node.parentNode; return node; };
-  const aRoot = rootOf(left), bRoot = rootOf(right);
-  if (aRoot !== bRoot || left.nodeType === NODE_TYPES.ATTRIBUTE || right.nodeType === NODE_TYPES.ATTRIBUTE) {
-    return DISCONNECTED | SPECIFIC;
-  }
+  const PRECEDING = 2, FOLLOWING = 4, CONTAINS = 8, CONTAINED_BY = 16;
   if (left.contains(right)) return CONTAINED_BY | FOLLOWING;
   if (right.contains(left)) return CONTAINS | PRECEDING;
   const path = node => { const list = []; while (node?.parentNode) { list.push(node); node = node.parentNode; } return list.reverse(); };
@@ -1280,6 +1296,51 @@ function compareNodes(left, right) {
   while (a[index] === b[index]) index++;
   const siblings = a[index - 1] ? internalChildNodes(a[index - 1]) : EMPTY_CHILDREN;
   return siblings.indexOf(a[index]) < siblings.indexOf(b[index]) ? FOLLOWING : PRECEDING;
+}
+
+function compareTreeNodes(left, right) {
+  if (left === right) return 0;
+  const rootOf = node => { while (node?.parentNode) node = node.parentNode; return node; };
+  if (rootOf(left) !== rootOf(right)) return disconnectedPosition(left, right);
+  return compareConnectedTreeNodes(left, right);
+}
+
+function compareAttributeNodes(left, right) {
+  const PRECEDING = 2, FOLLOWING = 4, CONTAINS = 8, CONTAINED_BY = 16, SPECIFIC = 32;
+  const leftIsAttribute = left.nodeType === NODE_TYPES.ATTRIBUTE;
+  const rightIsAttribute = right.nodeType === NODE_TYPES.ATTRIBUTE;
+  const leftOwner = leftIsAttribute ? left.ownerElement : left;
+  const rightOwner = rightIsAttribute ? right.ownerElement : right;
+
+  if (leftIsAttribute && rightIsAttribute && leftOwner && leftOwner === rightOwner) {
+    return SPECIFIC | comparisonDirection(left, right);
+  }
+
+  if (!leftOwner || !rightOwner) return disconnectedPosition(left, right);
+  const rootOf = node => { while (node?.parentNode) node = node.parentNode; return node; };
+  if (rootOf(leftOwner) !== rootOf(rightOwner)) return disconnectedPosition(left, right);
+
+  if (leftIsAttribute && !rightIsAttribute) {
+    if (leftOwner === rightOwner) return PRECEDING | CONTAINS;
+    const position = compareConnectedTreeNodes(leftOwner, rightOwner);
+    return position & CONTAINS ? position : position & (PRECEDING | FOLLOWING);
+  }
+  if (rightIsAttribute && !leftIsAttribute) {
+    if (leftOwner === rightOwner) return FOLLOWING | CONTAINED_BY;
+    const position = compareConnectedTreeNodes(leftOwner, rightOwner);
+    return position & CONTAINED_BY ? position : position & (PRECEDING | FOLLOWING);
+  }
+
+  const position = compareConnectedTreeNodes(leftOwner, rightOwner);
+  return position & (PRECEDING | FOLLOWING);
+}
+
+function compareNodes(left, right) {
+  if (left === right) return 0;
+  if (left.nodeType === NODE_TYPES.ATTRIBUTE || right.nodeType === NODE_TYPES.ATTRIBUTE) {
+    return compareAttributeNodes(left, right);
+  }
+  return compareTreeNodes(left, right);
 }
 
 function createElementNode({ nodeName, tagName, localName, namespaceURI, prefix = null, ownerDocument, isHTML = false, attributes = null }) {

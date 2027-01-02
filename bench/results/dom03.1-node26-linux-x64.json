@@ -1,0 +1,2049 @@
+{
+  "schema": "dom03.1-node-relationships-v1",
+  "captured_utc": "2027-01-02",
+  "runtime": {
+    "node": "v26.15.0",
+    "platform": "linux",
+    "arch": "x64",
+    "kernel": "7.0.0-1021-aws",
+    "cpu_count": 2,
+    "total_memory_bytes": 8218927104,
+    "node_flags": [
+      "--expose-gc"
+    ]
+  },
+  "revisions": {
+    "experimental_parent": "7673672054cde358822fdd88472200db62fb2a78",
+    "historical_original_scanner": "3a6d3f004ba3de627fb6091e035d8f6cc85070fb",
+    "origin_dev": "d428497cdb2b3713bbffc7b49b9a9b220da9eb61",
+    "origin_experiment_before_commit": "7673672054cde358822fdd88472200db62fb2a78",
+    "candidate_commit": "recorded_in_final_response"
+  },
+  "chromium": {
+    "binary": "/home/ubuntu/.cache/ms-playwright/chromium-1260/chrome-linux64/chrome",
+    "version": "Google Chrome for Testing 161.0.8219.4",
+    "probe": {
+      "version": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.0.0 Safari/537.36",
+      "pairs": {
+        "self": {
+          "forward": {
+            "raw": 0,
+            "flags": {}
+          },
+          "reverse": {
+            "raw": 0,
+            "flags": {}
+          }
+        },
+        "ancestor": {
+          "forward": {
+            "raw": 20,
+            "flags": {
+              "F": true,
+              "CB": true
+            }
+          },
+          "reverse": {
+            "raw": 10,
+            "flags": {
+              "P": true,
+              "C": true
+            }
+          }
+        },
+        "descendant": {
+          "forward": {
+            "raw": 10,
+            "flags": {
+              "P": true,
+              "C": true
+            }
+          },
+          "reverse": {
+            "raw": 20,
+            "flags": {
+              "F": true,
+              "CB": true
+            }
+          }
+        },
+        "sibling": {
+          "forward": {
+            "raw": 4,
+            "flags": {
+              "F": true
+            }
+          },
+          "reverse": {
+            "raw": 2,
+            "flags": {
+              "P": true
+            }
+          }
+        },
+        "attribute_owner": {
+          "forward": {
+            "raw": 10,
+            "flags": {
+              "P": true,
+              "C": true
+            }
+          },
+          "reverse": {
+            "raw": 20,
+            "flags": {
+              "F": true,
+              "CB": true
+            }
+          }
+        },
+        "owner_attribute": {
+          "forward": {
+            "raw": 20,
+            "flags": {
+              "F": true,
+              "CB": true
+            }
+          },
+          "reverse": {
+            "raw": 10,
+            "flags": {
+              "P": true,
+              "C": true
+            }
+          }
+        },
+        "attribute_child": {
+          "forward": {
+            "raw": 4,
+            "flags": {
+              "F": true
+            }
+          },
+          "reverse": {
+            "raw": 2,
+            "flags": {
+              "P": true
+            }
+          }
+        },
+        "child_attribute": {
+          "forward": {
+            "raw": 2,
+            "flags": {
+              "P": true
+            }
+          },
+          "reverse": {
+            "raw": 4,
+            "flags": {
+              "F": true
+            }
+          }
+        },
+        "same_owner_attrs": {
+          "forward": {
+            "raw": 36,
+            "flags": {
+              "F": true,
+              "I": true
+            }
+          },
+          "reverse": {
+            "raw": 34,
+            "flags": {
+              "P": true,
+              "I": true
+            }
+          }
+        },
+        "attribute_ancestor": {
+          "forward": {
+            "raw": 10,
+            "flags": {
+              "P": true,
+              "C": true
+            }
+          },
+          "reverse": {
+            "raw": 20,
+            "flags": {
+              "F": true,
+              "CB": true
+            }
+          }
+        },
+        "attribute_descendant": {
+          "forward": {
+            "raw": 4,
+            "flags": {
+              "F": true
+            }
+          },
+          "reverse": {
+            "raw": 2,
+            "flags": {
+              "P": true
+            }
+          }
+        },
+        "different_connected_owners": {
+          "forward": {
+            "raw": 4,
+            "flags": {
+              "F": true
+            }
+          },
+          "reverse": {
+            "raw": 2,
+            "flags": {
+              "P": true
+            }
+          }
+        },
+        "template_host_content": {
+          "forward": {
+            "raw": 37,
+            "flags": {
+              "D": true,
+              "F": true,
+              "I": true
+            }
+          },
+          "reverse": {
+            "raw": 35,
+            "flags": {
+              "D": true,
+              "P": true,
+              "I": true
+            }
+          }
+        },
+        "template_fragment_child": {
+          "forward": {
+            "raw": 20,
+            "flags": {
+              "F": true,
+              "CB": true
+            }
+          },
+          "reverse": {
+            "raw": 10,
+            "flags": {
+              "P": true,
+              "C": true
+            }
+          }
+        }
+      },
+      "contains": {
+        "self": true,
+        "null": false,
+        "undefined": false,
+        "omitted": {
+          "name": "TypeError",
+          "message": "Failed to execute 'contains' on 'Node': 1 argument required, but only 0 present."
+        },
+        "attr": false,
+        "templateHost": false,
+        "templateContent": true,
+        "invalid": {
+          "name": "TypeError",
+          "message": "Failed to execute 'contains' on 'Node': parameter 1 is not of type 'Node'."
+        }
+      },
+      "disconnected": {
+        "forward": {
+          "raw": 37,
+          "flags": {
+            "D": true,
+            "F": true,
+            "I": true
+          }
+        },
+        "reverse": {
+          "raw": 35,
+          "flags": {
+            "D": true,
+            "P": true,
+            "I": true
+          }
+        }
+      }
+    }
+  },
+  "benchmark": {
+    "baseline_revision": "7673672054cde358822fdd88472200db62fb2a78",
+    "candidate_parent_revision": "7673672054cde358822fdd88472200db62fb2a78",
+    "warmups": 2,
+    "trials": 10,
+    "order": "alternating revision order",
+    "raw": {
+      "node": "v26.15.0",
+      "platform": "linux",
+      "arch": "x64",
+      "kernel": "7.0.0-1021-aws",
+      "cpu_count": 2,
+      "total_memory_bytes": 8218927104,
+      "flags": [
+        "--expose-gc"
+      ],
+      "revisions": {
+        "/tmp/dom031-baseline": "/tmp/dom031-baseline",
+        "/home/ubuntu/Dev/CoCreateJS/modules/utils": "/home/ubuntu/Dev/CoCreateJS/modules/utils"
+      },
+      "records": [
+        {
+          "name": "eager_parse_100",
+          "input_bytes": 6186,
+          "warmups": 2,
+          "trials": 10,
+          "variants": {
+            "/tmp/dom031-baseline": {
+              "median_ms": 2.0215,
+              "min_ms": 1.3025,
+              "max_ms": 9.6696,
+              "stdev_ms": 3.1042,
+              "samples_ms": [
+                2.6795,
+                3.0426,
+                9.3037,
+                9.6696,
+                1.4619,
+                1.3025,
+                1.4638,
+                1.4635,
+                2.0215,
+                1.4002
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 2.5978,
+              "min_ms": 1.1736,
+              "max_ms": 5.7918,
+              "stdev_ms": 1.5255,
+              "samples_ms": [
+                2.5978,
+                2.9383,
+                4.7495,
+                5.7918,
+                1.5019,
+                1.1736,
+                1.2178,
+                3.7477,
+                2.3329,
+                1.198
+              ]
+            }
+          }
+        },
+        {
+          "name": "eager_parse_1000",
+          "input_bytes": 62577,
+          "warmups": 2,
+          "trials": 10,
+          "variants": {
+            "/tmp/dom031-baseline": {
+              "median_ms": 17.0856,
+              "min_ms": 13.873,
+              "max_ms": 23.1102,
+              "stdev_ms": 2.9761,
+              "samples_ms": [
+                18.1902,
+                15.0558,
+                16.4196,
+                16.4063,
+                22.4287,
+                17.0856,
+                19.0812,
+                23.1102,
+                14.6151,
+                13.873
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 17.2637,
+              "min_ms": 12.5512,
+              "max_ms": 26.6913,
+              "stdev_ms": 3.9029,
+              "samples_ms": [
+                19.825,
+                15.7367,
+                16.5031,
+                17.8206,
+                22.0253,
+                16.1165,
+                17.2637,
+                26.6913,
+                13.9618,
+                12.5512
+              ]
+            }
+          }
+        },
+        {
+          "name": "eager_parse_10000",
+          "input_bytes": 631041,
+          "warmups": 2,
+          "trials": 10,
+          "variants": {
+            "/tmp/dom031-baseline": {
+              "median_ms": 96.1367,
+              "min_ms": 86.6895,
+              "max_ms": 113.8764,
+              "stdev_ms": 8.6146,
+              "samples_ms": [
+                113.8764,
+                90.8272,
+                107.0807,
+                86.6895,
+                86.8751,
+                90.6045,
+                99.1042,
+                96.1367,
+                88.1054,
+                97.6926
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 90.1017,
+              "min_ms": 81.2088,
+              "max_ms": 100.7162,
+              "stdev_ms": 6.5429,
+              "samples_ms": [
+                92.9774,
+                98.2755,
+                100.7162,
+                83.8046,
+                86.4032,
+                81.2088,
+                83.5599,
+                95.0381,
+                83.4888,
+                90.1017
+              ]
+            }
+          }
+        },
+        {
+          "name": "detached_element_creation_100",
+          "iterations": 1,
+          "warmups": 2,
+          "trials": 10,
+          "nodes": 100,
+          "variants": {
+            "/tmp/dom031-baseline": {
+              "median_ms": 0.623,
+              "min_ms": 0.5078,
+              "max_ms": 1.2451,
+              "stdev_ms": 0.2149,
+              "samples_ms": [
+                0.6394,
+                0.623,
+                0.7267,
+                0.8709,
+                0.5541,
+                0.5417,
+                0.5517,
+                1.2451,
+                0.5468,
+                0.5078
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 0.5931,
+              "min_ms": 0.4065,
+              "max_ms": 0.6516,
+              "stdev_ms": 0.0698,
+              "samples_ms": [
+                0.6516,
+                0.6453,
+                0.6279,
+                0.6318,
+                0.4065,
+                0.554,
+                0.5432,
+                0.5931,
+                0.5583,
+                0.5368
+              ]
+            }
+          }
+        },
+        {
+          "name": "detached_append_100",
+          "iterations": 1,
+          "warmups": 2,
+          "trials": 10,
+          "nodes": 100,
+          "variants": {
+            "/tmp/dom031-baseline": {
+              "median_ms": 0.4171,
+              "min_ms": 0.2971,
+              "max_ms": 0.534,
+              "stdev_ms": 0.0698,
+              "samples_ms": [
+                0.5271,
+                0.3757,
+                0.379,
+                0.4581,
+                0.2971,
+                0.3793,
+                0.4047,
+                0.4171,
+                0.4677,
+                0.534
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 0.4088,
+              "min_ms": 0.2983,
+              "max_ms": 0.4811,
+              "stdev_ms": 0.0452,
+              "samples_ms": [
+                0.4162,
+                0.4088,
+                0.4104,
+                0.4811,
+                0.403,
+                0.4163,
+                0.3909,
+                0.3886,
+                0.348,
+                0.2983
+              ]
+            }
+          }
+        },
+        {
+          "name": "cross_parent_move_100",
+          "iterations": 1,
+          "warmups": 2,
+          "trials": 10,
+          "nodes": 100,
+          "variants": {
+            "/tmp/dom031-baseline": {
+              "median_ms": 0.7034,
+              "min_ms": 0.5106,
+              "max_ms": 0.8127,
+              "stdev_ms": 0.0816,
+              "samples_ms": [
+                0.776,
+                0.7034,
+                0.732,
+                0.6592,
+                0.7908,
+                0.6726,
+                0.6747,
+                0.5106,
+                0.8127,
+                0.6933
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 0.6654,
+              "min_ms": 0.5415,
+              "max_ms": 0.79,
+              "stdev_ms": 0.0737,
+              "samples_ms": [
+                0.79,
+                0.7269,
+                0.6639,
+                0.6654,
+                0.7014,
+                0.6634,
+                0.594,
+                0.7008,
+                0.5546,
+                0.5415
+              ]
+            }
+          }
+        },
+        {
+          "name": "detached_element_creation_1000",
+          "iterations": 1,
+          "warmups": 2,
+          "trials": 10,
+          "nodes": 1000,
+          "variants": {
+            "/tmp/dom031-baseline": {
+              "median_ms": 4.0574,
+              "min_ms": 2.703,
+              "max_ms": 5.1572,
+              "stdev_ms": 0.5883,
+              "samples_ms": [
+                2.703,
+                4.0574,
+                4.0535,
+                5.1572,
+                4.0115,
+                4.2376,
+                4.4098,
+                3.9911,
+                3.9536,
+                4.5838
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 4.1065,
+              "min_ms": 3.8867,
+              "max_ms": 4.7324,
+              "stdev_ms": 0.2797,
+              "samples_ms": [
+                3.9941,
+                4.2502,
+                4.7324,
+                4.453,
+                3.9854,
+                4.0629,
+                4.0436,
+                3.8867,
+                4.1065,
+                4.6426
+              ]
+            }
+          }
+        },
+        {
+          "name": "detached_append_1000",
+          "iterations": 1,
+          "warmups": 2,
+          "trials": 10,
+          "nodes": 1000,
+          "variants": {
+            "/tmp/dom031-baseline": {
+              "median_ms": 3.0102,
+              "min_ms": 2.2084,
+              "max_ms": 3.5422,
+              "stdev_ms": 0.3672,
+              "samples_ms": [
+                3.5422,
+                2.8505,
+                3.0102,
+                3.1881,
+                3.1414,
+                3.2479,
+                2.6296,
+                2.6032,
+                2.2084,
+                2.7511
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 2.6995,
+              "min_ms": 2.4737,
+              "max_ms": 3.316,
+              "stdev_ms": 0.2809,
+              "samples_ms": [
+                3.0638,
+                2.5328,
+                3.316,
+                3.0751,
+                3.0046,
+                2.5688,
+                2.6995,
+                2.6575,
+                2.4737,
+                2.5266
+              ]
+            }
+          }
+        },
+        {
+          "name": "cross_parent_move_1000",
+          "iterations": 1,
+          "warmups": 2,
+          "trials": 10,
+          "nodes": 1000,
+          "variants": {
+            "/tmp/dom031-baseline": {
+              "median_ms": 5.205,
+              "min_ms": 2.452,
+              "max_ms": 7.3218,
+              "stdev_ms": 1.331,
+              "samples_ms": [
+                3.7944,
+                3.2537,
+                2.452,
+                7.3218,
+                5.0079,
+                5.205,
+                5.5566,
+                5.8657,
+                5.0154,
+                5.567
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 5.2794,
+              "min_ms": 3.5035,
+              "max_ms": 5.7848,
+              "stdev_ms": 0.7962,
+              "samples_ms": [
+                3.5277,
+                3.5035,
+                5.3942,
+                5.2794,
+                5.7848,
+                5.7422,
+                5.2006,
+                5.1968,
+                5.1539,
+                5.6703
+              ]
+            }
+          }
+        },
+        {
+          "name": "detached_element_creation_10000",
+          "iterations": 1,
+          "warmups": 2,
+          "trials": 10,
+          "nodes": 10000,
+          "variants": {
+            "/tmp/dom031-baseline": {
+              "median_ms": 32.2699,
+              "min_ms": 25.1807,
+              "max_ms": 36.9978,
+              "stdev_ms": 3.2203,
+              "samples_ms": [
+                29.6305,
+                36.9978,
+                29.7119,
+                32.8897,
+                25.1807,
+                34.0956,
+                32.2699,
+                29.6505,
+                30.5127,
+                35.1485
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 33.7795,
+              "min_ms": 24.3335,
+              "max_ms": 38.2155,
+              "stdev_ms": 3.6064,
+              "samples_ms": [
+                32.9867,
+                34.9594,
+                30.229,
+                33.1429,
+                33.7795,
+                33.7556,
+                35.4883,
+                38.2155,
+                36.1229,
+                24.3335
+              ]
+            }
+          }
+        },
+        {
+          "name": "detached_append_10000",
+          "iterations": 1,
+          "warmups": 2,
+          "trials": 10,
+          "nodes": 10000,
+          "variants": {
+            "/tmp/dom031-baseline": {
+              "median_ms": 20.9414,
+              "min_ms": 4.7823,
+              "max_ms": 22.3914,
+              "stdev_ms": 5.8208,
+              "samples_ms": [
+                20.9414,
+                21.2037,
+                4.7823,
+                16.864,
+                22.3914,
+                15.8779,
+                21.2663,
+                21.9598,
+                8.4352,
+                20.3967
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 20.4321,
+              "min_ms": 6.6681,
+              "max_ms": 24.1174,
+              "stdev_ms": 4.7133,
+              "samples_ms": [
+                19.9729,
+                20.4321,
+                24.1174,
+                14.1996,
+                21.5924,
+                6.6681,
+                19.7559,
+                20.9894,
+                17.9144,
+                21.4978
+              ]
+            }
+          }
+        },
+        {
+          "name": "cross_parent_move_10000",
+          "iterations": 1,
+          "warmups": 2,
+          "trials": 10,
+          "nodes": 10000,
+          "variants": {
+            "/tmp/dom031-baseline": {
+              "median_ms": 103.5398,
+              "min_ms": 84.5323,
+              "max_ms": 115.9091,
+              "stdev_ms": 9.3663,
+              "samples_ms": [
+                89.5533,
+                100.0262,
+                103.5398,
+                109.814,
+                108.5597,
+                107.2029,
+                84.5323,
+                102.1456,
+                92.5033,
+                115.9091
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 100.0358,
+              "min_ms": 91.5411,
+              "max_ms": 104.3913,
+              "stdev_ms": 4.193,
+              "samples_ms": [
+                91.5411,
+                97.9697,
+                99.1009,
+                94.9786,
+                102.1827,
+                104.3913,
+                100.8202,
+                100.0358,
+                91.9614,
+                102.4494
+              ]
+            }
+          }
+        },
+        {
+          "name": "contains_self",
+          "iterations": 50000,
+          "warmups": 2,
+          "trials": 10,
+          "variants": {
+            "/tmp/dom031-baseline": {
+              "median_ms": 2.7182,
+              "min_ms": 1.0555,
+              "max_ms": 6.0705,
+              "stdev_ms": 1.5397,
+              "samples_ms": [
+                6.0705,
+                1.258,
+                2.7753,
+                1.6037,
+                2.8892,
+                1.0555,
+                1.1497,
+                2.7182,
+                1.9686,
+                4.5631
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 2.6095,
+              "min_ms": 1.8129,
+              "max_ms": 6.5834,
+              "stdev_ms": 1.4404,
+              "samples_ms": [
+                6.5834,
+                2.0026,
+                3.9609,
+                3.1762,
+                4.3674,
+                1.9523,
+                2.6048,
+                1.8129,
+                1.8367,
+                2.6095
+              ]
+            }
+          }
+        },
+        {
+          "name": "contains_shallow",
+          "iterations": 50000,
+          "warmups": 2,
+          "trials": 10,
+          "variants": {
+            "/tmp/dom031-baseline": {
+              "median_ms": 5.9377,
+              "min_ms": 2.6324,
+              "max_ms": 8.1964,
+              "stdev_ms": 2.0823,
+              "samples_ms": [
+                8.1238,
+                5.9588,
+                4.3948,
+                2.8034,
+                6.866,
+                5.9377,
+                3.4602,
+                2.7503,
+                2.6324,
+                8.1964
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 6.4563,
+              "min_ms": 2.4493,
+              "max_ms": 10.1089,
+              "stdev_ms": 2.6492,
+              "samples_ms": [
+                8.9185,
+                3.4338,
+                10.1089,
+                3.4595,
+                8.0654,
+                3.3994,
+                7.4796,
+                3.4545,
+                2.4493,
+                6.4563
+              ]
+            }
+          }
+        },
+        {
+          "name": "contains_deep",
+          "iterations": 50000,
+          "warmups": 2,
+          "trials": 10,
+          "variants": {
+            "/tmp/dom031-baseline": {
+              "median_ms": 29.147,
+              "min_ms": 26.3434,
+              "max_ms": 31.8424,
+              "stdev_ms": 1.7304,
+              "samples_ms": [
+                31.8424,
+                31.2587,
+                27.5464,
+                28.3288,
+                29.147,
+                28.7992,
+                26.3434,
+                29.8957,
+                29.7937,
+                26.6201
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 27.4199,
+              "min_ms": 25.9455,
+              "max_ms": 30.7825,
+              "stdev_ms": 1.4519,
+              "samples_ms": [
+                26.8377,
+                28.5612,
+                26.4456,
+                25.9455,
+                30.7825,
+                27.4199,
+                29.754,
+                27.2879,
+                27.4588,
+                26.7408
+              ]
+            }
+          }
+        },
+        {
+          "name": "connected_position",
+          "iterations": 50000,
+          "warmups": 2,
+          "trials": 10,
+          "variants": {
+            "/tmp/dom031-baseline": {
+              "median_ms": 45.8685,
+              "min_ms": 14.6912,
+              "max_ms": 52.5004,
+              "stdev_ms": 12.529,
+              "samples_ms": [
+                14.6912,
+                45.8685,
+                29.1687,
+                52.1044,
+                35.4734,
+                52.5004,
+                29.3101,
+                51.893,
+                32.6372,
+                52.0868
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 46.9807,
+              "min_ms": 34.5052,
+              "max_ms": 50.1921,
+              "stdev_ms": 6.4004,
+              "samples_ms": [
+                46.9807,
+                35.9502,
+                50.1921,
+                34.9102,
+                48.4603,
+                36.4013,
+                48.6004,
+                37.3714,
+                48.0695,
+                34.5052
+              ]
+            }
+          }
+        },
+        {
+          "name": "attribute_owner_position",
+          "iterations": 50000,
+          "warmups": 2,
+          "trials": 10,
+          "variants": {
+            "/tmp/dom031-baseline": {
+              "median_ms": 12.6816,
+              "min_ms": 3.1316,
+              "max_ms": 19.0921,
+              "stdev_ms": 5.2211,
+              "samples_ms": [
+                19.0921,
+                15.5735,
+                6.6358,
+                4.0177,
+                3.1316,
+                12.7834,
+                6.3699,
+                14.7398,
+                6.2365,
+                12.6816
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 17.9931,
+              "min_ms": 5.1121,
+              "max_ms": 30.251,
+              "stdev_ms": 8.5136,
+              "samples_ms": [
+                9.0649,
+                22.117,
+                5.1121,
+                5.1454,
+                25.1173,
+                17.9513,
+                30.251,
+                17.9931,
+                27.2396,
+                14.2776
+              ]
+            }
+          }
+        },
+        {
+          "name": "same_owner_attribute_position",
+          "iterations": 50000,
+          "warmups": 2,
+          "trials": 10,
+          "variants": {
+            "/tmp/dom031-baseline": {
+              "median_ms": 7.8551,
+              "min_ms": 4.721,
+              "max_ms": 14.1426,
+              "stdev_ms": 3.371,
+              "samples_ms": [
+                7.8551,
+                11.57,
+                5.9891,
+                7.6083,
+                4.9406,
+                14.1426,
+                4.721,
+                10.64,
+                5.0938,
+                13.1669
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 18.5068,
+              "min_ms": 17.182,
+              "max_ms": 22.06,
+              "stdev_ms": 1.3499,
+              "samples_ms": [
+                22.06,
+                17.9563,
+                18.8932,
+                17.182,
+                19.3249,
+                18.2615,
+                18.5068,
+                18.3454,
+                20.4856,
+                17.988
+              ]
+            }
+          }
+        },
+        {
+          "name": "attribute_child_position",
+          "iterations": 50000,
+          "warmups": 2,
+          "trials": 10,
+          "variants": {
+            "/tmp/dom031-baseline": {
+              "median_ms": 17.467,
+              "min_ms": 6.7958,
+              "max_ms": 23.0618,
+              "stdev_ms": 5.0176,
+              "samples_ms": [
+                16.7643,
+                17.9046,
+                6.7958,
+                17.467,
+                12.242,
+                21.3781,
+                11.2205,
+                23.0618,
+                9.8261,
+                18.9544
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 32.3785,
+              "min_ms": 15.0883,
+              "max_ms": 41.7018,
+              "stdev_ms": 9.0733,
+              "samples_ms": [
+                38.4696,
+                28.131,
+                29.7163,
+                34.4523,
+                17.274,
+                41.7018,
+                15.0883,
+                32.3785,
+                16.1415,
+                34.8122
+              ]
+            }
+          }
+        },
+        {
+          "name": "disconnected_position_same_pair",
+          "iterations": 50000,
+          "warmups": 2,
+          "trials": 10,
+          "variants": {
+            "/tmp/dom031-baseline": {
+              "median_ms": 12.1202,
+              "min_ms": 2.6248,
+              "max_ms": 17.0098,
+              "stdev_ms": 4.9879,
+              "samples_ms": [
+                13.7598,
+                8.1554,
+                6.8871,
+                4.1199,
+                4.0356,
+                17.0098,
+                15.8953,
+                12.1202,
+                13.0324,
+                2.6248
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 13.6067,
+              "min_ms": 4.3739,
+              "max_ms": 31.818,
+              "stdev_ms": 7.5786,
+              "samples_ms": [
+                18.9733,
+                13.6067,
+                18.2205,
+                12.8509,
+                5.3218,
+                16.4494,
+                7.9849,
+                4.3739,
+                31.818,
+                12.2559
+              ]
+            }
+          }
+        },
+        {
+          "name": "disconnected_position_10000_fresh_pairs",
+          "iterations": 1,
+          "warmups": 2,
+          "trials": 10,
+          "pairs": 10000,
+          "variants": {
+            "/tmp/dom031-baseline": {
+              "median_ms": 6.8207,
+              "min_ms": 3.7779,
+              "max_ms": 8.6,
+              "stdev_ms": 1.3894,
+              "samples_ms": [
+                5.2327,
+                7.9393,
+                3.7779,
+                6.8207,
+                6.5978,
+                6.2986,
+                8.1053,
+                8.6,
+                6.2446,
+                7.7542
+              ]
+            },
+            "/home/ubuntu/Dev/CoCreateJS/modules/utils": {
+              "median_ms": 13.9087,
+              "min_ms": 6.7614,
+              "max_ms": 17.5245,
+              "stdev_ms": 3.9769,
+              "samples_ms": [
+                13.9087,
+                11.0011,
+                15.6164,
+                6.7614,
+                14.1474,
+                7.5187,
+                15.5258,
+                6.9309,
+                17.5245,
+                7.4188
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  "memory": {
+    "method": "Five serial independent-process runs per revision with --expose-gc; create and dispose 100 documents of 101 elements, then compare 10000 disconnected node pairs and dispose them.",
+    "baseline": {
+      "node": "v26.15.0",
+      "platform": "linux",
+      "arch": "x64",
+      "kernel": "7.0.0-1021-aws",
+      "flags": [
+        "--expose-gc"
+      ],
+      "worktree": "/tmp/dom031-baseline",
+      "independent_document_disposal": {
+        "document_count_per_run": 100,
+        "elements_per_document": 101,
+        "runs": [
+          {
+            "post_disposal_heap_delta_bytes": -6147872,
+            "post_disposal_rss_delta_bytes": 6815744
+          },
+          {
+            "post_disposal_heap_delta_bytes": 18312,
+            "post_disposal_rss_delta_bytes": 782336
+          },
+          {
+            "post_disposal_heap_delta_bytes": 15000,
+            "post_disposal_rss_delta_bytes": 344064
+          },
+          {
+            "post_disposal_heap_delta_bytes": 17128,
+            "post_disposal_rss_delta_bytes": -253952
+          },
+          {
+            "post_disposal_heap_delta_bytes": 3576,
+            "post_disposal_rss_delta_bytes": -278528
+          }
+        ],
+        "post_disposal_heap_delta_bytes": {
+          "median": 15000,
+          "min": -6147872,
+          "max": 18312,
+          "values": [
+            -6147872,
+            18312,
+            15000,
+            17128,
+            3576
+          ]
+        },
+        "post_disposal_rss_delta_bytes": {
+          "median": 344064,
+          "min": -278528,
+          "max": 6815744,
+          "values": [
+            6815744,
+            782336,
+            344064,
+            -253952,
+            -278528
+          ]
+        }
+      },
+      "disconnected_node_disposal": {
+        "pair_count_per_run": 10000,
+        "node_count_per_run": 20000,
+        "runs": [
+          {
+            "retained_pair_heap_bytes": 7009240,
+            "comparison_heap_delta_bytes": 2700520,
+            "post_disposal_heap_delta_bytes": 6304720,
+            "before_rss_bytes": 55934976,
+            "compared_rss_bytes": 77733888,
+            "post_disposal_rss_delta_bytes": 21929984,
+            "document_owner_only": true
+          },
+          {
+            "retained_pair_heap_bytes": 6989424,
+            "comparison_heap_delta_bytes": 2429528,
+            "post_disposal_heap_delta_bytes": 42624,
+            "before_rss_bytes": 84680704,
+            "compared_rss_bytes": 85254144,
+            "post_disposal_rss_delta_bytes": 409600,
+            "document_owner_only": true
+          },
+          {
+            "retained_pair_heap_bytes": 6987712,
+            "comparison_heap_delta_bytes": 2244088,
+            "post_disposal_heap_delta_bytes": 37040,
+            "before_rss_bytes": 85872640,
+            "compared_rss_bytes": 94392320,
+            "post_disposal_rss_delta_bytes": 8519680,
+            "document_owner_only": true
+          },
+          {
+            "retained_pair_heap_bytes": 6988720,
+            "comparison_heap_delta_bytes": 2249792,
+            "post_disposal_heap_delta_bytes": 34448,
+            "before_rss_bytes": 94736384,
+            "compared_rss_bytes": 95653888,
+            "post_disposal_rss_delta_bytes": 917504,
+            "document_owner_only": true
+          },
+          {
+            "retained_pair_heap_bytes": 6986480,
+            "comparison_heap_delta_bytes": 2254592,
+            "post_disposal_heap_delta_bytes": 41272,
+            "before_rss_bytes": 95399936,
+            "compared_rss_bytes": 95793152,
+            "post_disposal_rss_delta_bytes": 393216,
+            "document_owner_only": true
+          }
+        ],
+        "retained_pair_heap_bytes": {
+          "median": 6988720,
+          "min": 6986480,
+          "max": 7009240,
+          "values": [
+            7009240,
+            6989424,
+            6987712,
+            6988720,
+            6986480
+          ]
+        },
+        "comparison_heap_delta_bytes": {
+          "median": 2254592,
+          "min": 2244088,
+          "max": 2700520,
+          "values": [
+            2700520,
+            2429528,
+            2244088,
+            2249792,
+            2254592
+          ]
+        },
+        "post_disposal_heap_delta_bytes": {
+          "median": 41272,
+          "min": 34448,
+          "max": 6304720,
+          "values": [
+            6304720,
+            42624,
+            37040,
+            34448,
+            41272
+          ]
+        },
+        "post_disposal_rss_delta_bytes": {
+          "median": 917504,
+          "min": 393216,
+          "max": 21929984,
+          "values": [
+            21929984,
+            409600,
+            8519680,
+            917504,
+            393216
+          ]
+        }
+      }
+    },
+    "candidate": {
+      "node": "v26.15.0",
+      "platform": "linux",
+      "arch": "x64",
+      "kernel": "7.0.0-1021-aws",
+      "flags": [
+        "--expose-gc"
+      ],
+      "worktree": "/home/ubuntu/Dev/CoCreateJS/modules/utils",
+      "independent_document_disposal": {
+        "document_count_per_run": 100,
+        "elements_per_document": 101,
+        "runs": [
+          {
+            "post_disposal_heap_delta_bytes": 79824,
+            "post_disposal_rss_delta_bytes": 1830912
+          },
+          {
+            "post_disposal_heap_delta_bytes": 31192,
+            "post_disposal_rss_delta_bytes": 3289088
+          },
+          {
+            "post_disposal_heap_delta_bytes": 12512,
+            "post_disposal_rss_delta_bytes": 90112
+          },
+          {
+            "post_disposal_heap_delta_bytes": 13952,
+            "post_disposal_rss_delta_bytes": 65536
+          },
+          {
+            "post_disposal_heap_delta_bytes": 1016,
+            "post_disposal_rss_delta_bytes": 368640
+          }
+        ],
+        "post_disposal_heap_delta_bytes": {
+          "median": 13952,
+          "min": 1016,
+          "max": 79824,
+          "values": [
+            79824,
+            31192,
+            12512,
+            13952,
+            1016
+          ]
+        },
+        "post_disposal_rss_delta_bytes": {
+          "median": 368640,
+          "min": 65536,
+          "max": 3289088,
+          "values": [
+            1830912,
+            3289088,
+            90112,
+            65536,
+            368640
+          ]
+        }
+      },
+      "disconnected_node_disposal": {
+        "pair_count_per_run": 10000,
+        "node_count_per_run": 20000,
+        "runs": [
+          {
+            "retained_pair_heap_bytes": 7024512,
+            "comparison_heap_delta_bytes": 3922128,
+            "post_disposal_heap_delta_bytes": 622560,
+            "before_rss_bytes": 56049664,
+            "compared_rss_bytes": 78446592,
+            "post_disposal_rss_delta_bytes": 22528000,
+            "document_owner_only": true
+          },
+          {
+            "retained_pair_heap_bytes": 6983792,
+            "comparison_heap_delta_bytes": 2823696,
+            "post_disposal_heap_delta_bytes": 26328,
+            "before_rss_bytes": 80408576,
+            "compared_rss_bytes": 84586496,
+            "post_disposal_rss_delta_bytes": 3936256,
+            "document_owner_only": true
+          },
+          {
+            "retained_pair_heap_bytes": 7003704,
+            "comparison_heap_delta_bytes": 2809896,
+            "post_disposal_heap_delta_bytes": 43848,
+            "before_rss_bytes": 87633920,
+            "compared_rss_bytes": 95928320,
+            "post_disposal_rss_delta_bytes": 8130560,
+            "document_owner_only": true
+          },
+          {
+            "retained_pair_heap_bytes": 6992744,
+            "comparison_heap_delta_bytes": 2815664,
+            "post_disposal_heap_delta_bytes": 41048,
+            "before_rss_bytes": 95854592,
+            "compared_rss_bytes": 96337920,
+            "post_disposal_rss_delta_bytes": 483328,
+            "document_owner_only": true
+          },
+          {
+            "retained_pair_heap_bytes": 6991000,
+            "comparison_heap_delta_bytes": 2809888,
+            "post_disposal_heap_delta_bytes": 43488,
+            "before_rss_bytes": 96403456,
+            "compared_rss_bytes": 96534528,
+            "post_disposal_rss_delta_bytes": -110592,
+            "document_owner_only": true
+          }
+        ],
+        "retained_pair_heap_bytes": {
+          "median": 6992744,
+          "min": 6983792,
+          "max": 7024512,
+          "values": [
+            7024512,
+            6983792,
+            7003704,
+            6992744,
+            6991000
+          ]
+        },
+        "comparison_heap_delta_bytes": {
+          "median": 2815664,
+          "min": 2809888,
+          "max": 3922128,
+          "values": [
+            3922128,
+            2823696,
+            2809896,
+            2815664,
+            2809888
+          ]
+        },
+        "post_disposal_heap_delta_bytes": {
+          "median": 43488,
+          "min": 26328,
+          "max": 622560,
+          "values": [
+            622560,
+            26328,
+            43848,
+            41048,
+            43488
+          ]
+        },
+        "post_disposal_rss_delta_bytes": {
+          "median": 3936256,
+          "min": -110592,
+          "max": 22528000,
+          "values": [
+            22528000,
+            3936256,
+            8130560,
+            483328,
+            -110592
+          ]
+        }
+      }
+    }
+  },
+  "full_utils": {
+    "baseline": {
+      "tests": 638,
+      "suites": 0,
+      "passed": 510,
+      "failed": 127,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 1,
+      "duration_ms": 11823.539658
+    },
+    "candidate": {
+      "tests": 636,
+      "suites": 0,
+      "passed": 512,
+      "failed": 123,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 1,
+      "duration_ms": 10066.133942
+    },
+    "baseline_failure_names": [
+      "File Server reference: XML host replacement",
+      "File client reference: MIME charset text/plain;charset=\"windows-1252\"",
+      "File client reference: MIME charset text/plain;charset=invalid",
+      "File client reference: MIME charset text/plain;charset=windows-1252",
+      "File client reference: MIME charset text/plain;charset=windows-1252",
+      "File client reference: MIME parameters",
+      "File client reference: Office MIME text fallback",
+      "File client reference: PDF",
+      "File client reference: SVG",
+      "File client reference: UTF-16 BE BOM",
+      "File client reference: UTF-16 LE BOM",
+      "File client reference: UTF-8 BOM",
+      "File client reference: audio",
+      "File client reference: blob passthrough",
+      "File client reference: image",
+      "File client reference: legacy Office binary string",
+      "File client reference: plain text",
+      "File client reference: video",
+      "File upload reference: .3g2",
+      "File upload reference: .3gp",
+      "File upload reference: .7z",
+      "File upload reference: .aac",
+      "File upload reference: .abw",
+      "File upload reference: .apk",
+      "File upload reference: .apng",
+      "File upload reference: .arc",
+      "File upload reference: .avi",
+      "File upload reference: .avif",
+      "File upload reference: .azw",
+      "File upload reference: .bin",
+      "File upload reference: .bmp",
+      "File upload reference: .bz",
+      "File upload reference: .bz2",
+      "File upload reference: .csh",
+      "File upload reference: .css",
+      "File upload reference: .csv",
+      "File upload reference: .doc",
+      "File upload reference: .docx",
+      "File upload reference: .eot",
+      "File upload reference: .epub",
+      "File upload reference: .flac",
+      "File upload reference: .gif",
+      "File upload reference: .glb",
+      "File upload reference: .gltf",
+      "File upload reference: .gz",
+      "File upload reference: .heic",
+      "File upload reference: .heif",
+      "File upload reference: .htm",
+      "File upload reference: .html",
+      "File upload reference: .ico",
+      "File upload reference: .ics",
+      "File upload reference: .jar",
+      "File upload reference: .jpeg",
+      "File upload reference: .jpg",
+      "File upload reference: .js",
+      "File upload reference: .json",
+      "File upload reference: .jsonld",
+      "File upload reference: .m4a",
+      "File upload reference: .m4v",
+      "File upload reference: .map",
+      "File upload reference: .markdown",
+      "File upload reference: .md",
+      "File upload reference: .mid",
+      "File upload reference: .midi",
+      "File upload reference: .mjs",
+      "File upload reference: .mov",
+      "File upload reference: .mp3",
+      "File upload reference: .mp4",
+      "File upload reference: .mpeg",
+      "File upload reference: .mpg",
+      "File upload reference: .mpkg",
+      "File upload reference: .odp",
+      "File upload reference: .ods",
+      "File upload reference: .odt",
+      "File upload reference: .oga",
+      "File upload reference: .ogg",
+      "File upload reference: .ogv",
+      "File upload reference: .ogx",
+      "File upload reference: .opus",
+      "File upload reference: .otf",
+      "File upload reference: .pdf",
+      "File upload reference: .png",
+      "File upload reference: .ppt",
+      "File upload reference: .pptx",
+      "File upload reference: .rar",
+      "File upload reference: .rtf",
+      "File upload reference: .sh",
+      "File upload reference: .svg",
+      "File upload reference: .swf",
+      "File upload reference: .tar",
+      "File upload reference: .tif",
+      "File upload reference: .tiff",
+      "File upload reference: .toml",
+      "File upload reference: .ts",
+      "File upload reference: .ttf",
+      "File upload reference: .txt",
+      "File upload reference: .vsd",
+      "File upload reference: .wasm",
+      "File upload reference: .wav",
+      "File upload reference: .weba",
+      "File upload reference: .webm",
+      "File upload reference: .webmanifest",
+      "File upload reference: .webp",
+      "File upload reference: .woff",
+      "File upload reference: .woff2",
+      "File upload reference: .xhtml",
+      "File upload reference: .xls",
+      "File upload reference: .xlsx",
+      "File upload reference: .xml",
+      "File upload reference: .xul",
+      "File upload reference: .yaml",
+      "File upload reference: .yml",
+      "File upload reference: .zip",
+      "File upload reference: .zst",
+      "URL Uploader reference: fetch response, raw Base64, metadata, and server envelope",
+      "allows Render to provide its nested-scope value lookup",
+      "awaited dispatch resolves a UUID-correlated listener result",
+      "escapes final string values without corrupting nested path evaluation",
+      "expression subscriptions match the emitted name from the payload and dispatch asynchronously",
+      "native filesystem writes and HTTP responses preserve the same binary file bytes",
+      "non-awaited listener failures use runtime error handling without escaping",
+      "registry has one record per MIME type and one MIME association per extension",
+      "registry preserves every original MIME mapping in both directions",
+      "replies without a usable request UUID are never selected",
+      "resolves data and AST placeholders without a node",
+      "resolves nested curly values from the innermost expression outward",
+      "shared MIME map exactly matches the File server reference lookup"
+    ],
+    "candidate_failure_names": [
+      "File Server reference: XML host replacement",
+      "File client reference: MIME charset text/plain;charset=\"windows-1252\"",
+      "File client reference: MIME charset text/plain;charset=invalid",
+      "File client reference: MIME charset text/plain;charset=windows-1252",
+      "File client reference: MIME charset text/plain;charset=windows-1252",
+      "File client reference: MIME parameters",
+      "File client reference: Office MIME text fallback",
+      "File client reference: PDF",
+      "File client reference: SVG",
+      "File client reference: UTF-16 BE BOM",
+      "File client reference: UTF-16 LE BOM",
+      "File client reference: UTF-8 BOM",
+      "File client reference: audio",
+      "File client reference: blob passthrough",
+      "File client reference: image",
+      "File client reference: legacy Office binary string",
+      "File client reference: plain text",
+      "File client reference: video",
+      "File upload reference: .3g2",
+      "File upload reference: .3gp",
+      "File upload reference: .7z",
+      "File upload reference: .aac",
+      "File upload reference: .abw",
+      "File upload reference: .apk",
+      "File upload reference: .apng",
+      "File upload reference: .arc",
+      "File upload reference: .avi",
+      "File upload reference: .avif",
+      "File upload reference: .azw",
+      "File upload reference: .bin",
+      "File upload reference: .bmp",
+      "File upload reference: .bz",
+      "File upload reference: .bz2",
+      "File upload reference: .csh",
+      "File upload reference: .css",
+      "File upload reference: .csv",
+      "File upload reference: .doc",
+      "File upload reference: .docx",
+      "File upload reference: .eot",
+      "File upload reference: .epub",
+      "File upload reference: .flac",
+      "File upload reference: .gif",
+      "File upload reference: .glb",
+      "File upload reference: .gltf",
+      "File upload reference: .gz",
+      "File upload reference: .heic",
+      "File upload reference: .heif",
+      "File upload reference: .htm",
+      "File upload reference: .html",
+      "File upload reference: .ico",
+      "File upload reference: .ics",
+      "File upload reference: .jar",
+      "File upload reference: .jpeg",
+      "File upload reference: .jpg",
+      "File upload reference: .js",
+      "File upload reference: .json",
+      "File upload reference: .jsonld",
+      "File upload reference: .m4a",
+      "File upload reference: .m4v",
+      "File upload reference: .map",
+      "File upload reference: .markdown",
+      "File upload reference: .md",
+      "File upload reference: .mid",
+      "File upload reference: .midi",
+      "File upload reference: .mjs",
+      "File upload reference: .mov",
+      "File upload reference: .mp3",
+      "File upload reference: .mp4",
+      "File upload reference: .mpeg",
+      "File upload reference: .mpg",
+      "File upload reference: .mpkg",
+      "File upload reference: .odp",
+      "File upload reference: .ods",
+      "File upload reference: .odt",
+      "File upload reference: .oga",
+      "File upload reference: .ogg",
+      "File upload reference: .ogv",
+      "File upload reference: .ogx",
+      "File upload reference: .opus",
+      "File upload reference: .otf",
+      "File upload reference: .pdf",
+      "File upload reference: .png",
+      "File upload reference: .ppt",
+      "File upload reference: .pptx",
+      "File upload reference: .rar",
+      "File upload reference: .rtf",
+      "File upload reference: .sh",
+      "File upload reference: .svg",
+      "File upload reference: .swf",
+      "File upload reference: .tar",
+      "File upload reference: .tif",
+      "File upload reference: .tiff",
+      "File upload reference: .toml",
+      "File upload reference: .ts",
+      "File upload reference: .ttf",
+      "File upload reference: .txt",
+      "File upload reference: .vsd",
+      "File upload reference: .wasm",
+      "File upload reference: .wav",
+      "File upload reference: .weba",
+      "File upload reference: .webm",
+      "File upload reference: .webmanifest",
+      "File upload reference: .webp",
+      "File upload reference: .woff",
+      "File upload reference: .woff2",
+      "File upload reference: .xhtml",
+      "File upload reference: .xls",
+      "File upload reference: .xlsx",
+      "File upload reference: .xml",
+      "File upload reference: .xul",
+      "File upload reference: .yaml",
+      "File upload reference: .yml",
+      "File upload reference: .zip",
+      "File upload reference: .zst",
+      "URL Uploader reference: fetch response, raw Base64, metadata, and server envelope",
+      "allows Render to provide its nested-scope value lookup",
+      "escapes final string values without corrupting nested path evaluation",
+      "native filesystem writes and HTTP responses preserve the same binary file bytes",
+      "registry has one record per MIME type and one MIME association per extension",
+      "registry preserves every original MIME mapping in both directions",
+      "resolves data and AST placeholders without a node",
+      "resolves nested curly values from the innermost expression outward",
+      "shared MIME map exactly matches the File server reference lookup"
+    ],
+    "candidate_only_failures": [],
+    "baseline_only_failures": [
+      "awaited dispatch resolves a UUID-correlated listener result",
+      "expression subscriptions match the emitted name from the payload and dispatch asynchronously",
+      "non-awaited listener failures use runtime error handling without escaping",
+      "replies without a usable request UUID are never selected"
+    ],
+    "reference_environment": {
+      "file_checkout": "/home/ubuntu/Dev/CoCreateJS/modules/file",
+      "file_revision": "582c26c9af02719e2e21dde0f73974be0bfc71cf",
+      "candidate_reference_paths": {
+        "client": "/tmp/dom01.5-suite-references/client.js",
+        "client_resolves_to": "/home/ubuntu/Dev/CoCreateJS/modules/file/src/client/index.js",
+        "server": "/tmp/dom01.5-suite-references/server.js",
+        "server_resolves_to": "/home/ubuntu/Dev/CoCreateJS/modules/file/src/client/node/index.js",
+        "url": "/tmp/dom01.5-suite-references/url.js",
+        "url_available": false
+      }
+    }
+  },
+  "focused_tests": {
+    "relationship_and_document_window": {
+      "tests": 15,
+      "passed": 15,
+      "failed": 0,
+      "todo": 0,
+      "command": "node --test test/htmlNodeRelationships.test.js test/htmlDocumentWindow.test.js"
+    },
+    "dom_htmlscanner_serializer_mutation": {
+      "tests": 118,
+      "passed": 117,
+      "failed": 0,
+      "todo": 1,
+      "command": "COCREATE_FILE_CANDIDATES=/tmp/dom01.5-suite-references node --test --test-force-exit test/htmlAttributes.test.js test/htmlContent.test.js test/htmlDocumentCreation.test.js test/htmlDocumentWindow.test.js test/htmlFragmentTemplate.test.js test/htmlNodeRelationships.test.js test/htmlParser.test.js test/htmlScanner-regression.test.js test/htmlScanner.test.js test/htmlScannerDom.test.js test/htmlSerializer.test.js test/htmlStructuralMutation.test.js"
+    }
+  },
+  "render": {
+    "server_suites": {
+      "baseline": {
+        "tests": 24,
+        "passed": 24,
+        "failed": 0
+      },
+      "candidate": {
+        "tests": 24,
+        "passed": 24,
+        "failed": 0
+      }
+    },
+    "workloads": [
+      {
+        "workload": "plain_mixed_200",
+        "input_bytes_including_resolved_fragments": 17212,
+        "output_bytes": 17212,
+        "output_shape": {
+          "nodes": 1005,
+          "elements": 604
+        },
+        "trials": 10,
+        "warmups": 3,
+        "output_hash_equal": true,
+        "output_hashes": {
+          "original_dev": "b0ec283d43107b6fe9d515855d3fc626a2749e0c1cb730d6c8e68768f691cb29",
+          "DOM03_1": "b0ec283d43107b6fe9d515855d3fc626a2749e0c1cb730d6c8e68768f691cb29"
+        },
+        "timings": {
+          "original_dev": {
+            "median_ms": 4.137319000000048,
+            "min_ms": 3.4638259999999264,
+            "max_ms": 5.208848999999873,
+            "mean_ms": 4.095297099999987,
+            "stdev_ms": 0.491867577314549
+          },
+          "DOM03_1": {
+            "median_ms": 66.03803300000004,
+            "min_ms": 56.325046999999984,
+            "max_ms": 74.33468199999993,
+            "mean_ms": 66.35384419999998,
+            "stdev_ms": 5.279336758479339
+          }
+        }
+      },
+      {
+        "workload": "recursive_includes",
+        "input_bytes_including_resolved_fragments": 5836,
+        "output_bytes": 5964,
+        "output_shape": {
+          "nodes": 53,
+          "elements": 36
+        },
+        "trials": 10,
+        "warmups": 3,
+        "output_hash_equal": true,
+        "output_hashes": {
+          "original_dev": "f8556e8801351b34df4c2cbc97f112622c4936fd83d3c11354ca6e0150ed189f",
+          "DOM03_1": "f8556e8801351b34df4c2cbc97f112622c4936fd83d3c11354ca6e0150ed189f"
+        },
+        "timings": {
+          "original_dev": {
+            "median_ms": 2.742322999999942,
+            "min_ms": 1.3636670000000777,
+            "max_ms": 3.0037569999999505,
+            "mean_ms": 2.182448899999963,
+            "stdev_ms": 0.6585445773522781
+          },
+          "DOM03_1": {
+            "median_ms": 9.748526999999967,
+            "min_ms": 8.158526000000165,
+            "max_ms": 11.284505999999965,
+            "mean_ms": 9.588845400000015,
+            "stdev_ms": 0.9129616939416012
+          }
+        }
+      },
+      {
+        "workload": "database_array",
+        "input_bytes_including_resolved_fragments": 7357,
+        "output_bytes": 284,
+        "output_shape": {
+          "nodes": 11,
+          "elements": 8
+        },
+        "trials": 10,
+        "warmups": 3,
+        "output_hash_equal": true,
+        "output_hashes": {
+          "original_dev": "36fc072e992a037427e7b279174058745b5a85ef07c5e8c8f9be2fd6a645d4ec",
+          "DOM03_1": "36fc072e992a037427e7b279174058745b5a85ef07c5e8c8f9be2fd6a645d4ec"
+        },
+        "timings": {
+          "original_dev": {
+            "median_ms": 1.4382280000004357,
+            "min_ms": 0.6792430000000422,
+            "max_ms": 1.5818199999998797,
+            "mean_ms": 1.1766764000000194,
+            "stdev_ms": 0.3353981543465193
+          },
+          "DOM03_1": {
+            "median_ms": 2.1636820000003354,
+            "min_ms": 1.959447000000182,
+            "max_ms": 2.4266059999999925,
+            "mean_ms": 2.1618703000001007,
+            "stdev_ms": 0.13045924160440214
+          }
+        }
+      },
+      {
+        "workload": "state_translation_replace",
+        "input_bytes_including_resolved_fragments": 144,
+        "output_bytes": 144,
+        "output_shape": {
+          "nodes": 10,
+          "elements": 6
+        },
+        "trials": 10,
+        "warmups": 3,
+        "output_hash_equal": true,
+        "output_hashes": {
+          "original_dev": "af91e1c85b4e627fc405d6d4b5bd15d196f3e1d024d141019e382f33eb7e1e4d",
+          "DOM03_1": "af91e1c85b4e627fc405d6d4b5bd15d196f3e1d024d141019e382f33eb7e1e4d"
+        },
+        "timings": {
+          "original_dev": {
+            "median_ms": 0.7262839999998505,
+            "min_ms": 0.36184700000012526,
+            "max_ms": 0.8159860000000663,
+            "mean_ms": 0.6326429999999619,
+            "stdev_ms": 0.14240866090231766
+          },
+          "DOM03_1": {
+            "median_ms": 1.4926980000000185,
+            "min_ms": 1.3481560000000172,
+            "max_ms": 1.5725600000000668,
+            "mean_ms": 1.4772621000000528,
+            "stdev_ms": 0.060157627683343096
+          }
+        }
+      },
+      {
+        "workload": "stylesheet_head",
+        "input_bytes_including_resolved_fragments": 3165,
+        "output_bytes": 2429,
+        "output_shape": {
+          "nodes": 129,
+          "elements": 95
+        },
+        "trials": 10,
+        "warmups": 3,
+        "output_hash_equal": true,
+        "output_hashes": {
+          "original_dev": "5da554a290ff691d0ddde63c0a39d500ebe49819c0f6926614de4ca0334bd65e",
+          "DOM03_1": "5da554a290ff691d0ddde63c0a39d500ebe49819c0f6926614de4ca0334bd65e"
+        },
+        "timings": {
+          "original_dev": {
+            "median_ms": 6.108576999999968,
+            "min_ms": 4.392973999999867,
+            "max_ms": 8.635314999999991,
+            "mean_ms": 6.193872499999952,
+            "stdev_ms": 1.5109428686311652
+          },
+          "DOM03_1": {
+            "median_ms": 26.09186899999986,
+            "min_ms": 21.080333999999766,
+            "max_ms": 29.279340000000047,
+            "mean_ms": 25.356297300000005,
+            "stdev_ms": 2.3995379808795145
+          }
+        }
+      }
+    ]
+  },
+  "validation": {
+    "syntax_checks": [
+      "node --check src/modules/html/html-parser.js",
+      "node --check bench/html-node-relationships.js",
+      "node --check bench/html-node-relationships-memory.js"
+    ],
+    "git_diff_check": true
+  }
+}
