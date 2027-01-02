@@ -1,0 +1,64 @@
+<!doctype html>
+<meta charset="utf-8">
+<pre id="result"></pre>
+<script>
+const cases = [
+  ["table-tr", "table", "<tr><td>x</td></tr>"],
+  ["table-multiple-rows-cells", "table", "\n<tr id='a'><td>x</td><td>y</td></tr><!--between--><tr><th>z</th></tr>"],
+  ["table-explicit-sections", "table", '<tbody id="b"><tr><td>x</td></tr></tbody><thead><tr><th>h</th></tr></thead>'],
+  ["table-direct-cells", "table", "<td>x</td><th>y</th>"],
+  ["table-columns", "table", "<col span='2'><col>"],
+  ["thead", "thead", "<tr><td>x</td></tr>"],
+  ["tbody", "tbody", "<tr><td>x</td></tr>"],
+  ["tfoot", "tfoot", "<tr><td>x</td></tr>"],
+  ["tr", "tr", "<td>x</td><td>y</td>"],
+  ["caption", "caption", "<tr><td>x</td></tr>"],
+  ["colgroup", "colgroup", "<col><col>"],
+  ["select", "select", '<option selected>A</option><!--c--><optgroup disabled><option>B</option></optgroup><b>x</b>'],
+  ["option", "option", "A<b>B</b>&amp;"],
+  ["optgroup", "optgroup", "<option>A</option><option>B</option>"],
+  ["script", "script", "if(a < b) &amp;"],
+  ["style", "style", "a<b{c:&amp;}"],
+  ["title", "title", "A&amp;<b>B</b>"],
+  ["textarea", "textarea", "A&amp;<b>B</b>"],
+  ["template-table", "template", "<tr><td>x</td></tr>"],
+  ["template-foreign", "template", '<svg><lineargradient viewbox="0"></lineargradient></svg><math><Mi>x</Mi></math>'],
+  ["svg-foreignObject", "foreignObject", "<div><table><tr><td>x</td></tr></table></div>"]
+];
+
+function tree(node) {
+  return [...node.childNodes].map(child => ({
+    nodeType: child.nodeType,
+    nodeName: child.nodeName,
+    localName: child.localName ?? null,
+    namespaceURI: child.namespaceURI,
+    data: child.nodeType === 3 || child.nodeType === 8 ? child.data : null,
+    attributes: child.nodeType === 1 ? [...child.attributes].map(attribute => [
+      attribute.name, attribute.value, attribute.namespaceURI, attribute.localName, attribute.prefix
+    ]) : null,
+    children: child.nodeType === 1 ? tree(child) : null
+  }));
+}
+
+const result = { userAgent: navigator.userAgent, cases: {} };
+for (const [name, tagName, markup] of cases) {
+  const element = document.createElement(tagName);
+  element.innerHTML = markup;
+  result.cases[name] = {
+    innerHTML: element.innerHTML,
+    tree: tree(tagName === "template" ? element.content : element),
+    templateContentOwnerIsInert: tagName === "template" ? element.content.ownerDocument.defaultView === null : null
+  };
+}
+
+const table = document.createElement("table");
+table.innerHTML = '<tbody><tr id="old"><td>old</td></tr></tbody><tfoot><tr><td>keep</td></tr></tfoot>';
+const body = table.firstElementChild;
+body.outerHTML = "<tr><td>new</td></tr>";
+const fragment = document.createDocumentFragment();
+const detached = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+fragment.append(detached);
+detached.outerHTML = "<b>x</b><i>y</i>";
+result.outerHTML = { table: table.innerHTML, fragment: tree(fragment) };
+document.querySelector("#result").textContent = JSON.stringify(result);
+</script>

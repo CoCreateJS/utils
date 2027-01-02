@@ -79,6 +79,7 @@ const SVG_ATTRIBUTE_ADJUSTMENTS = Object.freeze(Object.assign(Object.create(null
 const MATHML_ATTRIBUTE_ADJUSTMENTS = Object.freeze(Object.assign(Object.create(null), { definitionurl: "definitionURL" }));
 const SVG_HTML_INTEGRATION_POINTS = new Set(["foreignObject", "desc", "title"]);
 const MATHML_TEXT_INTEGRATION_POINTS = new Set(["mi", "mo", "mn", "ms", "mtext"]);
+const TABLE_STRUCTURE_ELEMENTS = new Set(["caption", "col", "colgroup", "table", "tbody", "td", "tfoot", "th", "thead", "tr"]);
 const SOURCE_ENCODED_CHARACTER_DATA = new WeakSet();
 const CHARACTER_DATA_STORAGE = new WeakMap();
 const ATTRIBUTE_STORAGE = new WeakMap();
@@ -87,6 +88,7 @@ const ATTRIBUTE_COLLECTION_OWNERS = new WeakMap();
 const TEMPLATE_CONTENTS = new WeakMap();
 const TEMPLATE_CONTENT_HOSTS = new WeakMap();
 const TEMPLATE_CONTENT_OWNER_DOCUMENTS = new WeakMap();
+const LEGACY_SCANNER_DOCUMENTS = new WeakSet();
 const NODE_COMPARISON_ORDER = new WeakMap();
 let nextNodeComparisonOrder = 1;
 const EMPTY_DOCUMENT_METADATA = Object.freeze({});
@@ -199,9 +201,10 @@ export class HTMLNode {
   setInnerHTML(html) {
     if (this.nodeType !== NODE_TYPES.ELEMENT || this.isSelfClosing) return;
     const target = getTemplateContent(this) ?? this;
+    const contextualFragment = !LEGACY_SCANNER_DOCUMENTS.has(this.ownerDocument);
     const fragment = parseHTML(String(html), {
       active: false, contextTagName: this.localName, contextNamespaceURI: this.namespaceURI,
-      contextEncoding: this.getAttribute("encoding")
+      contextEncoding: this.getAttribute("encoding"), contextualFragment
     });
     replaceChildrenInternal(target, internalChildNodes(fragment));
   }
@@ -209,9 +212,12 @@ export class HTMLNode {
   setOuterHTML(html) {
     if (this.nodeType !== NODE_TYPES.ELEMENT || !this.parentNode) return;
     const parent = this.parentNode;
+    const contextElement = parent.nodeType === NODE_TYPES.ELEMENT ? parent : null;
+    const contextualFragment = !LEGACY_SCANNER_DOCUMENTS.has(this.ownerDocument);
     const fragment = parseHTML(String(html), {
-      active: false, contextTagName: parent.localName, contextNamespaceURI: parent.namespaceURI,
-      contextEncoding: parent.getAttribute("encoding")
+      active: false, contextTagName: contextElement?.localName ?? "body",
+      contextNamespaceURI: contextElement?.namespaceURI ?? HTML_NAMESPACE,
+      contextEncoding: contextElement?.getAttribute("encoding"), contextualFragment
     });
     validateOuterReplacement(this, internalChildNodes(fragment));
     replaceNode(this, internalChildNodes(fragment));
@@ -1197,7 +1203,9 @@ function createDocumentFragment(ownerDocument) {
 
 function initializeTemplateContent(element, ownerDocument) {
   if (element.namespaceURI !== HTML_NAMESPACE || element.localName !== "template" || TEMPLATE_CONTENTS.has(element)) return;
-  const content = createDocumentFragment(getTemplateContentsOwnerDocument(ownerDocument));
+  const contentOwnerDocument = getTemplateContentsOwnerDocument(ownerDocument);
+  if (LEGACY_SCANNER_DOCUMENTS.has(ownerDocument)) LEGACY_SCANNER_DOCUMENTS.add(contentOwnerDocument);
+  const content = createDocumentFragment(contentOwnerDocument);
   TEMPLATE_CONTENTS.set(element, content);
   TEMPLATE_CONTENT_HOSTS.set(content, element);
   Object.defineProperty(element, "content", { get: () => content, enumerable: true });
@@ -1636,11 +1644,14 @@ function parseEndTag(source, start) {
  */
 export function parseHTML(input = "", options = {}) {
   const source = String(input ?? "");
+  const contextualFragment = options.contextualFragment === true;
+  const contextualContextTagName = contextualFragment ? asciiLower(options.contextTagName ?? "") : "";
   const selfClosingElements = new Set(HTML_VOID_ELEMENTS);
   if (options.selfClosingElements) {
     for (const name of options.selfClosingElements) selfClosingElements.add(asciiLower(name));
   }
   const document = new HTMLDocument(source, options.metadata ?? {}, options.active !== false);
+  if (options.legacyScanner) LEGACY_SCANNER_DOCUMENTS.add(document);
   if ((options.contextNamespaceURI === undefined || options.contextNamespaceURI === HTML_NAMESPACE) && options.contextTagName &&
       (RAW_TEXT_ELEMENTS.has(asciiLower(options.contextTagName)) || RCDATA_ELEMENTS.has(asciiLower(options.contextTagName)))) {
     const contextName = asciiLower(options.contextTagName);
@@ -1653,7 +1664,7 @@ export function parseHTML(input = "", options = {}) {
   let lowerSource = null;
 
   while (cursor < source.length) {
-    const parent = stack.at(-1);
+    let parent = stack.at(-1);
     const rawTag = parent.nodeType === NODE_TYPES.ELEMENT && parent.namespaceURI === HTML_NAMESPACE &&
       (RAW_TEXT_ELEMENTS.has(parent.localName) || RCDATA_ELEMENTS.has(parent.localName)) ? parent.localName : null;
 
@@ -1733,6 +1744,38 @@ export function parseHTML(input = "", options = {}) {
     const contextTagName = parent.nodeType === NODE_TYPES.DOCUMENT ? options.contextTagName ?? "" : "";
     const opening = parseOpenTag(source, cursor, parent, parentNamespace, contextTagName, options.contextEncoding);
     if (opening) {
+      if (contextualFragment && parent.nodeType === NODE_TYPES.DOCUMENT &&
+          contextualContextTagName === "caption" &&
+          TABLE_STRUCTURE_ELEMENTS.has(opening.tokenName)) {
+        cursor = opening.end;
+        continue;
+      }
+      if (contextualFragment && opening.namespaceURI === HTML_NAMESPACE) {
+        const tableContext = parent.nodeType === NODE_TYPES.ELEMENT && parent.namespaceURI === HTML_NAMESPACE && parent.localName === "table"
+          ? parent
+          : parent.nodeType === NODE_TYPES.DOCUMENT && parentNamespace === HTML_NAMESPACE && contextualContextTagName === "table"
+            ? parent : null;
+        if (tableContext) {
+          const ownerDocument = tableContext.nodeType === NODE_TYPES.DOCUMENT ? tableContext : tableContext.ownerDocument;
+          const addImpliedElement = name => {
+            const element = createElementNode({
+              nodeName: name.toUpperCase(), tagName: name.toUpperCase(), localName: name,
+              namespaceURI: HTML_NAMESPACE, ownerDocument, isHTML: true
+            });
+            append(parent, element);
+            stack.push(element);
+            parent = element;
+          };
+          if (opening.tokenName === "tr") {
+            addImpliedElement("tbody");
+          } else if (opening.tokenName === "td" || opening.tokenName === "th") {
+            addImpliedElement("tbody");
+            addImpliedElement("tr");
+          } else if (opening.tokenName === "col") {
+            addImpliedElement("colgroup");
+          }
+        }
+      }
       const rawName = opening.sourceName;
       const tokenName = opening.tokenName;
       const namespaceURI = opening.namespaceURI;

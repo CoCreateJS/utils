@@ -24,7 +24,8 @@ export class HTMLScanner {
       ? new Set(Array.from(options.selfClosingElements, value => String(value).toLowerCase()))
       : new Set(Array.from(DEFAULT_SELF_CLOSING_ELEMENTS, value => value.toLowerCase()));
     this.document = parseHTML(String(html || ""), {
-      selfClosingElements: this.selfClosingElements
+      selfClosingElements: this.selfClosingElements,
+      legacyScanner: true
     });
   }
 

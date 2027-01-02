@@ -1,0 +1,4410 @@
+{
+  "schema": "dom03.3-contextual-fragments-v1",
+  "captured_utc": "2027-01-02T03:00:25.941Z",
+  "runtime": {
+    "node": "v26.15.0",
+    "platform": "linux",
+    "architecture": "x64",
+    "kernel": "7.0.0-1021-aws",
+    "cpu_count": 2
+  },
+  "revisions": {
+    "dom03_2_baseline": "c31a5f63a116e773cd12a44ae677e4aa73db9a81",
+    "experiment_before_commit": "c31a5f63a116e773cd12a44ae677e4aa73db9a81",
+    "origin_dev": "d428497cdb2b3713bbffc7b49b9a9b220da9eb61",
+    "original_scanner": "3a6d3f004ba3de627fb6091e035d8f6cc85070fb",
+    "file_reference": "582c26c9af02719e2e21dde0f73974be0bfc71cf",
+    "render_checkout": "14da4dc18653cd7c0d892ed6a0a16bc73f450e"
+  },
+  "external_references": {
+    "staged_path": "/tmp/dom01.5-suite-references",
+    "paths": {
+      "client": "/home/ubuntu/Dev/CoCreateJS/modules/file/src/client/index.js",
+      "http": "/home/ubuntu/Dev/CoCreateJS/modules/file/src/server/index.js",
+      "server": "/home/ubuntu/Dev/CoCreateJS/modules/file/src/client/node/index.js",
+      "url": "/tmp/dom01.5-suite-references/url.js"
+    },
+    "url_available": false
+  },
+  "chromium": {
+    "binary": "/home/ubuntu/.cache/ms-playwright/chromium-1260/chrome-linux64/chrome",
+    "version": "Google Chrome for Testing 161.0.8219.4",
+    "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.0.0 Safari/537.36",
+    "native_probe": {
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.0.0 Safari/537.36",
+      "cases": {
+        "table-tr": {
+          "innerHTML": "<tbody><tr><td>x</td></tr></tbody>",
+          "tree": [
+            {
+              "nodeType": 1,
+              "nodeName": "TBODY",
+              "localName": "tbody",
+              "namespaceURI": "http://www.w3.org/1999/xhtml",
+              "data": null,
+              "attributes": [],
+              "children": [
+                {
+                  "nodeType": 1,
+                  "nodeName": "TR",
+                  "localName": "tr",
+                  "namespaceURI": "http://www.w3.org/1999/xhtml",
+                  "data": null,
+                  "attributes": [],
+                  "children": [
+                    {
+                      "nodeType": 1,
+                      "nodeName": "TD",
+                      "localName": "td",
+                      "namespaceURI": "http://www.w3.org/1999/xhtml",
+                      "data": null,
+                      "attributes": [],
+                      "children": [
+                        {
+                          "nodeType": 3,
+                          "nodeName": "#text",
+                          "localName": null,
+                          "data": "x",
+                          "attributes": null,
+                          "children": null
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "templateContentOwnerIsInert": null
+        },
+        "table-multiple-rows-cells": {
+          "innerHTML": "\n<tbody><tr id=\"a\"><td>x</td><td>y</td></tr><!--between--><tr><th>z</th></tr></tbody>",
+          "tree": [
+            {
+              "nodeType": 3,
+              "nodeName": "#text",
+              "localName": null,
+              "data": "\n",
+              "attributes": null,
+              "children": null
+            },
+            {
+              "nodeType": 1,
+              "nodeName": "TBODY",
+              "localName": "tbody",
+              "namespaceURI": "http://www.w3.org/1999/xhtml",
+              "data": null,
+              "attributes": [],
+              "children": [
+                {
+                  "nodeType": 1,
+                  "nodeName": "TR",
+                  "localName": "tr",
+                  "namespaceURI": "http://www.w3.org/1999/xhtml",
+                  "data": null,
+                  "attributes": [
+                    [
+                      "id",
+                      "a",
+                      null,
+                      "id",
+                      null
+                    ]
+                  ],
+                  "children": [
+                    {
+                      "nodeType": 1,
+                      "nodeName": "TD",
+                      "localName": "td",
+                      "namespaceURI": "http://www.w3.org/1999/xhtml",
+                      "data": null,
+                      "attributes": [],
+                      "children": [
+                        {
+                          "nodeType": 3,
+                          "nodeName": "#text",
+                          "localName": null,
+                          "data": "x",
+                          "attributes": null,
+                          "children": null
+                        }
+                      ]
+                    },
+                    {
+                      "nodeType": 1,
+                      "nodeName": "TD",
+                      "localName": "td",
+                      "namespaceURI": "http://www.w3.org/1999/xhtml",
+                      "data": null,
+                      "attributes": [],
+                      "children": [
+                        {
+                          "nodeType": 3,
+                          "nodeName": "#text",
+                          "localName": null,
+                          "data": "y",
+                          "attributes": null,
+                          "children": null
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "nodeType": 8,
+                  "nodeName": "#comment",
+                  "localName": null,
+                  "data": "between",
+                  "attributes": null,
+                  "children": null
+                },
+                {
+                  "nodeType": 1,
+                  "nodeName": "TR",
+                  "localName": "tr",
+                  "namespaceURI": "http://www.w3.org/1999/xhtml",
+                  "data": null,
+                  "attributes": [],
+                  "children": [
+                    {
+                      "nodeType": 1,
+                      "nodeName": "TH",
+                      "localName": "th",
+                      "namespaceURI": "http://www.w3.org/1999/xhtml",
+                      "data": null,
+                      "attributes": [],
+                      "children": [
+                        {
+                          "nodeType": 3,
+                          "nodeName": "#text",
+                          "localName": null,
+                          "data": "z",
+                          "attributes": null,
+                          "children": null
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "templateContentOwnerIsInert": null
+        },
+        "table-explicit-sections": {
+          "innerHTML": "<tbody id=\"b\"><tr><td>x</td></tr></tbody><thead><tr><th>h</th></tr></thead>",
+          "tree": [
+            {
+              "nodeType": 1,
+              "nodeName": "TBODY",
+              "localName": "tbody",
+              "namespaceURI": "http://www.w3.org/1999/xhtml",
+              "data": null,
+              "attributes": [
+                [
+                  "id",
+                  "b",
+                  null,
+                  "id",
+                  null
+                ]
+              ],
+              "children": [
+                {
+                  "nodeType": 1,
+                  "nodeName": "TR",
+                  "localName": "tr",
+                  "namespaceURI": "http://www.w3.org/1999/xhtml",
+                  "data": null,
+                  "attributes": [],
+                  "children": [
+                    {
+                      "nodeType": 1,
+                      "nodeName": "TD",
+                      "localName": "td",
+                      "namespaceURI": "http://www.w3.org/1999/xhtml",
+                      "data": null,
+                      "attributes": [],
+                      "children": [
+                        {
+                          "nodeType": 3,
+                          "nodeName": "#text",
+                          "localName": null,
+                          "data": "x",
+                          "attributes": null,
+                          "children": null
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "nodeType": 1,
+              "nodeName": "THEAD",
+              "localName": "thead",
+              "namespaceURI": "http://www.w3.org/1999/xhtml",
+              "data": null,
+              "attributes": [],
+              "children": [
+                {
+                  "nodeType": 1,
+                  "nodeName": "TR",
+                  "localName": "tr",
+                  "namespaceURI": "http://www.w3.org/1999/xhtml",
+                  "data": null,
+                  "attributes": [],
+                  "children": [
+                    {
+                      "nodeType": 1,
+                      "nodeName": "TH",
+                      "localName": "th",
+                      "namespaceURI": "http://www.w3.org/1999/xhtml",
+                      "data": null,
+                      "attributes": [],
+                      "children": [
+                        {
+                          "nodeType": 3,
+                          "nodeName": "#text",
+                          "localName": null,
+                          "data": "h",
+                          "attributes": null,
+                          "children": null
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "templateContentOwnerIsInert": null
+        },
+        "table-direct-cells": {
+          "innerHTML": "<tbody><tr><td>x</td><th>y</th></tr></tbody>",
+          "tree": [
+            {
+              "nodeType": 1,
+              "nodeName": "TBODY",
+              "localName": "tbody",
+              "namespaceURI": "http://www.w3.org/1999/xhtml",
+              "data": null,
+              "attributes": [],
+              "children": [
+                {
+                  "nodeType": 1,
+                  "nodeName": "TR",
+                  "localName": "tr",
+                  "namespaceURI": "http://www.w3.org/1999/xhtml",
+                  "data": null,
+                  "attributes": [],
+                  "children": [
+                    {
+                      "nodeType": 1,
+                      "nodeName": "TD",
+                      "localName": "td",
+                      "namespaceURI": "http://www.w3.org/1999/xhtml",
+                      "data": null,
+                      "attributes": [],
+                      "children": [
+                        {
+                          "nodeType": 3,
+                          "nodeName": "#text",
+                          "localName": null,
+                          "data": "x",
+                          "attributes": null,
+                          "children": null
+                        }
+                      ]
+                    },
+                    {
+                      "nodeType": 1,
+                      "nodeName": "TH",
+                      "localName": "th",
+                      "namespaceURI": "http://www.w3.org/1999/xhtml",
+                      "data": null,
+                      "attributes": [],
+                      "children": [
+                        {
+                          "nodeType": 3,
+                          "nodeName": "#text",
+                          "localName": null,
+                          "data": "y",
+                          "attributes": null,
+                          "children": null
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "templateContentOwnerIsInert": null
+        },
+        "table-columns": {
+          "innerHTML": "<colgroup><col span=\"2\"><col></colgroup>",
+          "tree": [
+            {
+              "nodeType": 1,
+              "nodeName": "COLGROUP",
+              "localName": "colgroup",
+              "namespaceURI": "http://www.w3.org/1999/xhtml",
+              "data": null,
+              "attributes": [],
+              "children": [
+                {
+                  "nodeType": 1,
+                  "nodeName": "COL",
+                  "localName": "col",
+                  "namespaceURI": "http://www.w3.org/1999/xhtml",
+                  "data": null,
+                  "attributes": [
+                    [
+                      "span",
+                      "2",
+                      null,
+                      "span",
+                      null
+                    ]
+                  ],
+                  "children": []
+                },
+                {
+                  "nodeType": 1,
+                  "nodeName": "COL",
+                  "localName": "col",
+                  "namespaceURI": "http://www.w3.org/1999/xhtml",
+                  "data": null,
+                  "attributes": [],
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "templateContentOwnerIsInert": null
+        },
+        "thead": {
+          "innerHTML": "<tr><td>x</td></tr>",
+          "tree": [
+            {
+              "nodeType": 1,
+              "nodeName": "TR",
+              "localName": "tr",
+              "namespaceURI": "http://www.w3.org/1999/xhtml",
+              "data": null,
+              "attributes": [],
+              "children": [
+                {
+                  "nodeType": 1,
+                  "nodeName": "TD",
+                  "localName": "td",
+                  "namespaceURI": "http://www.w3.org/1999/xhtml",
+                  "data": null,
+                  "attributes": [],
+                  "children": [
+                    {
+                      "nodeType": 3,
+                      "nodeName": "#text",
+                      "localName": null,
+                      "data": "x",
+                      "attributes": null,
+                      "children": null
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "templateContentOwnerIsInert": null
+        },
+        "tbody": {
+          "innerHTML": "<tr><td>x</td></tr>",
+          "tree": [
+            {
+              "nodeType": 1,
+              "nodeName": "TR",
+              "localName": "tr",
+              "namespaceURI": "http://www.w3.org/1999/xhtml",
+              "data": null,
+              "attributes": [],
+              "children": [
+                {
+                  "nodeType": 1,
+                  "nodeName": "TD",
+                  "localName": "td",
+                  "namespaceURI": "http://www.w3.org/1999/xhtml",
+                  "data": null,
+                  "attributes": [],
+                  "children": [
+                    {
+                      "nodeType": 3,
+                      "nodeName": "#text",
+                      "localName": null,
+                      "data": "x",
+                      "attributes": null,
+                      "children": null
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "templateContentOwnerIsInert": null
+        },
+        "tfoot": {
+          "innerHTML": "<tr><td>x</td></tr>",
+          "tree": [
+            {
+              "nodeType": 1,
+              "nodeName": "TR",
+              "localName": "tr",
+              "namespaceURI": "http://www.w3.org/1999/xhtml",
+              "data": null,
+              "attributes": [],
+              "children": [
+                {
+                  "nodeType": 1,
+                  "nodeName": "TD",
+                  "localName": "td",
+                  "namespaceURI": "http://www.w3.org/1999/xhtml",
+                  "data": null,
+                  "attributes": [],
+                  "children": [
+                    {
+                      "nodeType": 3,
+                      "nodeName": "#text",
+                      "localName": null,
+                      "data": "x",
+                      "attributes": null,
+                      "children": null
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "templateContentOwnerIsInert": null
+        },
+        "tr": {
+          "innerHTML": "<td>x</td><td>y</td>",
+          "tree": [
+            {
+              "nodeType": 1,
+              "nodeName": "TD",
+              "localName": "td",
+              "namespaceURI": "http://www.w3.org/1999/xhtml",
+              "data": null,
+              "attributes": [],
+              "children": [
+                {
+                  "nodeType": 3,
+                  "nodeName": "#text",
+                  "localName": null,
+                  "data": "x",
+                  "attributes": null,
+                  "children": null
+                }
+              ]
+            },
+            {
+              "nodeType": 1,
+              "nodeName": "TD",
+              "localName": "td",
+              "namespaceURI": "http://www.w3.org/1999/xhtml",
+              "data": null,
+              "attributes": [],
+              "children": [
+                {
+                  "nodeType": 3,
+                  "nodeName": "#text",
+                  "localName": null,
+                  "data": "y",
+                  "attributes": null,
+                  "children": null
+                }
+              ]
+            }
+          ],
+          "templateContentOwnerIsInert": null
+        },
+        "caption": {
+          "innerHTML": "x",
+          "tree": [
+            {
+              "nodeType": 3,
+              "nodeName": "#text",
+              "localName": null,
+              "data": "x",
+              "attributes": null,
+              "children": null
+            }
+          ],
+          "templateContentOwnerIsInert": null
+        },
+        "colgroup": {
+          "innerHTML": "<col><col>",
+          "tree": [
+            {
+              "nodeType": 1,
+              "nodeName": "COL",
+              "localName": "col",
+              "namespaceURI": "http://www.w3.org/1999/xhtml",
+              "data": null,
+              "attributes": [],
+              "children": []
+            },
+            {
+              "nodeType": 1,
+              "nodeName": "COL",
+              "localName": "col",
+              "namespaceURI": "http://www.w3.org/1999/xhtml",
+              "data": null,
+              "attributes": [],
+              "children": []
+            }
+          ],
+          "templateContentOwnerIsInert": null
+        },
+        "select": {
+          "innerHTML": "<option selected=\"\">A</option><!--c--><optgroup disabled=\"\"><option>B</option></optgroup><b>x</b>",
+          "tree": [
+            {
+              "nodeType": 1,
+              "nodeName": "OPTION",
+              "localName": "option",
+              "namespaceURI": "http://www.w3.org/1999/xhtml",
+              "data": null,
+              "attributes": [
+                [
+                  "selected",
+                  "",
+                  null,
+                  "selected",
+                  null
+                ]
+              ],
+              "children": [
+                {
+                  "nodeType": 3,
+                  "nodeName": "#text",
+                  "localName": null,
+                  "data": "A",
+                  "attributes": null,
+                  "children": null
+                }
+              ]
+            },
+            {
+              "nodeType": 8,
+              "nodeName": "#comment",
+              "localName": null,
+              "data": "c",
+              "attributes": null,
+              "children": null
+            },
+            {
+              "nodeType": 1,
+              "nodeName": "OPTGROUP",
+              "localName": "optgroup",
+              "namespaceURI": "http://www.w3.org/1999/xhtml",
+              "data": null,
+              "attributes": [
+                [
+                  "disabled",
+                  "",
+                  null,
+                  "disabled",
+                  null
+                ]
+              ],
+              "children": [
+                {
+                  "nodeType": 1,
+                  "nodeName": "OPTION",
+                  "localName": "option",
+                  "namespaceURI": "http://www.w3.org/1999/xhtml",
+                  "data": null,
+                  "attributes": [],
+                  "children": [
+                    {
+                      "nodeType": 3,
+                      "nodeName": "#text",
+                      "localName": null,
+                      "data": "B",
+                      "attributes": null,
+                      "children": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "nodeType": 1,
+              "nodeName": "B",
+              "localName": "b",
+              "namespaceURI": "http://www.w3.org/1999/xhtml",
+              "data": null,
+              "attributes": [],
+              "children": [
+                {
+                  "nodeType": 3,
+                  "nodeName": "#text",
+                  "localName": null,
+                  "data": "x",
+                  "attributes": null,
+                  "children": null
+                }
+              ]
+            }
+          ],
+          "templateContentOwnerIsInert": null
+        },
+        "option": {
+          "innerHTML": "A<b>B</b>&amp;",
+          "tree": [
+            {
+              "nodeType": 3,
+              "nodeName": "#text",
+              "localName": null,
+              "data": "A",
+              "attributes": null,
+              "children": null
+            },
+            {
+              "nodeType": 1,
+              "nodeName": "B",
+              "localName": "b",
+              "namespaceURI": "http://www.w3.org/1999/xhtml",
+              "data": null,
+              "attributes": [],
+              "children": [
+                {
+                  "nodeType": 3,
+                  "nodeName": "#text",
+                  "localName": null,
+                  "data": "B",
+                  "attributes": null,
+                  "children": null
+                }
+              ]
+            },
+            {
+              "nodeType": 3,
+              "nodeName": "#text",
+              "localName": null,
+              "data": "&",
+              "attributes": null,
+              "children": null
+            }
+          ],
+          "templateContentOwnerIsInert": null
+        },
+        "optgroup": {
+          "innerHTML": "<option>A</option><option>B</option>",
+          "tree": [
+            {
+              "nodeType": 1,
+              "nodeName": "OPTION",
+              "localName": "option",
+              "namespaceURI": "http://www.w3.org/1999/xhtml",
+              "data": null,
+              "attributes": [],
+              "children": [
+                {
+                  "nodeType": 3,
+                  "nodeName": "#text",
+                  "localName": null,
+                  "data": "A",
+                  "attributes": null,
+                  "children": null
+                }
+              ]
+            },
+            {
+              "nodeType": 1,
+              "nodeName": "OPTION",
+              "localName": "option",
+              "namespaceURI": "http://www.w3.org/1999/xhtml",
+              "data": null,
+              "attributes": [],
+              "children": [
+                {
+                  "nodeType": 3,
+                  "nodeName": "#text",
+                  "localName": null,
+                  "data": "B",
+                  "attributes": null,
+                  "children": null
+                }
+              ]
+            }
+          ],
+          "templateContentOwnerIsInert": null
+        },
+        "script": {
+          "innerHTML": "if(a < b) &amp;",
+          "tree": [
+            {
+              "nodeType": 3,
+              "nodeName": "#text",
+              "localName": null,
+              "data": "if(a < b) &amp;",
+              "attributes": null,
+              "children": null
+            }
+          ],
+          "templateContentOwnerIsInert": null
+        },
+        "style": {
+          "innerHTML": "a<b{c:&amp;}",
+          "tree": [
+            {
+              "nodeType": 3,
+              "nodeName": "#text",
+              "localName": null,
+              "data": "a<b{c:&amp;}",
+              "attributes": null,
+              "children": null
+            }
+          ],
+          "templateContentOwnerIsInert": null
+        },
+        "title": {
+          "innerHTML": "A&amp;&lt;b&gt;B&lt;/b&gt;",
+          "tree": [
+            {
+              "nodeType": 3,
+              "nodeName": "#text",
+              "localName": null,
+              "data": "A&<b>B</b>",
+              "attributes": null,
+              "children": null
+            }
+          ],
+          "templateContentOwnerIsInert": null
+        },
+        "textarea": {
+          "innerHTML": "A&amp;&lt;b&gt;B&lt;/b&gt;",
+          "tree": [
+            {
+              "nodeType": 3,
+              "nodeName": "#text",
+              "localName": null,
+              "data": "A&<b>B</b>",
+              "attributes": null,
+              "children": null
+            }
+          ],
+          "templateContentOwnerIsInert": null
+        },
+        "template-table": {
+          "innerHTML": "<tr><td>x</td></tr>",
+          "tree": [
+            {
+              "nodeType": 1,
+              "nodeName": "TR",
+              "localName": "tr",
+              "namespaceURI": "http://www.w3.org/1999/xhtml",
+              "data": null,
+              "attributes": [],
+              "children": [
+                {
+                  "nodeType": 1,
+                  "nodeName": "TD",
+                  "localName": "td",
+                  "namespaceURI": "http://www.w3.org/1999/xhtml",
+                  "data": null,
+                  "attributes": [],
+                  "children": [
+                    {
+                      "nodeType": 3,
+                      "nodeName": "#text",
+                      "localName": null,
+                      "data": "x",
+                      "attributes": null,
+                      "children": null
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "templateContentOwnerIsInert": true
+        },
+        "template-foreign": {
+          "innerHTML": "<svg><linearGradient viewBox=\"0\"></linearGradient></svg><math><mi>x</mi></math>",
+          "tree": [
+            {
+              "nodeType": 1,
+              "nodeName": "svg",
+              "localName": "svg",
+              "namespaceURI": "http://www.w3.org/2000/svg",
+              "data": null,
+              "attributes": [],
+              "children": [
+                {
+                  "nodeType": 1,
+                  "nodeName": "linearGradient",
+                  "localName": "linearGradient",
+                  "namespaceURI": "http://www.w3.org/2000/svg",
+                  "data": null,
+                  "attributes": [
+                    [
+                      "viewBox",
+                      "0",
+                      null,
+                      "viewBox",
+                      null
+                    ]
+                  ],
+                  "children": []
+                }
+              ]
+            },
+            {
+              "nodeType": 1,
+              "nodeName": "math",
+              "localName": "math",
+              "namespaceURI": "http://www.w3.org/1998/Math/MathML",
+              "data": null,
+              "attributes": [],
+              "children": [
+                {
+                  "nodeType": 1,
+                  "nodeName": "mi",
+                  "localName": "mi",
+                  "namespaceURI": "http://www.w3.org/1998/Math/MathML",
+                  "data": null,
+                  "attributes": [],
+                  "children": [
+                    {
+                      "nodeType": 3,
+                      "nodeName": "#text",
+                      "localName": null,
+                      "data": "x",
+                      "attributes": null,
+                      "children": null
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "templateContentOwnerIsInert": true
+        },
+        "svg-foreignObject": {
+          "innerHTML": "<div><table><tbody><tr><td>x</td></tr></tbody></table></div>",
+          "tree": [
+            {
+              "nodeType": 1,
+              "nodeName": "DIV",
+              "localName": "div",
+              "namespaceURI": "http://www.w3.org/1999/xhtml",
+              "data": null,
+              "attributes": [],
+              "children": [
+                {
+                  "nodeType": 1,
+                  "nodeName": "TABLE",
+                  "localName": "table",
+                  "namespaceURI": "http://www.w3.org/1999/xhtml",
+                  "data": null,
+                  "attributes": [],
+                  "children": [
+                    {
+                      "nodeType": 1,
+                      "nodeName": "TBODY",
+                      "localName": "tbody",
+                      "namespaceURI": "http://www.w3.org/1999/xhtml",
+                      "data": null,
+                      "attributes": [],
+                      "children": [
+                        {
+                          "nodeType": 1,
+                          "nodeName": "TR",
+                          "localName": "tr",
+                          "namespaceURI": "http://www.w3.org/1999/xhtml",
+                          "data": null,
+                          "attributes": [],
+                          "children": [
+                            {
+                              "nodeType": 1,
+                              "nodeName": "TD",
+                              "localName": "td",
+                              "namespaceURI": "http://www.w3.org/1999/xhtml",
+                              "data": null,
+                              "attributes": [],
+                              "children": [
+                                {
+                                  "nodeType": 3,
+                                  "nodeName": "#text",
+                                  "localName": null,
+                                  "data": "x",
+                                  "attributes": null,
+                                  "children": null
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "templateContentOwnerIsInert": null
+        }
+      },
+      "outerHTML": {
+        "table": "<tbody><tr><td>new</td></tr></tbody><tfoot><tr><td>keep</td></tr></tfoot>",
+        "fragment": [
+          {
+            "nodeType": 1,
+            "nodeName": "B",
+            "localName": "b",
+            "namespaceURI": "http://www.w3.org/1999/xhtml",
+            "data": null,
+            "attributes": [],
+            "children": [
+              {
+                "nodeType": 3,
+                "nodeName": "#text",
+                "localName": null,
+                "data": "x",
+                "attributes": null,
+                "children": null
+              }
+            ]
+          },
+          {
+            "nodeType": 1,
+            "nodeName": "I",
+            "localName": "i",
+            "namespaceURI": "http://www.w3.org/1999/xhtml",
+            "data": null,
+            "attributes": [],
+            "children": [
+              {
+                "nodeType": 3,
+                "nodeName": "#text",
+                "localName": null,
+                "data": "y",
+                "attributes": null,
+                "children": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "candidate_probe": {
+      "cases": {
+        "table-tr": {
+          "innerHTML": "<tbody><tr><td>x</td></tr></tbody>",
+          "tree": [
+            {
+              "nodeType": 1,
+              "nodeName": "TBODY",
+              "localName": "tbody",
+              "namespaceURI": "http://www.w3.org/1999/xhtml",
+              "data": null,
+              "attributes": [],
+              "children": [
+                {
+                  "nodeType": 1,
+                  "nodeName": "TR",
+                  "localName": "tr",
+                  "namespaceURI": "http://www.w3.org/1999/xhtml",
+                  "data": null,
+                  "attributes": [],
+                  "children": [
+                    {
+                      "nodeType": 1,
+                      "nodeName": "TD",
+                      "localName": "td",
+                      "namespaceURI": "http://www.w3.org/1999/xhtml",
+                      "data": null,
+                      "attributes": [],
+                      "children": [
+                        {
+                          "nodeType": 3,
+                          "nodeName": "#text",
+                          "localName": null,
+                          "namespaceURI": null,
+                          "data": "x",
+                          "attributes": null,
+                          "children": null
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "templateContentOwnerIsInert": null
+        },
+        "table-multiple-rows-cells": {
+          "innerHTML": "\n<tbody><tr id=\"a\"><td>x</td><td>y</td></tr><!--between--><tr><th>z</th></tr></tbody>",
+          "tree": [
+            {
+              "nodeType": 3,
+              "nodeName": "#text",
+              "localName": null,
+              "namespaceURI": null,
+              "data": "\n",
+              "attributes": null,
+              "children": null
+            },
+            {
+              "nodeType": 1,
+              "nodeName": "TBODY",
+              "localName": "tbody",
+              "namespaceURI": "http://www.w3.org/1999/xhtml",
+              "data": null,
+              "attributes": [],
+              "children": [
+                {
+                  "nodeType": 1,
+                  "nodeName": "TR",
+                  "localName": "tr",
+                  "namespaceURI": "http://www.w3.org/1999/xhtml",
+                  "data": null,
+                  "attributes": [
+                    [
+                      "id",
+                      "a",
+                      null,
+                      "id",
+                      null
+                    ]
+                  ],
+                  "children": [
+                    {
+                      "nodeType": 1,
+                      "nodeName": "TD",
+                      "localName": "td",
+                      "namespaceURI": "http://www.w3.org/1999/xhtml",
+                      "data": null,
+                      "attributes": [],
+                      "children": [
+                        {
+                          "nodeType": 3,
+                          "nodeName": "#text",
+                          "localName": null,
+                          "namespaceURI": null,
+                          "data": "x",
+                          "attributes": null,
+                          "children": null
+                        }
+                      ]
+                    },
+                    {
+                      "nodeType": 1,
+                      "nodeName": "TD",
+                      "localName": "td",
+                      "namespaceURI": "http://www.w3.org/1999/xhtml",
+                      "data": null,
+                      "attributes": [],
+                      "children": [
+                        {
+                          "nodeType": 3,
+                          "nodeName": "#text",
+                          "localName": null,
+                          "namespaceURI": null,
+                          "data": "y",
+                          "attributes": null,
+                          "children": null
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "nodeType": 8,
+                  "nodeName": "#comment",
+                  "localName": null,
+                  "namespaceURI": null,
+                  "data": "between",
+                  "attributes": null,
+                  "children": null
+                },
+                {
+                  "nodeType": 1,
+                  "nodeName": "TR",
+                  "localName": "tr",
+                  "namespaceURI": "http://www.w3.org/1999/xhtml",
+                  "data": null,
+                  "attributes": [],
+                  "children": [
+                    {
+                      "nodeType": 1,
+                      "nodeName": "TH",
+                      "localName": "th",
+                      "namespaceURI": "http://www.w3.org/1999/xhtml",
+                      "data": null,
+                      "attributes": [],
+                      "children": [
+                        {
+                          "nodeType": 3,
+                          "nodeName": "#text",
+                          "localName": null,
+                          "namespaceURI": null,
+                          "data": "z",
+                          "attributes": null,
+                          "children": null
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "templateContentOwnerIsInert": null
+        },
+        "table-explicit-sections": {
+          "innerHTML": "<tbody id=\"b\"><tr><td>x</td></tr></tbody><thead><tr><th>h</th></tr></thead>",
+          "tree": [
+            {
+              "nodeType": 1,
+              "nodeName": "TBODY",
+              "localName": "tbody",
+              "namespaceURI": "http://www.w3.org/1999/xhtml",
+              "data": null,
+              "attributes": [
+                [
+                  "id",
+                  "b",
+                  null,
+                  "id",
+                  null
+                ]
+              ],
+              "children": [
+                {
+                  "nodeType": 1,
+                  "nodeName": "TR",
+                  "localName": "tr",
+                  "namespaceURI": "http://www.w3.org/1999/xhtml",
+                  "data": null,
+                  "attributes": [],
+                  "children": [
+                    {
+                      "nodeType": 1,
+                      "nodeName": "TD",
+                      "localName": "td",
+                      "namespaceURI": "http://www.w3.org/1999/xhtml",
+                      "data": null,
+                      "attributes": [],
+                      "children": [
+                        {
+                          "nodeType": 3,
+                          "nodeName": "#text",
+                          "localName": null,
+                          "namespaceURI": null,
+                          "data": "x",
+                          "attributes": null,
+                          "children": null
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "nodeType": 1,
+              "nodeName": "THEAD",
+              "localName": "thead",
+              "namespaceURI": "http://www.w3.org/1999/xhtml",
+              "data": null,
+              "attributes": [],
+              "children": [
+                {
+                  "nodeType": 1,
+                  "nodeName": "TR",
+                  "localName": "tr",
+                  "namespaceURI": "http://www.w3.org/1999/xhtml",
+                  "data": null,
+                  "attributes": [],
+                  "children": [
+                    {
+                      "nodeType": 1,
+                      "nodeName": "TH",
+                      "localName": "th",
+                      "namespaceURI": "http://www.w3.org/1999/xhtml",
+                      "data": null,
+                      "attributes": [],
+                      "children": [
+                        {
+                          "nodeType": 3,
+                          "nodeName": "#text",
+                          "localName": null,
+                          "namespaceURI": null,
+                          "data": "h",
+                          "attributes": null,
+                          "children": null
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "templateContentOwnerIsInert": null
+        },
+        "table-direct-cells": {
+          "innerHTML": "<tbody><tr><td>x</td><th>y</th></tr></tbody>",
+          "tree": [
+            {
+              "nodeType": 1,
+              "nodeName": "TBODY",
+              "localName": "tbody",
+              "namespaceURI": "http://www.w3.org/1999/xhtml",
+              "data": null,
+              "attributes": [],
+              "children": [
+                {
+                  "nodeType": 1,
+                  "nodeName": "TR",
+                  "localName": "tr",
+                  "namespaceURI": "http://www.w3.org/1999/xhtml",
+                  "data": null,
+                  "attributes": [],
+                  "children": [
+                    {
+                      "nodeType": 1,
+                      "nodeName": "TD",
+                      "localName": "td",
+                      "namespaceURI": "http://www.w3.org/1999/xhtml",
+                      "data": null,
+                      "attributes": [],
+                      "children": [
+                        {
+                          "nodeType": 3,
+                          "nodeName": "#text",
+                          "localName": null,
+                          "namespaceURI": null,
+                          "data": "x",
+                          "attributes": null,
+                          "children": null
+                        }
+                      ]
+                    },
+                    {
+                      "nodeType": 1,
+                      "nodeName": "TH",
+                      "localName": "th",
+                      "namespaceURI": "http://www.w3.org/1999/xhtml",
+                      "data": null,
+                      "attributes": [],
+                      "children": [
+                        {
+                          "nodeType": 3,
+                          "nodeName": "#text",
+                          "localName": null,
+                          "namespaceURI": null,
+                          "data": "y",
+                          "attributes": null,
+                          "children": null
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "templateContentOwnerIsInert": null
+        },
+        "table-columns": {
+          "innerHTML": "<colgroup><col span=\"2\"><col></colgroup>",
+          "tree": [
+            {
+              "nodeType": 1,
+              "nodeName": "COLGROUP",
+              "localName": "colgroup",
+              "namespaceURI": "http://www.w3.org/1999/xhtml",
+              "data": null,
+              "attributes": [],
+              "children": [
+                {
+                  "nodeType": 1,
+                  "nodeName": "COL",
+                  "localName": "col",
+                  "namespaceURI": "http://www.w3.org/1999/xhtml",
+                  "data": null,
+                  "attributes": [
+                    [
+                      "span",
+                      "2",
+                      null,
+                      "span",
+                      null
+                    ]
+                  ],
+                  "children": []
+                },
+                {
+                  "nodeType": 1,
+                  "nodeName": "COL",
+                  "localName": "col",
+                  "namespaceURI": "http://www.w3.org/1999/xhtml",
+                  "data": null,
+                  "attributes": [],
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "templateContentOwnerIsInert": null
+        },
+        "thead": {
+          "innerHTML": "<tr><td>x</td></tr>",
+          "tree": [
+            {
+              "nodeType": 1,
+              "nodeName": "TR",
+              "localName": "tr",
+              "namespaceURI": "http://www.w3.org/1999/xhtml",
+              "data": null,
+              "attributes": [],
+              "children": [
+                {
+                  "nodeType": 1,
+                  "nodeName": "TD",
+                  "localName": "td",
+                  "namespaceURI": "http://www.w3.org/1999/xhtml",
+                  "data": null,
+                  "attributes": [],
+                  "children": [
+                    {
+                      "nodeType": 3,
+                      "nodeName": "#text",
+                      "localName": null,
+                      "namespaceURI": null,
+                      "data": "x",
+                      "attributes": null,
+                      "children": null
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "templateContentOwnerIsInert": null
+        },
+        "tbody": {
+          "innerHTML": "<tr><td>x</td></tr>",
+          "tree": [
+            {
+              "nodeType": 1,
+              "nodeName": "TR",
+              "localName": "tr",
+              "namespaceURI": "http://www.w3.org/1999/xhtml",
+              "data": null,
+              "attributes": [],
+              "children": [
+                {
+                  "nodeType": 1,
+                  "nodeName": "TD",
+                  "localName": "td",
+                  "namespaceURI": "http://www.w3.org/1999/xhtml",
+                  "data": null,
+                  "attributes": [],
+                  "children": [
+                    {
+                      "nodeType": 3,
+                      "nodeName": "#text",
+                      "localName": null,
+                      "namespaceURI": null,
+                      "data": "x",
+                      "attributes": null,
+                      "children": null
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "templateContentOwnerIsInert": null
+        },
+        "tfoot": {
+          "innerHTML": "<tr><td>x</td></tr>",
+          "tree": [
+            {
+              "nodeType": 1,
+              "nodeName": "TR",
+              "localName": "tr",
+              "namespaceURI": "http://www.w3.org/1999/xhtml",
+              "data": null,
+              "attributes": [],
+              "children": [
+                {
+                  "nodeType": 1,
+                  "nodeName": "TD",
+                  "localName": "td",
+                  "namespaceURI": "http://www.w3.org/1999/xhtml",
+                  "data": null,
+                  "attributes": [],
+                  "children": [
+                    {
+                      "nodeType": 3,
+                      "nodeName": "#text",
+                      "localName": null,
+                      "namespaceURI": null,
+                      "data": "x",
+                      "attributes": null,
+                      "children": null
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "templateContentOwnerIsInert": null
+        },
+        "tr": {
+          "innerHTML": "<td>x</td><td>y</td>",
+          "tree": [
+            {
+              "nodeType": 1,
+              "nodeName": "TD",
+              "localName": "td",
+              "namespaceURI": "http://www.w3.org/1999/xhtml",
+              "data": null,
+              "attributes": [],
+              "children": [
+                {
+                  "nodeType": 3,
+                  "nodeName": "#text",
+                  "localName": null,
+                  "namespaceURI": null,
+                  "data": "x",
+                  "attributes": null,
+                  "children": null
+                }
+              ]
+            },
+            {
+              "nodeType": 1,
+              "nodeName": "TD",
+              "localName": "td",
+              "namespaceURI": "http://www.w3.org/1999/xhtml",
+              "data": null,
+              "attributes": [],
+              "children": [
+                {
+                  "nodeType": 3,
+                  "nodeName": "#text",
+                  "localName": null,
+                  "namespaceURI": null,
+                  "data": "y",
+                  "attributes": null,
+                  "children": null
+                }
+              ]
+            }
+          ],
+          "templateContentOwnerIsInert": null
+        },
+        "caption": {
+          "innerHTML": "x",
+          "tree": [
+            {
+              "nodeType": 3,
+              "nodeName": "#text",
+              "localName": null,
+              "namespaceURI": null,
+              "data": "x",
+              "attributes": null,
+              "children": null
+            }
+          ],
+          "templateContentOwnerIsInert": null
+        },
+        "colgroup": {
+          "innerHTML": "<col><col>",
+          "tree": [
+            {
+              "nodeType": 1,
+              "nodeName": "COL",
+              "localName": "col",
+              "namespaceURI": "http://www.w3.org/1999/xhtml",
+              "data": null,
+              "attributes": [],
+              "children": []
+            },
+            {
+              "nodeType": 1,
+              "nodeName": "COL",
+              "localName": "col",
+              "namespaceURI": "http://www.w3.org/1999/xhtml",
+              "data": null,
+              "attributes": [],
+              "children": []
+            }
+          ],
+          "templateContentOwnerIsInert": null
+        },
+        "select": {
+          "innerHTML": "<option selected=\"\">A</option><!--c--><optgroup disabled=\"\"><option>B</option></optgroup><b>x</b>",
+          "tree": [
+            {
+              "nodeType": 1,
+              "nodeName": "OPTION",
+              "localName": "option",
+              "namespaceURI": "http://www.w3.org/1999/xhtml",
+              "data": null,
+              "attributes": [
+                [
+                  "selected",
+                  "",
+                  null,
+                  "selected",
+                  null
+                ]
+              ],
+              "children": [
+                {
+                  "nodeType": 3,
+                  "nodeName": "#text",
+                  "localName": null,
+                  "namespaceURI": null,
+                  "data": "A",
+                  "attributes": null,
+                  "children": null
+                }
+              ]
+            },
+            {
+              "nodeType": 8,
+              "nodeName": "#comment",
+              "localName": null,
+              "namespaceURI": null,
+              "data": "c",
+              "attributes": null,
+              "children": null
+            },
+            {
+              "nodeType": 1,
+              "nodeName": "OPTGROUP",
+              "localName": "optgroup",
+              "namespaceURI": "http://www.w3.org/1999/xhtml",
+              "data": null,
+              "attributes": [
+                [
+                  "disabled",
+                  "",
+                  null,
+                  "disabled",
+                  null
+                ]
+              ],
+              "children": [
+                {
+                  "nodeType": 1,
+                  "nodeName": "OPTION",
+                  "localName": "option",
+                  "namespaceURI": "http://www.w3.org/1999/xhtml",
+                  "data": null,
+                  "attributes": [],
+                  "children": [
+                    {
+                      "nodeType": 3,
+                      "nodeName": "#text",
+                      "localName": null,
+                      "namespaceURI": null,
+                      "data": "B",
+                      "attributes": null,
+                      "children": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "nodeType": 1,
+              "nodeName": "B",
+              "localName": "b",
+              "namespaceURI": "http://www.w3.org/1999/xhtml",
+              "data": null,
+              "attributes": [],
+              "children": [
+                {
+                  "nodeType": 3,
+                  "nodeName": "#text",
+                  "localName": null,
+                  "namespaceURI": null,
+                  "data": "x",
+                  "attributes": null,
+                  "children": null
+                }
+              ]
+            }
+          ],
+          "templateContentOwnerIsInert": null
+        },
+        "option": {
+          "innerHTML": "A<b>B</b>&amp;",
+          "tree": [
+            {
+              "nodeType": 3,
+              "nodeName": "#text",
+              "localName": null,
+              "namespaceURI": null,
+              "data": "A",
+              "attributes": null,
+              "children": null
+            },
+            {
+              "nodeType": 1,
+              "nodeName": "B",
+              "localName": "b",
+              "namespaceURI": "http://www.w3.org/1999/xhtml",
+              "data": null,
+              "attributes": [],
+              "children": [
+                {
+                  "nodeType": 3,
+                  "nodeName": "#text",
+                  "localName": null,
+                  "namespaceURI": null,
+                  "data": "B",
+                  "attributes": null,
+                  "children": null
+                }
+              ]
+            },
+            {
+              "nodeType": 3,
+              "nodeName": "#text",
+              "localName": null,
+              "namespaceURI": null,
+              "data": "&",
+              "attributes": null,
+              "children": null
+            }
+          ],
+          "templateContentOwnerIsInert": null
+        },
+        "optgroup": {
+          "innerHTML": "<option>A</option><option>B</option>",
+          "tree": [
+            {
+              "nodeType": 1,
+              "nodeName": "OPTION",
+              "localName": "option",
+              "namespaceURI": "http://www.w3.org/1999/xhtml",
+              "data": null,
+              "attributes": [],
+              "children": [
+                {
+                  "nodeType": 3,
+                  "nodeName": "#text",
+                  "localName": null,
+                  "namespaceURI": null,
+                  "data": "A",
+                  "attributes": null,
+                  "children": null
+                }
+              ]
+            },
+            {
+              "nodeType": 1,
+              "nodeName": "OPTION",
+              "localName": "option",
+              "namespaceURI": "http://www.w3.org/1999/xhtml",
+              "data": null,
+              "attributes": [],
+              "children": [
+                {
+                  "nodeType": 3,
+                  "nodeName": "#text",
+                  "localName": null,
+                  "namespaceURI": null,
+                  "data": "B",
+                  "attributes": null,
+                  "children": null
+                }
+              ]
+            }
+          ],
+          "templateContentOwnerIsInert": null
+        },
+        "script": {
+          "innerHTML": "if(a < b) &amp;",
+          "tree": [
+            {
+              "nodeType": 3,
+              "nodeName": "#text",
+              "localName": null,
+              "namespaceURI": null,
+              "data": "if(a < b) &amp;",
+              "attributes": null,
+              "children": null
+            }
+          ],
+          "templateContentOwnerIsInert": null
+        },
+        "style": {
+          "innerHTML": "a<b{c:&amp;}",
+          "tree": [
+            {
+              "nodeType": 3,
+              "nodeName": "#text",
+              "localName": null,
+              "namespaceURI": null,
+              "data": "a<b{c:&amp;}",
+              "attributes": null,
+              "children": null
+            }
+          ],
+          "templateContentOwnerIsInert": null
+        },
+        "title": {
+          "innerHTML": "A&amp;<b>B</b>",
+          "tree": [
+            {
+              "nodeType": 3,
+              "nodeName": "#text",
+              "localName": null,
+              "namespaceURI": null,
+              "data": "A&<b>B</b>",
+              "attributes": null,
+              "children": null
+            }
+          ],
+          "templateContentOwnerIsInert": null
+        },
+        "textarea": {
+          "innerHTML": "A&amp;<b>B</b>",
+          "tree": [
+            {
+              "nodeType": 3,
+              "nodeName": "#text",
+              "localName": null,
+              "namespaceURI": null,
+              "data": "A&<b>B</b>",
+              "attributes": null,
+              "children": null
+            }
+          ],
+          "templateContentOwnerIsInert": null
+        },
+        "template-table": {
+          "innerHTML": "<tr><td>x</td></tr>",
+          "tree": [
+            {
+              "nodeType": 1,
+              "nodeName": "TR",
+              "localName": "tr",
+              "namespaceURI": "http://www.w3.org/1999/xhtml",
+              "data": null,
+              "attributes": [],
+              "children": [
+                {
+                  "nodeType": 1,
+                  "nodeName": "TD",
+                  "localName": "td",
+                  "namespaceURI": "http://www.w3.org/1999/xhtml",
+                  "data": null,
+                  "attributes": [],
+                  "children": [
+                    {
+                      "nodeType": 3,
+                      "nodeName": "#text",
+                      "localName": null,
+                      "namespaceURI": null,
+                      "data": "x",
+                      "attributes": null,
+                      "children": null
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "templateContentOwnerIsInert": true
+        },
+        "template-foreign": {
+          "innerHTML": "<svg><linearGradient viewBox=\"0\"></linearGradient></svg><math><mi>x</mi></math>",
+          "tree": [
+            {
+              "nodeType": 1,
+              "nodeName": "svg",
+              "localName": "svg",
+              "namespaceURI": "http://www.w3.org/2000/svg",
+              "data": null,
+              "attributes": [],
+              "children": [
+                {
+                  "nodeType": 1,
+                  "nodeName": "linearGradient",
+                  "localName": "linearGradient",
+                  "namespaceURI": "http://www.w3.org/2000/svg",
+                  "data": null,
+                  "attributes": [
+                    [
+                      "viewBox",
+                      "0",
+                      null,
+                      "viewBox",
+                      null
+                    ]
+                  ],
+                  "children": []
+                }
+              ]
+            },
+            {
+              "nodeType": 1,
+              "nodeName": "math",
+              "localName": "math",
+              "namespaceURI": "http://www.w3.org/1998/Math/MathML",
+              "data": null,
+              "attributes": [],
+              "children": [
+                {
+                  "nodeType": 1,
+                  "nodeName": "mi",
+                  "localName": "mi",
+                  "namespaceURI": "http://www.w3.org/1998/Math/MathML",
+                  "data": null,
+                  "attributes": [],
+                  "children": [
+                    {
+                      "nodeType": 3,
+                      "nodeName": "#text",
+                      "localName": null,
+                      "namespaceURI": null,
+                      "data": "x",
+                      "attributes": null,
+                      "children": null
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "templateContentOwnerIsInert": true
+        },
+        "svg-foreignObject": {
+          "innerHTML": "<div><table><tbody><tr><td>x</td></tr></tbody></table></div>",
+          "tree": [
+            {
+              "nodeType": 1,
+              "nodeName": "DIV",
+              "localName": "div",
+              "namespaceURI": "http://www.w3.org/1999/xhtml",
+              "data": null,
+              "attributes": [],
+              "children": [
+                {
+                  "nodeType": 1,
+                  "nodeName": "TABLE",
+                  "localName": "table",
+                  "namespaceURI": "http://www.w3.org/1999/xhtml",
+                  "data": null,
+                  "attributes": [],
+                  "children": [
+                    {
+                      "nodeType": 1,
+                      "nodeName": "TBODY",
+                      "localName": "tbody",
+                      "namespaceURI": "http://www.w3.org/1999/xhtml",
+                      "data": null,
+                      "attributes": [],
+                      "children": [
+                        {
+                          "nodeType": 1,
+                          "nodeName": "TR",
+                          "localName": "tr",
+                          "namespaceURI": "http://www.w3.org/1999/xhtml",
+                          "data": null,
+                          "attributes": [],
+                          "children": [
+                            {
+                              "nodeType": 1,
+                              "nodeName": "TD",
+                              "localName": "td",
+                              "namespaceURI": "http://www.w3.org/1999/xhtml",
+                              "data": null,
+                              "attributes": [],
+                              "children": [
+                                {
+                                  "nodeType": 3,
+                                  "nodeName": "#text",
+                                  "localName": null,
+                                  "namespaceURI": null,
+                                  "data": "x",
+                                  "attributes": null,
+                                  "children": null
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "templateContentOwnerIsInert": null
+        }
+      },
+      "outerHTML": {
+        "table": "<tbody><tr><td>new</td></tr></tbody><tfoot><tr><td>keep</td></tr></tfoot>",
+        "fragment": [
+          {
+            "nodeType": 1,
+            "nodeName": "B",
+            "localName": "b",
+            "namespaceURI": "http://www.w3.org/1999/xhtml",
+            "data": null,
+            "attributes": [],
+            "children": [
+              {
+                "nodeType": 3,
+                "nodeName": "#text",
+                "localName": null,
+                "namespaceURI": null,
+                "data": "x",
+                "attributes": null,
+                "children": null
+              }
+            ]
+          },
+          {
+            "nodeType": 1,
+            "nodeName": "I",
+            "localName": "i",
+            "namespaceURI": "http://www.w3.org/1999/xhtml",
+            "data": null,
+            "attributes": [],
+            "children": [
+              {
+                "nodeType": 3,
+                "nodeName": "#text",
+                "localName": null,
+                "namespaceURI": null,
+                "data": "y",
+                "attributes": null,
+                "children": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "differential": {
+      "case_results": {
+        "table-tr": {
+          "serializedEqual": true,
+          "structureEqual": true,
+          "templateOwnerEqual": true
+        },
+        "table-multiple-rows-cells": {
+          "serializedEqual": true,
+          "structureEqual": true,
+          "templateOwnerEqual": true
+        },
+        "table-explicit-sections": {
+          "serializedEqual": true,
+          "structureEqual": true,
+          "templateOwnerEqual": true
+        },
+        "table-direct-cells": {
+          "serializedEqual": true,
+          "structureEqual": true,
+          "templateOwnerEqual": true
+        },
+        "table-columns": {
+          "serializedEqual": true,
+          "structureEqual": true,
+          "templateOwnerEqual": true
+        },
+        "thead": {
+          "serializedEqual": true,
+          "structureEqual": true,
+          "templateOwnerEqual": true
+        },
+        "tbody": {
+          "serializedEqual": true,
+          "structureEqual": true,
+          "templateOwnerEqual": true
+        },
+        "tfoot": {
+          "serializedEqual": true,
+          "structureEqual": true,
+          "templateOwnerEqual": true
+        },
+        "tr": {
+          "serializedEqual": true,
+          "structureEqual": true,
+          "templateOwnerEqual": true
+        },
+        "caption": {
+          "serializedEqual": true,
+          "structureEqual": true,
+          "templateOwnerEqual": true
+        },
+        "colgroup": {
+          "serializedEqual": true,
+          "structureEqual": true,
+          "templateOwnerEqual": true
+        },
+        "select": {
+          "serializedEqual": true,
+          "structureEqual": true,
+          "templateOwnerEqual": true
+        },
+        "option": {
+          "serializedEqual": true,
+          "structureEqual": true,
+          "templateOwnerEqual": true
+        },
+        "optgroup": {
+          "serializedEqual": true,
+          "structureEqual": true,
+          "templateOwnerEqual": true
+        },
+        "script": {
+          "serializedEqual": true,
+          "structureEqual": true,
+          "templateOwnerEqual": true
+        },
+        "style": {
+          "serializedEqual": true,
+          "structureEqual": true,
+          "templateOwnerEqual": true
+        },
+        "title": {
+          "serializedEqual": false,
+          "structureEqual": true,
+          "templateOwnerEqual": true
+        },
+        "textarea": {
+          "serializedEqual": false,
+          "structureEqual": true,
+          "templateOwnerEqual": true
+        },
+        "template-table": {
+          "serializedEqual": true,
+          "structureEqual": true,
+          "templateOwnerEqual": true
+        },
+        "template-foreign": {
+          "serializedEqual": true,
+          "structureEqual": true,
+          "templateOwnerEqual": true
+        },
+        "svg-foreignObject": {
+          "serializedEqual": true,
+          "structureEqual": true,
+          "templateOwnerEqual": true
+        }
+      },
+      "serialized_matches": 19,
+      "structure_matches": 21,
+      "remaining_serialization_differences": [
+        "title",
+        "textarea"
+      ],
+      "outer_table_serialized_equal": true,
+      "outer_fragment_structure_equal": true
+    }
+  },
+  "performance": {
+    "baseline_revision": "c31a5f63a116e773cd12a44ae677e4aa73db9a81",
+    "matrix": {
+      "warmups": 1,
+      "trials": 3,
+      "baseline": {
+        "runtime": {
+          "node": "v26.15.0",
+          "platform": "linux",
+          "arch": "x64",
+          "flags": [
+            "--expose-gc"
+          ]
+        },
+        "warmups": 1,
+        "trials": 3,
+        "sizes": [
+          100,
+          1000,
+          10000
+        ],
+        "records": [
+          {
+            "units": 100,
+            "elements_approx": 300,
+            "operations": {
+              "ordinary_eager_parse": {
+                "samples_ms": [
+                  3.7538320000000027,
+                  4.897842999999995,
+                  3.4305860000000052
+                ],
+                "median_ms": 3.7538320000000027,
+                "output_hash": "9ed0aaa5825b7781154c814d172c3aaf5427da1008487fe8ea390d2b0f0087c9"
+              },
+              "table_heavy_document_parse": {
+                "samples_ms": [
+                  8.505183000000002,
+                  11.20540299999999,
+                  8.33915900000001
+                ],
+                "median_ms": 8.505183000000002,
+                "output_hash": "b2b0f1ffbd7c94b9da0de7b9f71a0a5d94ee3c0bc8eac7b0ac7a0d989a42b82c"
+              },
+              "table_context_fragment_parse": {
+                "samples_ms": [
+                  4.697850000000017,
+                  4.376103999999998,
+                  3.7799019999999928
+                ],
+                "median_ms": 4.376103999999998,
+                "output_hash": "4f6b1c8a7ffa918c8c97ca637254c9f3d22968adf6bcd6a94270a7ea92d15b3c"
+              },
+              "innerHTML_replacement": {
+                "samples_ms": [
+                  3.881413999999978,
+                  4.116557999999998,
+                  5.248320000000007
+                ],
+                "median_ms": 4.116557999999998,
+                "output_hash": "9e8cb037d58baf0747de62ce3699515a96098c4e0c17d51c1772dfff1e4c0422"
+              },
+              "repeated_innerHTML_replacement": {
+                "samples_ms": [
+                  7.125465999999989,
+                  6.239789000000002,
+                  7.582915000000014
+                ],
+                "median_ms": 7.125465999999989,
+                "output_hash": "9e8cb037d58baf0747de62ce3699515a96098c4e0c17d51c1772dfff1e4c0422"
+              },
+              "outerHTML_replacement": {
+                "samples_ms": [
+                  2.9342860000000144,
+                  2.871034999999978,
+                  2.5507479999999987
+                ],
+                "median_ms": 2.871034999999978,
+                "output_hash": "07f68f9cd31168a72b5521b58ddc82915c73153bd2ed99d921140c0fee005632"
+              },
+              "large_row_insertion": {
+                "samples_ms": [
+                  0.5551399999999944,
+                  1.3616560000000106,
+                  0.18079300000002263
+                ],
+                "median_ms": 0.5551399999999944,
+                "output_hash": "2fcd5c20d51c5b02c1e9d88792f96b31e08de3b9bc97694bd2dbbbfd9122c274"
+              },
+              "serialization": {
+                "samples_ms": [
+                  2.72793200000001,
+                  2.6734710000000064,
+                  2.8718439999999816
+                ],
+                "median_ms": 2.72793200000001,
+                "output_hash": "356c9341534788ce37bc7078c16e2ea307850ed12cc42dca22be10c151c6d6ad"
+              }
+            },
+            "memory": {
+              "ordinary_parse": {
+                "transient_heap_delta_bytes": [
+                  167464,
+                  165560,
+                  194040
+                ],
+                "post_gc_retained_heap_delta_bytes": [
+                  -75776,
+                  -13864,
+                  -83504
+                ],
+                "rss_bytes": 90087424
+              },
+              "table_context_fragment_parse": {
+                "transient_heap_delta_bytes": [
+                  445408,
+                  441616,
+                  441616
+                ],
+                "post_gc_retained_heap_delta_bytes": [
+                  2736,
+                  1296,
+                  1296
+                ],
+                "rss_bytes": 90087424
+              },
+              "repeated_innerHTML_replacement": {
+                "transient_heap_delta_bytes": [
+                  1979888,
+                  2008432,
+                  1981640
+                ],
+                "post_gc_retained_heap_delta_bytes": [
+                  2728,
+                  34696,
+                  23784
+                ],
+                "rss_bytes": 90218496
+              }
+            }
+          },
+          {
+            "units": 1000,
+            "elements_approx": 3000,
+            "operations": {
+              "ordinary_eager_parse": {
+                "samples_ms": [
+                  25.998475999999926,
+                  21.017321000000038,
+                  17.434142000000065
+                ],
+                "median_ms": 21.017321000000038,
+                "output_hash": "8ccff3db11bc147907f2c63c806a0bb6931ff0f8f722dabd86880e109bdd2187"
+              },
+              "table_heavy_document_parse": {
+                "samples_ms": [
+                  46.70226100000002,
+                  37.61646799999994,
+                  62.55853300000001
+                ],
+                "median_ms": 46.70226100000002,
+                "output_hash": "b8c8951c412b058f5aff235c28c5db61bfdae06b0d22203c76eebe5dedde6f57"
+              },
+              "table_context_fragment_parse": {
+                "samples_ms": [
+                  46.053259000000025,
+                  35.464286000000016,
+                  34.19969200000003
+                ],
+                "median_ms": 35.464286000000016,
+                "output_hash": "21255e55e9bab73f34fa4337d03efde23df9d258940b5d62a4a23435f8238373"
+              },
+              "innerHTML_replacement": {
+                "samples_ms": [
+                  40.29697800000008,
+                  32.1281929999999,
+                  35.993406999999934
+                ],
+                "median_ms": 35.993406999999934,
+                "output_hash": "b7f96cf117571b176fee98e19241050d5c111176a9d94077387f6d3bf0a7ef76"
+              },
+              "repeated_innerHTML_replacement": {
+                "samples_ms": [
+                  87.54918999999995,
+                  78.70748200000003,
+                  109.42641700000013
+                ],
+                "median_ms": 87.54918999999995,
+                "output_hash": "b7f96cf117571b176fee98e19241050d5c111176a9d94077387f6d3bf0a7ef76"
+              },
+              "outerHTML_replacement": {
+                "samples_ms": [
+                  25.426015000000007,
+                  34.99458800000002,
+                  23.421756999999843
+                ],
+                "median_ms": 25.426015000000007,
+                "output_hash": "d0ee3768c249878a63ade3d8ceaf1903856f28c209746bbe0634e4cf1afd47e8"
+              },
+              "large_row_insertion": {
+                "samples_ms": [
+                  2.1313809999999194,
+                  1.8906460000000607,
+                  1.7212130000000343
+                ],
+                "median_ms": 1.8906460000000607,
+                "output_hash": "0fe4a919631352ca9ff4d24bc999fd925e09fecb9ddf88e8ea29011ce374847c"
+              },
+              "serialization": {
+                "samples_ms": [
+                  23.238344000000097,
+                  20.782605999999987,
+                  21.5395410000001
+                ],
+                "median_ms": 21.5395410000001,
+                "output_hash": "82339e45b2c71970c279c676310bd5710c36a6aa9e60cc4484c364cb58c9d9e8"
+              }
+            },
+            "memory": {
+              "ordinary_parse": {
+                "transient_heap_delta_bytes": [
+                  1693808,
+                  1696896,
+                  1693848
+                ],
+                "post_gc_retained_heap_delta_bytes": [
+                  -115088,
+                  3536,
+                  776
+                ],
+                "rss_bytes": 161595392
+              },
+              "table_context_fragment_parse": {
+                "transient_heap_delta_bytes": [
+                  4240200,
+                  4242424,
+                  4063696
+                ],
+                "post_gc_retained_heap_delta_bytes": [
+                  2224,
+                  11784,
+                  39096
+                ],
+                "rss_bytes": 161595392
+              },
+              "repeated_innerHTML_replacement": {
+                "transient_heap_delta_bytes": [
+                  19062752,
+                  18590416,
+                  18774712
+                ],
+                "post_gc_retained_heap_delta_bytes": [
+                  61960,
+                  46080,
+                  78400
+                ],
+                "rss_bytes": 167927808
+              }
+            }
+          },
+          {
+            "units": 10000,
+            "elements_approx": 30000,
+            "operations": {
+              "ordinary_eager_parse": {
+                "samples_ms": [
+                  135.98366400000032,
+                  124.88245199999983,
+                  145.24878099999978
+                ],
+                "median_ms": 135.98366400000032,
+                "output_hash": "10c7c63a0d03c22e7b814989c52a4fdef7d7a6b5df549d08df28be1a2b08803c"
+              },
+              "table_heavy_document_parse": {
+                "samples_ms": [
+                  366.3067769999998,
+                  309.95820200000026,
+                  314.2074339999999
+                ],
+                "median_ms": 314.2074339999999,
+                "output_hash": "e9982d55fe1ca4108c2fcf2cbc3e91925085439f3b689ae5c06cb133718a6142"
+              },
+              "table_context_fragment_parse": {
+                "samples_ms": [
+                  395.108209,
+                  285.06489299999976,
+                  282.8600919999999
+                ],
+                "median_ms": 285.06489299999976,
+                "output_hash": "fed4857f4dea142e18d6e6ba20338fa0879935620283ff291f1140039106c4d1"
+              },
+              "innerHTML_replacement": {
+                "samples_ms": [
+                  306.1156069999997,
+                  297.8834990000005,
+                  292.01682600000004
+                ],
+                "median_ms": 297.8834990000005,
+                "output_hash": "cc05a518d94a29ed5e891cc8c98cf7a5aab9a24d1e4a132044e41510abe0e85d"
+              },
+              "repeated_innerHTML_replacement": {
+                "samples_ms": [
+                  767.7856489999995,
+                  1262.9386520000007,
+                  887.1790829999991
+                ],
+                "median_ms": 887.1790829999991,
+                "output_hash": "cc05a518d94a29ed5e891cc8c98cf7a5aab9a24d1e4a132044e41510abe0e85d"
+              },
+              "outerHTML_replacement": {
+                "samples_ms": [
+                  294.8994820000007,
+                  273.25118799999836,
+                  291.7589310000003
+                ],
+                "median_ms": 291.7589310000003,
+                "output_hash": "80bcbcbb5d2f24107a8847056b3cac57cfc6371ac26b414c9c084f01b12a3d4c"
+              },
+              "large_row_insertion": {
+                "samples_ms": [
+                  13.431916999999885,
+                  55.6744749999998,
+                  54.602584000000206
+                ],
+                "median_ms": 54.602584000000206,
+                "output_hash": "4401507459d173dffb5ce1e641935bcbf4edcb6b561ed859c07ba13c212c35c6"
+              },
+              "serialization": {
+                "samples_ms": [
+                  623.1341510000002,
+                  508.55543000000216,
+                  417.7014210000016
+                ],
+                "median_ms": 508.55543000000216,
+                "output_hash": "7062bc229910b29176fbd2ccefdd684a9f88f7d967fa579a5ae587fe8ef76a38"
+              }
+            },
+            "memory": {
+              "ordinary_parse": {
+                "transient_heap_delta_bytes": [
+                  15706864,
+                  15997440,
+                  15724480
+                ],
+                "post_gc_retained_heap_delta_bytes": [
+                  -138240,
+                  77400,
+                  51040
+                ],
+                "rss_bytes": 527527936
+              },
+              "table_context_fragment_parse": {
+                "transient_heap_delta_bytes": [
+                  24335528,
+                  23783152,
+                  23836272
+                ],
+                "post_gc_retained_heap_delta_bytes": [
+                  101624,
+                  22264,
+                  62664
+                ],
+                "rss_bytes": 527659008
+              },
+              "repeated_innerHTML_replacement": {
+                "transient_heap_delta_bytes": [
+                  53004680,
+                  67867344,
+                  69098512
+                ],
+                "post_gc_retained_heap_delta_bytes": [
+                  -967728,
+                  117064,
+                  137920
+                ],
+                "rss_bytes": 523190272
+              }
+            }
+          }
+        ]
+      },
+      "candidate": {
+        "runtime": {
+          "node": "v26.15.0",
+          "platform": "linux",
+          "arch": "x64",
+          "flags": [
+            "--expose-gc"
+          ]
+        },
+        "warmups": 1,
+        "trials": 3,
+        "sizes": [
+          100,
+          1000,
+          10000
+        ],
+        "records": [
+          {
+            "units": 100,
+            "elements_approx": 300,
+            "operations": {
+              "ordinary_eager_parse": {
+                "samples_ms": [
+                  3.5783090000000044,
+                  4.497946000000013,
+                  3.475436000000002
+                ],
+                "median_ms": 3.5783090000000044,
+                "output_hash": "9ed0aaa5825b7781154c814d172c3aaf5427da1008487fe8ea390d2b0f0087c9"
+              },
+              "table_heavy_document_parse": {
+                "samples_ms": [
+                  8.807579000000004,
+                  7.784278999999998,
+                  5.81877200000001
+                ],
+                "median_ms": 7.784278999999998,
+                "output_hash": "b2b0f1ffbd7c94b9da0de7b9f71a0a5d94ee3c0bc8eac7b0ac7a0d989a42b82c"
+              },
+              "table_context_fragment_parse": {
+                "samples_ms": [
+                  6.157297999999997,
+                  5.219099999999997,
+                  9.085474000000005
+                ],
+                "median_ms": 6.157297999999997,
+                "output_hash": "2ba14bf2eb846866357e2eab2ef4076bf61f65318e3cf0e384e734bcd53cc7b8"
+              },
+              "innerHTML_replacement": {
+                "samples_ms": [
+                  5.324992000000009,
+                  6.163878000000011,
+                  5.258371000000011
+                ],
+                "median_ms": 5.324992000000009,
+                "output_hash": "356c9341534788ce37bc7078c16e2ea307850ed12cc42dca22be10c151c6d6ad"
+              },
+              "repeated_innerHTML_replacement": {
+                "samples_ms": [
+                  6.498545000000007,
+                  6.188817999999998,
+                  8.66564600000001
+                ],
+                "median_ms": 6.498545000000007,
+                "output_hash": "356c9341534788ce37bc7078c16e2ea307850ed12cc42dca22be10c151c6d6ad"
+              },
+              "outerHTML_replacement": {
+                "samples_ms": [
+                  4.10319800000002,
+                  2.8199339999999893,
+                  4.381704000000013
+                ],
+                "median_ms": 4.10319800000002,
+                "output_hash": "07f68f9cd31168a72b5521b58ddc82915c73153bd2ed99d921140c0fee005632"
+              },
+              "large_row_insertion": {
+                "samples_ms": [
+                  0.5892309999999839,
+                  2.0016779999999983,
+                  1.2510339999999758
+                ],
+                "median_ms": 1.2510339999999758,
+                "output_hash": "2fcd5c20d51c5b02c1e9d88792f96b31e08de3b9bc97694bd2dbbbfd9122c274"
+              },
+              "serialization": {
+                "samples_ms": [
+                  5.418693999999988,
+                  2.804134000000005,
+                  3.0783289999999965
+                ],
+                "median_ms": 3.0783289999999965,
+                "output_hash": "356c9341534788ce37bc7078c16e2ea307850ed12cc42dca22be10c151c6d6ad"
+              }
+            },
+            "memory": {
+              "ordinary_parse": {
+                "transient_heap_delta_bytes": [
+                  179520,
+                  177600,
+                  197656
+                ],
+                "post_gc_retained_heap_delta_bytes": [
+                  -66240,
+                  -65376,
+                  16
+                ],
+                "rss_bytes": 93192192
+              },
+              "table_context_fragment_parse": {
+                "transient_heap_delta_bytes": [
+                  478512,
+                  474680,
+                  460424
+                ],
+                "post_gc_retained_heap_delta_bytes": [
+                  -5536,
+                  4680,
+                  1472
+                ],
+                "rss_bytes": 95027200
+              },
+              "repeated_innerHTML_replacement": {
+                "transient_heap_delta_bytes": [
+                  1963608,
+                  1910072,
+                  1911488
+                ],
+                "post_gc_retained_heap_delta_bytes": [
+                  36272,
+                  -32,
+                  2096
+                ],
+                "rss_bytes": 95158272
+              }
+            }
+          },
+          {
+            "units": 1000,
+            "elements_approx": 3000,
+            "operations": {
+              "ordinary_eager_parse": {
+                "samples_ms": [
+                  38.25446199999999,
+                  22.841848000000027,
+                  17.86993199999995
+                ],
+                "median_ms": 22.841848000000027,
+                "output_hash": "8ccff3db11bc147907f2c63c806a0bb6931ff0f8f722dabd86880e109bdd2187"
+              },
+              "table_heavy_document_parse": {
+                "samples_ms": [
+                  38.696721000000025,
+                  52.63183700000002,
+                  46.637522000000104
+                ],
+                "median_ms": 46.637522000000104,
+                "output_hash": "b8c8951c412b058f5aff235c28c5db61bfdae06b0d22203c76eebe5dedde6f57"
+              },
+              "table_context_fragment_parse": {
+                "samples_ms": [
+                  34.01352099999997,
+                  36.158952,
+                  42.04944499999999
+                ],
+                "median_ms": 36.158952,
+                "output_hash": "495a3540bd1b76434a0f08b82546011bced8a3170f08bdcf501bfc3fc04a1453"
+              },
+              "innerHTML_replacement": {
+                "samples_ms": [
+                  35.517079999999964,
+                  40.890772999999854,
+                  29.022566000000097
+                ],
+                "median_ms": 35.517079999999964,
+                "output_hash": "82339e45b2c71970c279c676310bd5710c36a6aa9e60cc4484c364cb58c9d9e8"
+              },
+              "repeated_innerHTML_replacement": {
+                "samples_ms": [
+                  78.40839100000017,
+                  98.58317799999986,
+                  78.30824899999993
+                ],
+                "median_ms": 78.40839100000017,
+                "output_hash": "82339e45b2c71970c279c676310bd5710c36a6aa9e60cc4484c364cb58c9d9e8"
+              },
+              "outerHTML_replacement": {
+                "samples_ms": [
+                  29.19700899999998,
+                  33.714066,
+                  20.34448899999984
+                ],
+                "median_ms": 29.19700899999998,
+                "output_hash": "d0ee3768c249878a63ade3d8ceaf1903856f28c209746bbe0634e4cf1afd47e8"
+              },
+              "large_row_insertion": {
+                "samples_ms": [
+                  3.027908000000025,
+                  2.282803000000058,
+                  1.9753880000000663
+                ],
+                "median_ms": 2.282803000000058,
+                "output_hash": "0fe4a919631352ca9ff4d24bc999fd925e09fecb9ddf88e8ea29011ce374847c"
+              },
+              "serialization": {
+                "samples_ms": [
+                  20.046824000000015,
+                  19.781469000000016,
+                  21.600543000000016
+                ],
+                "median_ms": 20.046824000000015,
+                "output_hash": "82339e45b2c71970c279c676310bd5710c36a6aa9e60cc4484c364cb58c9d9e8"
+              }
+            },
+            "memory": {
+              "ordinary_parse": {
+                "transient_heap_delta_bytes": [
+                  1799960,
+                  1815192,
+                  1815160
+                ],
+                "post_gc_retained_heap_delta_bytes": [
+                  -193088,
+                  2128,
+                  2096
+                ],
+                "rss_bytes": 166862848
+              },
+              "table_context_fragment_parse": {
+                "transient_heap_delta_bytes": [
+                  4569104,
+                  4584272,
+                  4552136
+                ],
+                "post_gc_retained_heap_delta_bytes": [
+                  4752,
+                  11888,
+                  46760
+                ],
+                "rss_bytes": 166866944
+              },
+              "repeated_innerHTML_replacement": {
+                "transient_heap_delta_bytes": [
+                  18365840,
+                  18518360,
+                  18324808
+                ],
+                "post_gc_retained_heap_delta_bytes": [
+                  61824,
+                  47912,
+                  78016
+                ],
+                "rss_bytes": 167878656
+              }
+            }
+          },
+          {
+            "units": 10000,
+            "elements_approx": 30000,
+            "operations": {
+              "ordinary_eager_parse": {
+                "samples_ms": [
+                  133.421194,
+                  126.79973800000016,
+                  158.2062390000001
+                ],
+                "median_ms": 133.421194,
+                "output_hash": "10c7c63a0d03c22e7b814989c52a4fdef7d7a6b5df549d08df28be1a2b08803c"
+              },
+              "table_heavy_document_parse": {
+                "samples_ms": [
+                  365.5136990000001,
+                  338.0213510000003,
+                  468.24975600000016
+                ],
+                "median_ms": 365.5136990000001,
+                "output_hash": "e9982d55fe1ca4108c2fcf2cbc3e91925085439f3b689ae5c06cb133718a6142"
+              },
+              "table_context_fragment_parse": {
+                "samples_ms": [
+                  407.9296999999997,
+                  542.3279030000003,
+                  289.54871399999956
+                ],
+                "median_ms": 407.9296999999997,
+                "output_hash": "1a50945934499fe9c36a792a752582db48c3dc46b5a02f3cefdde643c9acc2d8"
+              },
+              "innerHTML_replacement": {
+                "samples_ms": [
+                  440.5700459999998,
+                  344.20525,
+                  311.4741730000005
+                ],
+                "median_ms": 344.20525,
+                "output_hash": "7062bc229910b29176fbd2ccefdd684a9f88f7d967fa579a5ae587fe8ef76a38"
+              },
+              "repeated_innerHTML_replacement": {
+                "samples_ms": [
+                  1193.496509999999,
+                  867.5452600000008,
+                  1395.351256
+                ],
+                "median_ms": 1193.496509999999,
+                "output_hash": "7062bc229910b29176fbd2ccefdd684a9f88f7d967fa579a5ae587fe8ef76a38"
+              },
+              "outerHTML_replacement": {
+                "samples_ms": [
+                  309.8907330000002,
+                  291.44002999999975,
+                  425.8076519999995
+                ],
+                "median_ms": 309.8907330000002,
+                "output_hash": "80bcbcbb5d2f24107a8847056b3cac57cfc6371ac26b414c9c084f01b12a3d4c"
+              },
+              "large_row_insertion": {
+                "samples_ms": [
+                  66.97730299999967,
+                  75.26918099999966,
+                  68.28013699999974
+                ],
+                "median_ms": 68.28013699999974,
+                "output_hash": "4401507459d173dffb5ce1e641935bcbf4edcb6b561ed859c07ba13c212c35c6"
+              },
+              "serialization": {
+                "samples_ms": [
+                  295.74670100000003,
+                  359.28003799999897,
+                  325.28245700000116
+                ],
+                "median_ms": 325.28245700000116,
+                "output_hash": "7062bc229910b29176fbd2ccefdd684a9f88f7d967fa579a5ae587fe8ef76a38"
+              }
+            },
+            "memory": {
+              "ordinary_parse": {
+                "transient_heap_delta_bytes": [
+                  17602224,
+                  17505104,
+                  17257888
+                ],
+                "post_gc_retained_heap_delta_bytes": [
+                  -140960,
+                  88792,
+                  -10816
+                ],
+                "rss_bytes": 691609600
+              },
+              "table_context_fragment_parse": {
+                "transient_heap_delta_bytes": [
+                  26090456,
+                  25971960,
+                  26033904
+                ],
+                "post_gc_retained_heap_delta_bytes": [
+                  87144,
+                  17264,
+                  84984
+                ],
+                "rss_bytes": 691609600
+              },
+              "repeated_innerHTML_replacement": {
+                "transient_heap_delta_bytes": [
+                  50534472,
+                  83001608,
+                  82962984
+                ],
+                "post_gc_retained_heap_delta_bytes": [
+                  -974920,
+                  127448,
+                  128648
+                ],
+                "rss_bytes": 695672832
+              }
+            }
+          }
+        ]
+      }
+    },
+    "paired_10000_units": {
+      "units": 10000,
+      "warmups": 2,
+      "trials": 7,
+      "records": {
+        "ordinary_eager_parse": {
+          "samples_ms": {
+            "DOM03.2": [
+              179.1137859999999,
+              183.57113200000003,
+              123.89085699999987,
+              184.84403599999996,
+              134.22815500000024,
+              192.0470250000003,
+              123.46122799999966
+            ],
+            "DOM03.3": [
+              187.8264039999999,
+              182.93031900000005,
+              186.20842199999993,
+              177.37136299999975,
+              222.64389200000005,
+              186.69516199999998,
+              193.50841300000002
+            ]
+          },
+          "median_ms": {
+            "DOM03.2": 179.1137859999999,
+            "DOM03.3": 186.69516199999998
+          },
+          "output": {
+            "DOM03.2": {
+              "chars": 288890,
+              "sha256": "10c7c63a0d03c22e7b814989c52a4fdef7d7a6b5df549d08df28be1a2b08803c"
+            },
+            "DOM03.3": {
+              "chars": 288890,
+              "sha256": "10c7c63a0d03c22e7b814989c52a4fdef7d7a6b5df549d08df28be1a2b08803c"
+            }
+          }
+        },
+        "table_heavy_document_parse": {
+          "samples_ms": {
+            "DOM03.2": [
+              378.2419890000001,
+              471.1840659999998,
+              360.36436499999945,
+              415.12419800000134,
+              357.96396900000036,
+              451.3428070000009,
+              353.13482699999986
+            ],
+            "DOM03.3": [
+              393.9598650000007,
+              410.6233320000001,
+              382.5104359999996,
+              430.4274089999999,
+              384.93937300000107,
+              435.95777499999895,
+              392.8688239999992
+            ]
+          },
+          "median_ms": {
+            "DOM03.2": 378.2419890000001,
+            "DOM03.3": 393.9598650000007
+          },
+          "output": {
+            "DOM03.2": {
+              "chars": 517823,
+              "sha256": "e9982d55fe1ca4108c2fcf2cbc3e91925085439f3b689ae5c06cb133718a6142"
+            },
+            "DOM03.3": {
+              "chars": 517823,
+              "sha256": "e9982d55fe1ca4108c2fcf2cbc3e91925085439f3b689ae5c06cb133718a6142"
+            }
+          }
+        },
+        "table_context_fragment_parse": {
+          "samples_ms": {
+            "DOM03.2": [
+              361.653499,
+              423.71849199999997,
+              379.7680440000004,
+              436.8137109999989,
+              346.08299199999965,
+              389.3207760000005,
+              405.4060830000017
+            ],
+            "DOM03.3": [
+              449.78640799999994,
+              391.95262600000024,
+              448.15379700000085,
+              394.5282959999986,
+              443.14843199999814,
+              393.30124200000137,
+              430.77540600000066
+            ]
+          },
+          "median_ms": {
+            "DOM03.2": 389.3207760000005,
+            "DOM03.3": 430.77540600000066
+          },
+          "output": {
+            "DOM03.2": {
+              "chars": 517780,
+              "sha256": "fed4857f4dea142e18d6e6ba20338fa0879935620283ff291f1140039106c4d1"
+            },
+            "DOM03.3": {
+              "chars": 517795,
+              "sha256": "1a50945934499fe9c36a792a752582db48c3dc46b5a02f3cefdde643c9acc2d8"
+            }
+          }
+        },
+        "innerHTML_replacement": {
+          "samples_ms": {
+            "DOM03.2": [
+              411.89897700000074,
+              474.68284199999835,
+              308.7058900000011,
+              334.5197920000028,
+              382.31581299999743,
+              319.8081620000012,
+              358.57868099999905
+            ],
+            "DOM03.3": [
+              417.40826200000083,
+              847.2385990000002,
+              326.0540209999999,
+              301.10109499999817,
+              381.87550399999964,
+              291.1404360000015,
+              348.81375500000286
+            ]
+          },
+          "median_ms": {
+            "DOM03.2": 358.57868099999905,
+            "DOM03.3": 348.81375500000286
+          },
+          "output": {
+            "DOM03.2": {
+              "chars": 7,
+              "sha256": "05409cbaff4b744378ed6c3d98ff611415f03df5b44656bbd87d97420b22004d"
+            },
+            "DOM03.3": {
+              "chars": 7,
+              "sha256": "3c5d9395525317f12bcc3431f95c511da4590ab37d07ff4a40f337dbb30df9d0"
+            }
+          }
+        },
+        "repeated_innerHTML_replacement": {
+          "samples_ms": {
+            "DOM03.2": [
+              862.266595000001,
+              912.1311550000028,
+              971.8188420000006,
+              1148.1120149999988,
+              1244.1364229999963,
+              1231.5352899999998,
+              1213.2995299999966
+            ],
+            "DOM03.3": [
+              863.0666100000017,
+              793.254490000003,
+              918.1434200000003,
+              954.0989029999982,
+              1213.8967800000028,
+              1251.0974669999996,
+              1108.8092780000006
+            ]
+          },
+          "median_ms": {
+            "DOM03.2": 1148.1120149999988,
+            "DOM03.3": 954.0989029999982
+          },
+          "output": {
+            "DOM03.2": {
+              "chars": 7,
+              "sha256": "05409cbaff4b744378ed6c3d98ff611415f03df5b44656bbd87d97420b22004d"
+            },
+            "DOM03.3": {
+              "chars": 7,
+              "sha256": "3c5d9395525317f12bcc3431f95c511da4590ab37d07ff4a40f337dbb30df9d0"
+            }
+          }
+        },
+        "outerHTML_replacement": {
+          "samples_ms": {
+            "DOM03.2": [
+              592.5048719999977,
+              544.5868499999997,
+              450.8112949999995,
+              397.4586890000064,
+              443.74055000000226,
+              407.2497779999976,
+              436.2597840000017
+            ],
+            "DOM03.3": [
+              586.3694739999992,
+              671.8438490000044,
+              450.95917799999734,
+              409.441178999994,
+              455.63010100000247,
+              443.6208570000017,
+              445.26710900000035
+            ]
+          },
+          "median_ms": {
+            "DOM03.2": 443.74055000000226,
+            "DOM03.3": 450.95917799999734
+          },
+          "output": {
+            "DOM03.2": {
+              "chars": 517828,
+              "sha256": "c1bd562c5605491dc6dadc4b7d4cc0df3f3735ce0f0d485a1aa8dc2a099bb60f"
+            },
+            "DOM03.3": {
+              "chars": 517828,
+              "sha256": "c1bd562c5605491dc6dadc4b7d4cc0df3f3735ce0f0d485a1aa8dc2a099bb60f"
+            }
+          }
+        },
+        "serialization": {
+          "samples_ms": {
+            "DOM03.2": [
+              413.47671999999875,
+              416.39305700000114,
+              419.91841600000043,
+              423.72835900000064,
+              405.63122699999803,
+              415.69956299999467,
+              441.72125999999844
+            ],
+            "DOM03.3": [
+              396.9761379999982,
+              462.95329499999934,
+              414.49656899999536,
+              436.10472100000334,
+              418.69708099999843,
+              437.0322190000006,
+              416.45125800000096
+            ]
+          },
+          "median_ms": {
+            "DOM03.2": 416.39305700000114,
+            "DOM03.3": 418.69708099999843
+          },
+          "output": {
+            "DOM03.2": {
+              "chars": 517810,
+              "sha256": "7062bc229910b29176fbd2ccefdd684a9f88f7d967fa579a5ae587fe8ef76a38"
+            },
+            "DOM03.3": {
+              "chars": 517810,
+              "sha256": "7062bc229910b29176fbd2ccefdd684a9f88f7d967fa579a5ae587fe8ef76a38"
+            }
+          }
+        },
+        "large_row_insertion": {
+          "samples_ms": {
+            "DOM03.2": [
+              390.4166100000002,
+              340.9178350000002,
+              316.37774699999136,
+              359.4202760000044,
+              313.9020690000034,
+              339.04512499998964,
+              316.7182360000006
+            ],
+            "DOM03.3": [
+              382.91328399999475,
+              297.4312079999945,
+              367.86135099999956,
+              290.487942000007,
+              376.12480200000573,
+              304.75414599999203,
+              364.0208249999996
+            ]
+          },
+          "median_ms": {
+            "DOM03.2": 339.04512499998964,
+            "DOM03.3": 364.0208249999996
+          },
+          "output": {
+            "DOM03.2": {
+              "chars": 7,
+              "sha256": "4401507459d173dffb5ce1e641935bcbf4edcb6b561ed859c07ba13c212c35c6"
+            },
+            "DOM03.3": {
+              "chars": 7,
+              "sha256": "4401507459d173dffb5ce1e641935bcbf4edcb6b561ed859c07ba13c212c35c6"
+            }
+          }
+        }
+      }
+    },
+    "notes": "Three-trial process-separated measurements were noisy. In the paired seven-trial 10000-unit run, baseline and candidate timing ranges overlapped for all measured operations.",
+    "candidate": {
+      "runtime": {
+        "node": "v26.15.0",
+        "platform": "linux",
+        "arch": "x64",
+        "flags": [
+          "--expose-gc"
+        ]
+      },
+      "warmups": 1,
+      "trials": 3,
+      "sizes": [
+        100,
+        1000,
+        10000
+      ],
+      "records": [
+        {
+          "units": 100,
+          "elements_approx": 300,
+          "operations": {
+            "ordinary_eager_parse": {
+              "samples_ms": [
+                4.417344999999997,
+                4.576017000000007,
+                3.951736000000011
+              ],
+              "median_ms": 4.417344999999997,
+              "output_hash": "9ed0aaa5825b7781154c814d172c3aaf5427da1008487fe8ea390d2b0f0087c9"
+            },
+            "table_heavy_document_parse": {
+              "samples_ms": [
+                8.672995999999998,
+                7.790207999999993,
+                6.370321999999987
+              ],
+              "median_ms": 7.790207999999993,
+              "output_hash": "b2b0f1ffbd7c94b9da0de7b9f71a0a5d94ee3c0bc8eac7b0ac7a0d989a42b82c"
+            },
+            "table_context_fragment_parse": {
+              "samples_ms": [
+                6.658986999999996,
+                5.835942000000017,
+                10.43190899999999
+              ],
+              "median_ms": 6.658986999999996,
+              "output_hash": "2ba14bf2eb846866357e2eab2ef4076bf61f65318e3cf0e384e734bcd53cc7b8"
+            },
+            "innerHTML_replacement": {
+              "samples_ms": [
+                17.337159999999983,
+                7.387331000000017,
+                7.934491000000008
+              ],
+              "median_ms": 7.934491000000008,
+              "output_hash": "356c9341534788ce37bc7078c16e2ea307850ed12cc42dca22be10c151c6d6ad"
+            },
+            "repeated_innerHTML_replacement": {
+              "samples_ms": [
+                21.478789999999947,
+                23.726853000000006,
+                22.78331499999996
+              ],
+              "median_ms": 22.78331499999996,
+              "output_hash": "356c9341534788ce37bc7078c16e2ea307850ed12cc42dca22be10c151c6d6ad"
+            },
+            "outerHTML_replacement": {
+              "samples_ms": [
+                11.42688800000002,
+                7.819979000000046,
+                10.142553999999961
+              ],
+              "median_ms": 10.142553999999961,
+              "output_hash": "07f68f9cd31168a72b5521b58ddc82915c73153bd2ed99d921140c0fee005632"
+            },
+            "large_row_insertion": {
+              "samples_ms": [
+                0.8179450000000088,
+                1.1072419999999852,
+                1.1358920000000126
+              ],
+              "median_ms": 1.1072419999999852,
+              "output_hash": "2fcd5c20d51c5b02c1e9d88792f96b31e08de3b9bc97694bd2dbbbfd9122c274"
+            },
+            "serialization": {
+              "samples_ms": [
+                11.562220999999965,
+                3.206600999999978,
+                2.6281910000000153
+              ],
+              "median_ms": 3.206600999999978,
+              "output_hash": "356c9341534788ce37bc7078c16e2ea307850ed12cc42dca22be10c151c6d6ad"
+            }
+          },
+          "memory": {
+            "ordinary_parse": {
+              "transient_heap_delta_bytes": [
+                201192,
+                206080,
+                197656
+              ],
+              "post_gc_retained_heap_delta_bytes": [
+                -160144,
+                1432,
+                48
+              ],
+              "rss_bytes": 97837056
+            },
+            "table_context_fragment_parse": {
+              "transient_heap_delta_bytes": [
+                479912,
+                477576,
+                478088
+              ],
+              "post_gc_retained_heap_delta_bytes": [
+                2784,
+                2456,
+                2264
+              ],
+              "rss_bytes": 97837056
+            },
+            "repeated_innerHTML_replacement": {
+              "transient_heap_delta_bytes": [
+                1913504,
+                1911104,
+                1910200
+              ],
+              "post_gc_retained_heap_delta_bytes": [
+                19624,
+                680,
+                776
+              ],
+              "rss_bytes": 97837056
+            }
+          }
+        },
+        {
+          "units": 1000,
+          "elements_approx": 3000,
+          "operations": {
+            "ordinary_eager_parse": {
+              "samples_ms": [
+                47.29325300000005,
+                37.90670299999999,
+                25.79142200000001
+              ],
+              "median_ms": 37.90670299999999,
+              "output_hash": "8ccff3db11bc147907f2c63c806a0bb6931ff0f8f722dabd86880e109bdd2187"
+            },
+            "table_heavy_document_parse": {
+              "samples_ms": [
+                44.67491300000006,
+                39.440192000000025,
+                45.27497400000016
+              ],
+              "median_ms": 44.67491300000006,
+              "output_hash": "b8c8951c412b058f5aff235c28c5db61bfdae06b0d22203c76eebe5dedde6f57"
+            },
+            "table_context_fragment_parse": {
+              "samples_ms": [
+                81.2940709999998,
+                32.88861699999984,
+                41.734245999999985
+              ],
+              "median_ms": 41.734245999999985,
+              "output_hash": "495a3540bd1b76434a0f08b82546011bced8a3170f08bdcf501bfc3fc04a1453"
+            },
+            "innerHTML_replacement": {
+              "samples_ms": [
+                50.26777900000002,
+                38.41070300000001,
+                49.230939000000035
+              ],
+              "median_ms": 49.230939000000035,
+              "output_hash": "82339e45b2c71970c279c676310bd5710c36a6aa9e60cc4484c364cb58c9d9e8"
+            },
+            "repeated_innerHTML_replacement": {
+              "samples_ms": [
+                97.49624999999992,
+                124.27958100000001,
+                117.46151099999997
+              ],
+              "median_ms": 117.46151099999997,
+              "output_hash": "82339e45b2c71970c279c676310bd5710c36a6aa9e60cc4484c364cb58c9d9e8"
+            },
+            "outerHTML_replacement": {
+              "samples_ms": [
+                37.23880099999997,
+                51.50577199999998,
+                27.411293000000114
+              ],
+              "median_ms": 37.23880099999997,
+              "output_hash": "d0ee3768c249878a63ade3d8ceaf1903856f28c209746bbe0634e4cf1afd47e8"
+            },
+            "large_row_insertion": {
+              "samples_ms": [
+                7.3523110000001,
+                6.320150999999896,
+                3.5945889999998144
+              ],
+              "median_ms": 6.320150999999896,
+              "output_hash": "0fe4a919631352ca9ff4d24bc999fd925e09fecb9ddf88e8ea29011ce374847c"
+            },
+            "serialization": {
+              "samples_ms": [
+                25.06661899999972,
+                20.296186999999918,
+                21.29428599999983
+              ],
+              "median_ms": 21.29428599999983,
+              "output_hash": "82339e45b2c71970c279c676310bd5710c36a6aa9e60cc4484c364cb58c9d9e8"
+            }
+          },
+          "memory": {
+            "ordinary_parse": {
+              "transient_heap_delta_bytes": [
+                1861816,
+                1835600,
+                1780112
+              ],
+              "post_gc_retained_heap_delta_bytes": [
+                -135432,
+                39208,
+                0
+              ],
+              "rss_bytes": 167968768
+            },
+            "table_context_fragment_parse": {
+              "transient_heap_delta_bytes": [
+                4601928,
+                4605720,
+                4407312
+              ],
+              "post_gc_retained_heap_delta_bytes": [
+                -33688,
+                41072,
+                -4000
+              ],
+              "rss_bytes": 167968768
+            },
+            "repeated_innerHTML_replacement": {
+              "transient_heap_delta_bytes": [
+                18265584,
+                18188496,
+                18350808
+              ],
+              "post_gc_retained_heap_delta_bytes": [
+                127712,
+                8648,
+                66864
+              ],
+              "rss_bytes": 174522368
+            }
+          }
+        },
+        {
+          "units": 10000,
+          "elements_approx": 30000,
+          "operations": {
+            "ordinary_eager_parse": {
+              "samples_ms": [
+                133.57080799999994,
+                125.74887000000035,
+                137.63168599999972
+              ],
+              "median_ms": 133.57080799999994,
+              "output_hash": "10c7c63a0d03c22e7b814989c52a4fdef7d7a6b5df549d08df28be1a2b08803c"
+            },
+            "table_heavy_document_parse": {
+              "samples_ms": [
+                343.81849999999986,
+                317.3255250000002,
+                255.4053130000002
+              ],
+              "median_ms": 317.3255250000002,
+              "output_hash": "e9982d55fe1ca4108c2fcf2cbc3e91925085439f3b689ae5c06cb133718a6142"
+            },
+            "table_context_fragment_parse": {
+              "samples_ms": [
+                472.35939300000064,
+                318.46905700000025,
+                273.78623399999924
+              ],
+              "median_ms": 318.46905700000025,
+              "output_hash": "1a50945934499fe9c36a792a752582db48c3dc46b5a02f3cefdde643c9acc2d8"
+            },
+            "innerHTML_replacement": {
+              "samples_ms": [
+                345.30032799999935,
+                277.2742610000005,
+                622.0020780000004
+              ],
+              "median_ms": 345.30032799999935,
+              "output_hash": "7062bc229910b29176fbd2ccefdd684a9f88f7d967fa579a5ae587fe8ef76a38"
+            },
+            "repeated_innerHTML_replacement": {
+              "samples_ms": [
+                761.0748220000005,
+                1231.5017979999993,
+                796.0083479999994
+              ],
+              "median_ms": 796.0083479999994,
+              "output_hash": "7062bc229910b29176fbd2ccefdd684a9f88f7d967fa579a5ae587fe8ef76a38"
+            },
+            "outerHTML_replacement": {
+              "samples_ms": [
+                293.18350400000054,
+                309.34885199999917,
+                332.43698399999994
+              ],
+              "median_ms": 309.34885199999917,
+              "output_hash": "80bcbcbb5d2f24107a8847056b3cac57cfc6371ac26b414c9c084f01b12a3d4c"
+            },
+            "large_row_insertion": {
+              "samples_ms": [
+                23.95017899999948,
+                61.632471999999325,
+                63.7208329999994
+              ],
+              "median_ms": 61.632471999999325,
+              "output_hash": "4401507459d173dffb5ce1e641935bcbf4edcb6b561ed859c07ba13c212c35c6"
+            },
+            "serialization": {
+              "samples_ms": [
+                291.1375250000001,
+                363.89090100000067,
+                293.25387599999885
+              ],
+              "median_ms": 293.25387599999885,
+              "output_hash": "7062bc229910b29176fbd2ccefdd684a9f88f7d967fa579a5ae587fe8ef76a38"
+            }
+          },
+          "memory": {
+            "ordinary_parse": {
+              "transient_heap_delta_bytes": [
+                16956216,
+                17631120,
+                17658544
+              ],
+              "post_gc_retained_heap_delta_bytes": [
+                -132784,
+                77848,
+                44608
+              ],
+              "rss_bytes": 775254016
+            },
+            "table_context_fragment_parse": {
+              "transient_heap_delta_bytes": [
+                25957384,
+                25912664,
+                26192232
+              ],
+              "post_gc_retained_heap_delta_bytes": [
+                87480,
+                14352,
+                83280
+              ],
+              "rss_bytes": 777351168
+            },
+            "repeated_innerHTML_replacement": {
+              "transient_heap_delta_bytes": [
+                54121752,
+                83020040,
+                82969112
+              ],
+              "post_gc_retained_heap_delta_bytes": [
+                132392,
+                128752,
+                127272
+              ],
+              "rss_bytes": 778924032
+            }
+          }
+        }
+      ]
+    }
+  },
+  "memory": {
+    "method": "Node --expose-gc; three runs per operation and size; transient heap delta after operation; retained delta after clearing result and forcing GC; RSS recorded in raw records.",
+    "baseline": [
+      {
+        "units": 100,
+        "ordinary_parse": {
+          "transient_heap_delta_bytes": [
+            167464,
+            165560,
+            194040
+          ],
+          "post_gc_retained_heap_delta_bytes": [
+            -75776,
+            -13864,
+            -83504
+          ],
+          "rss_bytes": 90087424
+        },
+        "table_context_fragment_parse": {
+          "transient_heap_delta_bytes": [
+            445408,
+            441616,
+            441616
+          ],
+          "post_gc_retained_heap_delta_bytes": [
+            2736,
+            1296,
+            1296
+          ],
+          "rss_bytes": 90087424
+        },
+        "repeated_innerHTML_replacement": {
+          "transient_heap_delta_bytes": [
+            1979888,
+            2008432,
+            1981640
+          ],
+          "post_gc_retained_heap_delta_bytes": [
+            2728,
+            34696,
+            23784
+          ],
+          "rss_bytes": 90218496
+        }
+      },
+      {
+        "units": 1000,
+        "ordinary_parse": {
+          "transient_heap_delta_bytes": [
+            1693808,
+            1696896,
+            1693848
+          ],
+          "post_gc_retained_heap_delta_bytes": [
+            -115088,
+            3536,
+            776
+          ],
+          "rss_bytes": 161595392
+        },
+        "table_context_fragment_parse": {
+          "transient_heap_delta_bytes": [
+            4240200,
+            4242424,
+            4063696
+          ],
+          "post_gc_retained_heap_delta_bytes": [
+            2224,
+            11784,
+            39096
+          ],
+          "rss_bytes": 161595392
+        },
+        "repeated_innerHTML_replacement": {
+          "transient_heap_delta_bytes": [
+            19062752,
+            18590416,
+            18774712
+          ],
+          "post_gc_retained_heap_delta_bytes": [
+            61960,
+            46080,
+            78400
+          ],
+          "rss_bytes": 167927808
+        }
+      },
+      {
+        "units": 10000,
+        "ordinary_parse": {
+          "transient_heap_delta_bytes": [
+            15706864,
+            15997440,
+            15724480
+          ],
+          "post_gc_retained_heap_delta_bytes": [
+            -138240,
+            77400,
+            51040
+          ],
+          "rss_bytes": 527527936
+        },
+        "table_context_fragment_parse": {
+          "transient_heap_delta_bytes": [
+            24335528,
+            23783152,
+            23836272
+          ],
+          "post_gc_retained_heap_delta_bytes": [
+            101624,
+            22264,
+            62664
+          ],
+          "rss_bytes": 527659008
+        },
+        "repeated_innerHTML_replacement": {
+          "transient_heap_delta_bytes": [
+            53004680,
+            67867344,
+            69098512
+          ],
+          "post_gc_retained_heap_delta_bytes": [
+            -967728,
+            117064,
+            137920
+          ],
+          "rss_bytes": 523190272
+        }
+      }
+    ],
+    "candidate": [
+      {
+        "units": 100,
+        "ordinary_parse": {
+          "transient_heap_delta_bytes": [
+            179520,
+            177600,
+            197656
+          ],
+          "post_gc_retained_heap_delta_bytes": [
+            -66240,
+            -65376,
+            16
+          ],
+          "rss_bytes": 93192192
+        },
+        "table_context_fragment_parse": {
+          "transient_heap_delta_bytes": [
+            478512,
+            474680,
+            460424
+          ],
+          "post_gc_retained_heap_delta_bytes": [
+            -5536,
+            4680,
+            1472
+          ],
+          "rss_bytes": 95027200
+        },
+        "repeated_innerHTML_replacement": {
+          "transient_heap_delta_bytes": [
+            1963608,
+            1910072,
+            1911488
+          ],
+          "post_gc_retained_heap_delta_bytes": [
+            36272,
+            -32,
+            2096
+          ],
+          "rss_bytes": 95158272
+        }
+      },
+      {
+        "units": 1000,
+        "ordinary_parse": {
+          "transient_heap_delta_bytes": [
+            1799960,
+            1815192,
+            1815160
+          ],
+          "post_gc_retained_heap_delta_bytes": [
+            -193088,
+            2128,
+            2096
+          ],
+          "rss_bytes": 166862848
+        },
+        "table_context_fragment_parse": {
+          "transient_heap_delta_bytes": [
+            4569104,
+            4584272,
+            4552136
+          ],
+          "post_gc_retained_heap_delta_bytes": [
+            4752,
+            11888,
+            46760
+          ],
+          "rss_bytes": 166866944
+        },
+        "repeated_innerHTML_replacement": {
+          "transient_heap_delta_bytes": [
+            18365840,
+            18518360,
+            18324808
+          ],
+          "post_gc_retained_heap_delta_bytes": [
+            61824,
+            47912,
+            78016
+          ],
+          "rss_bytes": 167878656
+        }
+      },
+      {
+        "units": 10000,
+        "ordinary_parse": {
+          "transient_heap_delta_bytes": [
+            17602224,
+            17505104,
+            17257888
+          ],
+          "post_gc_retained_heap_delta_bytes": [
+            -140960,
+            88792,
+            -10816
+          ],
+          "rss_bytes": 691609600
+        },
+        "table_context_fragment_parse": {
+          "transient_heap_delta_bytes": [
+            26090456,
+            25971960,
+            26033904
+          ],
+          "post_gc_retained_heap_delta_bytes": [
+            87144,
+            17264,
+            84984
+          ],
+          "rss_bytes": 691609600
+        },
+        "repeated_innerHTML_replacement": {
+          "transient_heap_delta_bytes": [
+            50534472,
+            83001608,
+            82962984
+          ],
+          "post_gc_retained_heap_delta_bytes": [
+            -974920,
+            127448,
+            128648
+          ],
+          "rss_bytes": 695672832
+        }
+      }
+    ],
+    "paired_10000_units": {
+      "units": 10000,
+      "samples": 7,
+      "records": {
+        "ordinary_parse": {
+          "DOM03.2": {
+            "transient_heap_delta_bytes": [
+              12544736,
+              16381768,
+              16298488,
+              15839640,
+              16290032,
+              16231640,
+              15842088
+            ],
+            "post_gc_retained_heap_delta_bytes": [
+              941624,
+              59352,
+              83888,
+              13840,
+              81992,
+              8720,
+              7664
+            ],
+            "rss_bytes": [
+              88637440,
+              111865856,
+              111976448,
+              115253248,
+              115212288,
+              116207616,
+              116191232
+            ]
+          },
+          "DOM03.3": {
+            "transient_heap_delta_bytes": [
+              14986288,
+              10428024,
+              10254728,
+              17015472,
+              17024896,
+              17264168,
+              17549072
+            ],
+            "post_gc_retained_heap_delta_bytes": [
+              943768,
+              60032,
+              44216,
+              65200,
+              84568,
+              66752,
+              78464
+            ],
+            "rss_bytes": [
+              95981568,
+              104058880,
+              112799744,
+              113045504,
+              115212288,
+              115941376,
+              116314112
+            ]
+          }
+        },
+        "table_context_fragment_parse": {
+          "DOM03.2": {
+            "transient_heap_delta_bytes": [
+              25609616,
+              24552832,
+              23799552,
+              24161736,
+              23736272,
+              24186576,
+              23887472
+            ],
+            "post_gc_retained_heap_delta_bytes": [
+              587512,
+              91664,
+              57648,
+              82576,
+              72368,
+              83328,
+              59832
+            ],
+            "rss_bytes": [
+              141950976,
+              156426240,
+              156463104,
+              157310976,
+              157331456,
+              157908992,
+              158285824
+            ]
+          },
+          "DOM03.3": {
+            "transient_heap_delta_bytes": [
+              26373744,
+              25999320,
+              25219424,
+              25257888,
+              25190304,
+              25301656,
+              25334104
+            ],
+            "post_gc_retained_heap_delta_bytes": [
+              591504,
+              101264,
+              58280,
+              98016,
+              59672,
+              98048,
+              61648
+            ],
+            "rss_bytes": [
+              154636288,
+              155521024,
+              156524544,
+              157245440,
+              157470720,
+              157839360,
+              158547968
+            ]
+          }
+        },
+        "innerHTML_replacement": {
+          "DOM03.2": {
+            "transient_heap_delta_bytes": [
+              34017408,
+              34242560,
+              34252336,
+              33481424,
+              27045048,
+              33917584,
+              26938784
+            ],
+            "post_gc_retained_heap_delta_bytes": [
+              151744,
+              76112,
+              109824,
+              64808,
+              63336,
+              66072,
+              73624
+            ],
+            "rss_bytes": [
+              176476160,
+              178896896,
+              178913280,
+              179027968,
+              179507200,
+              179691520,
+              180027392
+            ]
+          },
+          "DOM03.3": {
+            "transient_heap_delta_bytes": [
+              27680432,
+              28112832,
+              29296736,
+              28616800,
+              29404952,
+              28376960,
+              29438944
+            ],
+            "post_gc_retained_heap_delta_bytes": [
+              71352,
+              77520,
+              112424,
+              73536,
+              124344,
+              84232,
+              95952
+            ],
+            "rss_bytes": [
+              177455104,
+              178429952,
+              179044352,
+              179064832,
+              179421184,
+              179490816,
+              177860608
+            ]
+          }
+        },
+        "repeated_innerHTML_replacement": {
+          "DOM03.2": {
+            "transient_heap_delta_bytes": [
+              61276936,
+              68669960,
+              68368240,
+              68316480,
+              68322904,
+              68516504,
+              68335960
+            ],
+            "post_gc_retained_heap_delta_bytes": [
+              4071256,
+              116424,
+              152992,
+              117216,
+              152408,
+              115560,
+              152896
+            ],
+            "rss_bytes": [
+              215007232,
+              234758144,
+              235642880,
+              235888640,
+              236130304,
+              235094016,
+              236236800
+            ]
+          },
+          "DOM03.3": {
+            "transient_heap_delta_bytes": [
+              84434016,
+              77778896,
+              77701592,
+              77409928,
+              77631240,
+              77656384,
+              77723840
+            ],
+            "post_gc_retained_heap_delta_bytes": [
+              4028168,
+              133152,
+              120896,
+              132208,
+              118040,
+              132040,
+              119848
+            ],
+            "rss_bytes": [
+              225812480,
+              226496512,
+              235810816,
+              235728896,
+              236306432,
+              236195840,
+              236236800
+            ]
+          }
+        }
+      }
+    }
+  },
+  "full_utils": {
+    "baseline": {
+      "tests": 652,
+      "pass": 528,
+      "fail": 123,
+      "todo": 1
+    },
+    "candidate": {
+      "tests": 664,
+      "pass": 540,
+      "fail": 123,
+      "todo": 1
+    },
+    "baseline_failure_names": [
+      "File Server reference: XML host replacement",
+      "File client reference: MIME charset text/plain;charset=\"windows-1252\" (128)",
+      "File client reference: MIME charset text/plain;charset=invalid (195,169)",
+      "File client reference: MIME charset text/plain;charset=windows-1252 (128,233)",
+      "File client reference: MIME charset text/plain;charset=windows-1252 (239,187,191,195,169)",
+      "File client reference: MIME parameters",
+      "File client reference: Office MIME text fallback",
+      "File client reference: PDF",
+      "File client reference: SVG",
+      "File client reference: UTF-16 BE BOM",
+      "File client reference: UTF-16 LE BOM",
+      "File client reference: UTF-8 BOM",
+      "File client reference: audio",
+      "File client reference: blob passthrough",
+      "File client reference: image",
+      "File client reference: legacy Office binary string",
+      "File client reference: plain text",
+      "File client reference: video",
+      "File upload reference: .3g2",
+      "File upload reference: .3gp",
+      "File upload reference: .7z",
+      "File upload reference: .aac",
+      "File upload reference: .abw",
+      "File upload reference: .apk",
+      "File upload reference: .apng",
+      "File upload reference: .arc",
+      "File upload reference: .avi",
+      "File upload reference: .avif",
+      "File upload reference: .azw",
+      "File upload reference: .bin",
+      "File upload reference: .bmp",
+      "File upload reference: .bz",
+      "File upload reference: .bz2",
+      "File upload reference: .csh",
+      "File upload reference: .css",
+      "File upload reference: .csv",
+      "File upload reference: .doc",
+      "File upload reference: .docx",
+      "File upload reference: .eot",
+      "File upload reference: .epub",
+      "File upload reference: .flac",
+      "File upload reference: .gif",
+      "File upload reference: .glb",
+      "File upload reference: .gltf",
+      "File upload reference: .gz",
+      "File upload reference: .heic",
+      "File upload reference: .heif",
+      "File upload reference: .htm",
+      "File upload reference: .html",
+      "File upload reference: .ico",
+      "File upload reference: .ics",
+      "File upload reference: .jar",
+      "File upload reference: .jpeg",
+      "File upload reference: .jpg",
+      "File upload reference: .js",
+      "File upload reference: .json",
+      "File upload reference: .jsonld",
+      "File upload reference: .m4a",
+      "File upload reference: .m4v",
+      "File upload reference: .map",
+      "File upload reference: .markdown",
+      "File upload reference: .md",
+      "File upload reference: .mid",
+      "File upload reference: .midi",
+      "File upload reference: .mjs",
+      "File upload reference: .mov",
+      "File upload reference: .mp3",
+      "File upload reference: .mp4",
+      "File upload reference: .mpeg",
+      "File upload reference: .mpg",
+      "File upload reference: .mpkg",
+      "File upload reference: .odp",
+      "File upload reference: .ods",
+      "File upload reference: .odt",
+      "File upload reference: .oga",
+      "File upload reference: .ogg",
+      "File upload reference: .ogv",
+      "File upload reference: .ogx",
+      "File upload reference: .opus",
+      "File upload reference: .otf",
+      "File upload reference: .pdf",
+      "File upload reference: .png",
+      "File upload reference: .ppt",
+      "File upload reference: .pptx",
+      "File upload reference: .rar",
+      "File upload reference: .rtf",
+      "File upload reference: .sh",
+      "File upload reference: .svg",
+      "File upload reference: .swf",
+      "File upload reference: .tar",
+      "File upload reference: .tif",
+      "File upload reference: .tiff",
+      "File upload reference: .toml",
+      "File upload reference: .ts",
+      "File upload reference: .ttf",
+      "File upload reference: .txt",
+      "File upload reference: .vsd",
+      "File upload reference: .wasm",
+      "File upload reference: .wav",
+      "File upload reference: .weba",
+      "File upload reference: .webm",
+      "File upload reference: .webmanifest",
+      "File upload reference: .webp",
+      "File upload reference: .woff",
+      "File upload reference: .woff2",
+      "File upload reference: .xhtml",
+      "File upload reference: .xls",
+      "File upload reference: .xlsx",
+      "File upload reference: .xml",
+      "File upload reference: .xul",
+      "File upload reference: .yaml",
+      "File upload reference: .yml",
+      "File upload reference: .zip",
+      "File upload reference: .zst",
+      "URL Uploader reference: fetch response, raw Base64, metadata, and server envelope",
+      "allows Render to provide its nested-scope value lookup",
+      "escapes final string values without corrupting nested path evaluation",
+      "failing tests:",
+      "native filesystem writes and HTTP responses preserve the same binary file bytes",
+      "registry has one record per MIME type and one MIME association per extension",
+      "registry preserves every original MIME mapping in both directions",
+      "resolves data and AST placeholders without a node",
+      "resolves nested curly values from the innermost expression outward",
+      "shared MIME map exactly matches the File server reference lookup"
+    ],
+    "candidate_failure_names": [
+      "File Server reference: XML host replacement",
+      "File client reference: MIME charset text/plain;charset=\"windows-1252\" (128)",
+      "File client reference: MIME charset text/plain;charset=invalid (195,169)",
+      "File client reference: MIME charset text/plain;charset=windows-1252 (128,233)",
+      "File client reference: MIME charset text/plain;charset=windows-1252 (239,187,191,195,169)",
+      "File client reference: MIME parameters",
+      "File client reference: Office MIME text fallback",
+      "File client reference: PDF",
+      "File client reference: SVG",
+      "File client reference: UTF-16 BE BOM",
+      "File client reference: UTF-16 LE BOM",
+      "File client reference: UTF-8 BOM",
+      "File client reference: audio",
+      "File client reference: blob passthrough",
+      "File client reference: image",
+      "File client reference: legacy Office binary string",
+      "File client reference: plain text",
+      "File client reference: video",
+      "File upload reference: .3g2",
+      "File upload reference: .3gp",
+      "File upload reference: .7z",
+      "File upload reference: .aac",
+      "File upload reference: .abw",
+      "File upload reference: .apk",
+      "File upload reference: .apng",
+      "File upload reference: .arc",
+      "File upload reference: .avi",
+      "File upload reference: .avif",
+      "File upload reference: .azw",
+      "File upload reference: .bin",
+      "File upload reference: .bmp",
+      "File upload reference: .bz",
+      "File upload reference: .bz2",
+      "File upload reference: .csh",
+      "File upload reference: .css",
+      "File upload reference: .csv",
+      "File upload reference: .doc",
+      "File upload reference: .docx",
+      "File upload reference: .eot",
+      "File upload reference: .epub",
+      "File upload reference: .flac",
+      "File upload reference: .gif",
+      "File upload reference: .glb",
+      "File upload reference: .gltf",
+      "File upload reference: .gz",
+      "File upload reference: .heic",
+      "File upload reference: .heif",
+      "File upload reference: .htm",
+      "File upload reference: .html",
+      "File upload reference: .ico",
+      "File upload reference: .ics",
+      "File upload reference: .jar",
+      "File upload reference: .jpeg",
+      "File upload reference: .jpg",
+      "File upload reference: .js",
+      "File upload reference: .json",
+      "File upload reference: .jsonld",
+      "File upload reference: .m4a",
+      "File upload reference: .m4v",
+      "File upload reference: .map",
+      "File upload reference: .markdown",
+      "File upload reference: .md",
+      "File upload reference: .mid",
+      "File upload reference: .midi",
+      "File upload reference: .mjs",
+      "File upload reference: .mov",
+      "File upload reference: .mp3",
+      "File upload reference: .mp4",
+      "File upload reference: .mpeg",
+      "File upload reference: .mpg",
+      "File upload reference: .mpkg",
+      "File upload reference: .odp",
+      "File upload reference: .ods",
+      "File upload reference: .odt",
+      "File upload reference: .oga",
+      "File upload reference: .ogg",
+      "File upload reference: .ogv",
+      "File upload reference: .ogx",
+      "File upload reference: .opus",
+      "File upload reference: .otf",
+      "File upload reference: .pdf",
+      "File upload reference: .png",
+      "File upload reference: .ppt",
+      "File upload reference: .pptx",
+      "File upload reference: .rar",
+      "File upload reference: .rtf",
+      "File upload reference: .sh",
+      "File upload reference: .svg",
+      "File upload reference: .swf",
+      "File upload reference: .tar",
+      "File upload reference: .tif",
+      "File upload reference: .tiff",
+      "File upload reference: .toml",
+      "File upload reference: .ts",
+      "File upload reference: .ttf",
+      "File upload reference: .txt",
+      "File upload reference: .vsd",
+      "File upload reference: .wasm",
+      "File upload reference: .wav",
+      "File upload reference: .weba",
+      "File upload reference: .webm",
+      "File upload reference: .webmanifest",
+      "File upload reference: .webp",
+      "File upload reference: .woff",
+      "File upload reference: .woff2",
+      "File upload reference: .xhtml",
+      "File upload reference: .xls",
+      "File upload reference: .xlsx",
+      "File upload reference: .xml",
+      "File upload reference: .xul",
+      "File upload reference: .yaml",
+      "File upload reference: .yml",
+      "File upload reference: .zip",
+      "File upload reference: .zst",
+      "URL Uploader reference: fetch response, raw Base64, metadata, and server envelope",
+      "allows Render to provide its nested-scope value lookup",
+      "escapes final string values without corrupting nested path evaluation",
+      "failing tests:",
+      "native filesystem writes and HTTP responses preserve the same binary file bytes",
+      "registry has one record per MIME type and one MIME association per extension",
+      "registry preserves every original MIME mapping in both directions",
+      "resolves data and AST placeholders without a node",
+      "resolves nested curly values from the innermost expression outward",
+      "shared MIME map exactly matches the File server reference lookup"
+    ],
+    "candidate_only_failures": [],
+    "baseline_only_failures": [],
+    "same_failure_name_set": true
+  },
+  "focused_suites": {
+    "all_DOM_HTMLScanner_namespace_serializer_mutation": {
+      "tests": 138,
+      "pass": 137,
+      "fail": 0,
+      "todo": 1
+    },
+    "contextual_fragment_suite": {
+      "tests": 12,
+      "pass": 12,
+      "fail": 0,
+      "todo": 0
+    }
+  },
+  "render": {
+    "server_suite": {
+      "tests": 24,
+      "pass": 24,
+      "fail": 0,
+      "todo": 0
+    },
+    "workloads": [
+      {
+        "name": "plain_mixed_200",
+        "hashesEqualAcrossOriginalAndCandidate": true,
+        "hashMatchesDOM03_2": true,
+        "hashes": {
+          "original_dev": "b0ec283d43107b6fe9d515855d3fc626a2749e0c1cb730d6c8e68768f691cb29",
+          "DOM03_2": "b0ec283d43107b6fe9d515855d3fc626a2749e0c1cb730d6c8e68768f691cb29"
+        }
+      },
+      {
+        "name": "recursive_includes",
+        "hashesEqualAcrossOriginalAndCandidate": true,
+        "hashMatchesDOM03_2": true,
+        "hashes": {
+          "original_dev": "f8556e8801351b34df4c2cbc97f112622c4936fd83d3c11354ca6e0150ed189f",
+          "DOM03_2": "f8556e8801351b34df4c2cbc97f112622c4936fd83d3c11354ca6e0150ed189f"
+        }
+      },
+      {
+        "name": "database_array",
+        "hashesEqualAcrossOriginalAndCandidate": true,
+        "hashMatchesDOM03_2": true,
+        "hashes": {
+          "original_dev": "36fc072e992a037427e7b279174058745b5a85ef07c5e8c8f9be2fd6a645d4ec",
+          "DOM03_2": "36fc072e992a037427e7b279174058745b5a85ef07c5e8c8f9be2fd6a645d4ec"
+        }
+      },
+      {
+        "name": "state_translation_replace",
+        "hashesEqualAcrossOriginalAndCandidate": true,
+        "hashMatchesDOM03_2": true,
+        "hashes": {
+          "original_dev": "af91e1c85b4e627fc405d6d4b5bd15d196f3e1d024d141019e382f33eb7e1e4d",
+          "DOM03_2": "af91e1c85b4e627fc405d6d4b5bd15d196f3e1d024d141019e382f33eb7e1e4d"
+        }
+      },
+      {
+        "name": "stylesheet_head",
+        "hashesEqualAcrossOriginalAndCandidate": true,
+        "hashMatchesDOM03_2": true,
+        "hashes": {
+          "original_dev": "5da554a290ff691d0ddde63c0a39d500ebe49819c0f6926614de4ca0334bd65e",
+          "DOM03_2": "5da554a290ff691d0ddde63c0a39d500ebe49819c0f6926614de4ca0334bd65e"
+        }
+      }
+    ],
+    "all_hashes_match": true
+  },
+  "validation": {
+    "syntax_checks": [
+      "src/modules/html/html-parser.js",
+      "src/modules/html/html-scanner.js",
+      "test/htmlContextualParsing.test.js",
+      "bench/html-contextual-performance.js"
+    ],
+    "git_diff_check": true
+  }
+}
